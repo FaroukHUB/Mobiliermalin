@@ -61,7 +61,7 @@ const FALLBACK_FAQ = [
   {
     question: "Livrez-vous à un particulier en télétravail ?",
     answer:
-      "Oui, sans restriction. Livraison en région PACA et sur devis pour le reste de la France. Retrait au showroom possible du lundi au samedi de 9 h à 18 h, et le dimanche sur rendez-vous.",
+      "Oui, sans restriction. Livraison en région PACA et sur devis pour le reste de la France. Retrait au showroom possible du lundi au vendredi de 9 h à 17 h, samedi et dimanche sur rendez-vous.",
   },
 ]
 

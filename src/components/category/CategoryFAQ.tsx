@@ -73,7 +73,7 @@ function buildFAQ({ categoryName, fromPriceLabel, productCount }: CategoryFAQPro
 
   qa.push({
     q: `Livrez-vous les ${lower} à Marseille et dans la région PACA ?`,
-    a: `Oui, nous livrons depuis notre atelier de La Penne-sur-Huveaune vers toute la région : Marseille, Aubagne, Aix-en-Provence, La Ciotat, Toulon, Avignon, Orange, Nice. Le retrait au showroom reste gratuit, du lundi au samedi de 9 h à 18 h et le dimanche sur rendez-vous. Pour la livraison, le devis inclut la manutention et la mise en place — indiquez-nous simplement l'étage et la présence d'ascenseur.`,
+    a: `Oui, nous livrons depuis notre atelier de La Penne-sur-Huveaune vers toute la région : Marseille, Aubagne, Aix-en-Provence, La Ciotat, Toulon, Avignon, Orange, Nice. Le retrait au showroom reste gratuit, du lundi au vendredi de 9 h à 17 h, samedi et dimanche sur rendez-vous. Pour la livraison, le devis inclut la manutention et la mise en place — indiquez-nous simplement l'étage et la présence d'ascenseur.`,
     aHtml: (
       <>
         Oui, nous livrons depuis notre atelier de La Penne-sur-Huveaune vers
@@ -121,7 +121,7 @@ function buildFAQ({ categoryName, fromPriceLabel, productCount }: CategoryFAQPro
         </Link>
         , Orange, Nice. Retrait{' '}
         <strong className="text-ink">gratuit</strong> au showroom du lundi au
-        samedi. La livraison inclut manutention et mise en place.
+        vendredi. La livraison inclut manutention et mise en place.
       </>
     ),
   })

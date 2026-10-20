@@ -62,7 +62,7 @@ const FALLBACK_FAQ = [
   {
     question: "Livrez-vous partout en France ?",
     answer:
-      "Livraison régulière en région PACA et sur devis pour le reste de la France métropolitaine. Retrait au showroom de La Penne-sur-Huveaune, du lundi au samedi de 9 h à 18 h et le dimanche sur rendez-vous.",
+      "Livraison régulière en région PACA et sur devis pour le reste de la France métropolitaine. Retrait au showroom de La Penne-sur-Huveaune, du lundi au vendredi de 9 h à 17 h, samedi et dimanche sur rendez-vous.",
   },
 ]
 

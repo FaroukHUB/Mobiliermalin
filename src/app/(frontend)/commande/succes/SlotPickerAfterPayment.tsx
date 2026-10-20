@@ -106,7 +106,7 @@ export function SlotPickerAfterPayment({
           <p className="text-ink-soft leading-relaxed">
             Votre commande est réservée. Sélectionnez maintenant le jour et
             l&apos;heure de votre retrait au showroom de La Penne-sur-Huveaune,
-            du lundi au samedi entre 9 h et 18 h.
+            du lundi au vendredi entre 9 h et 17 h.
           </p>
 
           <button

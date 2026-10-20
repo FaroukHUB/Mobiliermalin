@@ -365,8 +365,8 @@ export default async function ToulonPage() {
             <p className="mt-10 text-sm text-ink-mute text-center max-w-2xl mx-auto">
               Si vous préférez venir chercher votre commande, notre showroom
               se trouve à La Penne-sur-Huveaune, à une heure de Toulon par
-              l&apos;A50. Ouvert du lundi au samedi de 9 h à 18 h, et le
-              dimanche sur rendez-vous.
+              l&apos;A50. Ouvert du lundi au vendredi de 9 h à 17 h,
+              samedi et dimanche sur rendez-vous.
             </p>
           </Reveal>
         </div>

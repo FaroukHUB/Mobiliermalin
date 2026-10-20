@@ -616,7 +616,7 @@ export default async function MobilierBureauProfessionnelPage() {
             Un poste, un plateau, un siège social complet — nous vous
             préparons un devis détaillé sous 24 h ouvrées, avec
             l&apos;attestation RSE incluse. Showroom ouvert à
-            La Penne-sur-Huveaune du lundi au samedi de 9 h à 18 h, dimanche sur rendez-vous.
+            La Penne-sur-Huveaune du lundi au vendredi de 9 h à 17 h, samedi et dimanche sur rendez-vous.
           </p>
 
           <div className="mt-10 flex flex-wrap items-center justify-center gap-3">

@@ -185,9 +185,9 @@ export default async function FauteuilAubagnePage() {
     },
     openingHoursSpecification: {
       '@type': 'OpeningHoursSpecification',
-      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
       opens: '09:00',
-      closes: '18:00',
+      closes: '17:00',
     },
     // aggregateRating + review[] retirés (Sprint 5) — voir bureau-nice.
 }
@@ -493,7 +493,7 @@ export default async function FauteuilAubagnePage() {
           </h2>
           <div className="h-px w-12 bg-gold mx-auto mt-6" />
           <p className="mt-6 text-ink-soft leading-relaxed">
-            Showroom ouvert du lundi au samedi de 9 h à 18 h, et le dimanche
+            Showroom ouvert du lundi au vendredi de 9 h à 17 h, samedi et dimanche
             sur rendez-vous. Cinq minutes d&apos;Aubagne par la D8. Un appel avant de venir, et
             nous préparons les modèles qui correspondent à votre profil
             avant votre arrivée.

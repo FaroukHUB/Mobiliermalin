@@ -338,7 +338,7 @@ export default async function FauteuilToulonPage() {
             <p className="mt-10 text-sm text-ink-mute max-w-3xl">
               Si vous préférez venir chercher vous-même, notre showroom est
               à La Penne-sur-Huveaune, à une heure de Toulon par l&apos;A50.
-              Ouvert du lundi au samedi de 9 h à 18 h, et le dimanche sur rendez-vous.
+              Ouvert du lundi au vendredi de 9 h à 17 h, samedi et dimanche sur rendez-vous.
             </p>
           </Reveal>
         </div>

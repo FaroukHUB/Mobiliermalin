@@ -50,7 +50,7 @@ const FAQS = [
     items: [
       {
         q: 'Où êtes-vous situés ?',
-        a: `${LEGAL.showroom.ligne1}, ${LEGAL.showroom.codePostal} ${LEGAL.showroom.ville}. À cinq minutes d'Aubagne, quinze minutes de Marseille-Joliette, trente-cinq minutes d'Aix-en-Provence. Ouvert du lundi au samedi de 9 h à 18 h, et le dimanche sur rendez-vous au ${LEGAL.telephone}.`,
+        a: `${LEGAL.showroom.ligne1}, ${LEGAL.showroom.codePostal} ${LEGAL.showroom.ville}. À cinq minutes d'Aubagne, quinze minutes de Marseille-Joliette, trente-cinq minutes d'Aix-en-Provence. Ouvert du lundi au vendredi de 9 h à 17 h, samedi et dimanche sur rendez-vous au ${LEGAL.telephone}.`,
       },
       {
         q: 'Livrez-vous sur Nice et la Côte d\'Azur ?',

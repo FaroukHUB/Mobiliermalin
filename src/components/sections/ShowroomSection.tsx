@@ -33,7 +33,7 @@ export function ShowroomSection({ image }: ShowroomSectionProps = {}) {
             confiance.
           </p>
           <p className="mt-3 text-ink-soft leading-relaxed">
-            Ouvert du lundi au samedi de 9 h à 18 h, et le dimanche sur
+            Ouvert du lundi au vendredi de 9 h à 17 h, samedi et dimanche sur
             rendez-vous. Café offert, conseils sans pression.
           </p>
 
@@ -48,7 +48,7 @@ export function ShowroomSection({ image }: ShowroomSectionProps = {}) {
             </div>
             <div className="flex items-center gap-3">
               <Clock className="h-4 w-4 text-gold shrink-0" strokeWidth={1.5} />
-              <p className="text-ink">Lundi au samedi, 9 h à 18 h · dimanche sur rendez-vous</p>
+              <p className="text-ink">Lundi au vendredi, 9 h à 17 h · samedi et dimanche sur rendez-vous</p>
             </div>
             <div className="flex items-center gap-3">
               <Phone className="h-4 w-4 text-gold shrink-0" strokeWidth={1.5} />

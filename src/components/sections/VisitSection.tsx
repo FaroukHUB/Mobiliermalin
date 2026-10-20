@@ -8,7 +8,7 @@ import { MapPin, Clock, Phone, Car, Navigation } from 'lucide-react'
  * Il répond à une confusion réelle, beaucoup de visiteurs ne savent pas
  * qu'ils peuvent venir voir et essayer le mobilier sur place.
  *
- * Fond beige du site, titre en grand, un tampon « Ouvert du lundi au samedi »
+ * Fond beige du site, titre en grand, un tampon « Ouvert du lundi au vendredi »
  * posé de travers, et une vraie carte Google encadrée à la manière
  * d'une photo de magazine. Les textes reprennent ceux déjà en ligne
  * sur le site, sans chiffre de stock : on ne promet rien qu'on ne
@@ -73,9 +73,9 @@ export function VisitSection() {
             <li className="flex items-start gap-3">
               <Clock className="h-4 w-4 mt-0.5 shrink-0" strokeWidth={1.75} />
               <span>
-                Lundi au samedi, 9 h à 18 h
+                Lundi au vendredi, 9 h à 17 h
                 <br />
-                Dimanche sur rendez-vous
+                Samedi et dimanche sur rendez-vous
               </span>
             </li>
             <li className="flex items-start gap-3">
@@ -110,7 +110,7 @@ export function VisitSection() {
               href="/contact"
               className="text-sm underline underline-offset-4 decoration-ink/40 hover:decoration-ink"
             >
-              Prendre rendez-vous pour le dimanche
+              Prendre rendez-vous pour le week-end
             </Link>
           </div>
         </div>
@@ -119,9 +119,9 @@ export function VisitSection() {
         <div className="relative pt-6 lg:pt-0">
           {/* Tampon posé de travers */}
           <div className="absolute -top-1 left-2 lg:-top-6 lg:-left-6 z-10 -rotate-6 bg-ivory-light border border-ink/10 shadow-lg px-4 py-2.5">
-            <p className="font-serif text-lg leading-tight">Ouvert du lundi au samedi</p>
+            <p className="font-serif text-lg leading-tight">Ouvert du lundi au vendredi</p>
             <p className="text-[0.7rem] tracking-widest uppercase text-ink-mute mt-0.5">
-              9 h à 18 h · dimanche sur rendez-vous
+              9 h à 17 h · samedi et dimanche sur rendez-vous
             </p>
           </div>
 

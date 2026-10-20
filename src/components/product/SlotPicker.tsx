@@ -31,7 +31,7 @@ interface SlotPickerProps {
 }
 
 const TIME_SLOTS_MORNING = ['09:00', '09:30', '10:00', '10:30', '11:00', '11:30', '12:00', '12:30']
-const TIME_SLOTS_AFTERNOON = ['14:00', '14:30', '15:00', '15:30', '16:00', '16:30', '17:00', '17:30']
+const TIME_SLOTS_AFTERNOON = ['14:00', '14:30', '15:00', '15:30', '16:00', '16:30']
 
 type DateOption = {
   iso: string
@@ -61,7 +61,9 @@ function generateDates(): DateOption[] {
   for (let i = 1; i <= 21 && dates.length < 14; i++) {
     const d = new Date(todayMidnight)
     d.setDate(todayMidnight.getDate() + i)
-    if (d.getDay() === 0) continue // Dimanche fermé
+    // Samedi et dimanche : uniquement sur rendez-vous par téléphone,
+    // donc pas de créneau réservable en ligne.
+    if (d.getDay() === 0 || d.getDay() === 6) continue
     dates.push({
       iso: toLocalISODate(d),
       weekday: d.toLocaleDateString('fr-FR', { weekday: 'short' }).replace('.', ''),
@@ -274,7 +276,7 @@ export function SlotPicker({
                   18 chemin Noël Robion, 13821 La Penne-sur-Huveaune
                 </p>
                 <p className="text-ink-mute text-xs mt-1">
-                  Ouvert du lundi au samedi, 9 h à 18 h. Dimanche sur rendez-vous au 06 76 61 70 53.
+                  Ouvert du lundi au vendredi, 9 h à 17 h. Samedi et dimanche sur rendez-vous au 06 76 61 70 53.
                 </p>
               </div>
             </div>

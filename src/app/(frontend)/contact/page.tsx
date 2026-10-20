@@ -44,7 +44,7 @@ export default function ContactPage() {
                 label="Téléphone"
                 value="06 76 61 70 53"
                 href="tel:+33676617053"
-                hint="Lundi au samedi, 9 h à 18 h · dimanche sur rendez-vous"
+                hint="Lundi au vendredi, 9 h à 17 h · samedi et dimanche sur rendez-vous"
               />
               <ContactItem
                 icon={Mail}
@@ -63,16 +63,16 @@ export default function ContactPage() {
                     13821 La Penne-sur-Huveaune
                   </>
                 }
-                hint="Ouvert du lundi au samedi, dimanche sur rendez-vous"
+                hint="Ouvert du lundi au vendredi, samedi et dimanche sur rendez-vous"
               />
               <ContactItem
                 icon={Clock}
                 label="Horaires"
                 value={
                   <>
-                    Lundi au samedi : 9 h à 18 h
+                    Lundi au vendredi : 9 h à 17 h
                     <br />
-                    Dimanche : sur rendez-vous au <a href="tel:+33676617053" className="underline underline-offset-2">06 76 61 70 53</a>
+                    Samedi et dimanche : sur rendez-vous au <a href="tel:+33676617053" className="underline underline-offset-2">06 76 61 70 53</a>
                   </>
                 }
               />
