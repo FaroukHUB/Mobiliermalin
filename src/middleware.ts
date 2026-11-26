@@ -3,10 +3,16 @@ import { NextResponse, type NextRequest } from 'next/server'
 const BYPASS_COOKIE = 'mm-preview'
 const BYPASS_COOKIE_MAX_AGE = 60 * 60 * 24 * 30 // 30 jours
 
-// Chemins toujours autorisés (admin, API, assets, robots, sitemap, page maintenance elle-même)
+// Chemins toujours autorisés, même en maintenance.
+// /studio : sans lui, la maintenance coupe l'accès au CMS.
+// /devis et /commande : un devis déjà envoyé doit rester payable, sinon
+// la maintenance fait perdre une vente en cours.
 const ALWAYS_ALLOW = [
   '/admin',
   '/api',
+  '/studio',
+  '/devis',
+  '/commande',
   '/maintenance',
   '/_next',
   '/favicon',
