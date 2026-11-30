@@ -67,12 +67,12 @@ export async function generateMetadata({
 
   return {
     title: staticCat
-      ? `${name} reconditionnés — ${staticCat.fromPriceLabel}`
+      ? `${name} neufs — ${staticCat.fromPriceLabel}`
       : `${name} — Catalogue`,
     description:
       sanityCat?.description ||
       staticCat?.shortTagline ||
-      `${name} reconditionnés dans notre atelier local. Livraison France.`,
+      `${name} neufs, livrés partout en France. Le prix de la livraison s\u2019affiche avant le paiement.`,
     alternates: { canonical: `/categorie/${slug}` },
     ...(isEmpty && {
       robots: { index: false, follow: true },
@@ -294,12 +294,12 @@ export default async function CategoryPage({
           <Reveal>
             <div className="bg-ivory-light border border-line p-10 md:p-16 text-center">
               <p className="font-serif text-2xl text-ink">
-                Notre stock évolue chaque semaine
+                Ce rayon se remplit
               </p>
               <p className="text-ink-mute mt-3 max-w-xl mx-auto leading-relaxed">
-                Les pièces de cette catégorie ne sont pas encore listées en
-                ligne, mais elles sont disponibles à notre showroom d&apos;Aubagne.
-                Décrivez-nous votre besoin, nous revenons sous 24 h.
+                Les modèles de cette catégorie ne sont pas encore en ligne.
+                Dites-nous ce que vous cherchez : nous vous dirons s&apos;il
+                existe dans la gamme et sous quel délai.
               </p>
               <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
                 <Link href="/contact" className="btn-primary">

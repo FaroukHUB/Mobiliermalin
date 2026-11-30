@@ -9,13 +9,12 @@ export function NewsletterSection() {
         <Reveal>
           <p className="eyebrow text-gold">Restons en contact</p>
           <h2 className="text-display mt-3 font-serif text-ivory leading-[1.1]">
-            Les nouveautés du stock, les pièces signées, les conseils pratiques
+            Les nouveaux modèles et les bons plans, une fois par mois
           </h2>
           <div className="h-px w-12 bg-gold mx-auto mt-7" />
           <p className="mt-7 text-ivory/70 leading-relaxed">
-            Une fois par mois, ni plus ni moins. Les arrivages premium, les
-            astuces pour aménager, l&apos;actualité du réemploi. Désinscription
-            en 1 clic.
+            Une fois par mois, ni plus ni moins : les modèles qui entrent au
+            catalogue et les offres en cours. Désinscription en un clic.
           </p>
         </Reveal>
 

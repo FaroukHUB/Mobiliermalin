@@ -66,13 +66,13 @@ export function CategoriesGrid({ categories = [] }: CategoriesGridProps = {}) {
           <p className="eyebrow">Catalogue</p>
           <h2 className="text-display mt-3 font-serif">
             {displayed.length === 1
-              ? "Une exigence"
-              : `${displayed.length} univers, une exigence`}
+              ? 'Notre rayon'
+              : `Nos ${displayed.length} rayons`}
           </h2>
           <div className="gold-divider mt-6" />
           <p className="mt-6 text-ink-mute">
-            Chaque pièce est inspectée, nettoyée et reconditionnée avant
-            livraison. Marques premium, contrôlés dans notre atelier local.
+            Du mobilier neuf, livré partout en France. Chaque modèle se
+            décline, et chaque version affiche son prix.
           </p>
         </div>
       </Reveal>

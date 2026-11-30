@@ -41,13 +41,13 @@ export function ExceptionPieces({ products }: ExceptionPiecesProps) {
               <Star className="h-3.5 w-3.5" strokeWidth={1.5} />
             </div>
             <h2 className="text-display mt-5 font-serif text-ivory leading-[1.1]">
-              Nos pièces d&apos;exception
+              Notre sélection du moment
             </h2>
             <div className="h-px w-16 bg-gold mx-auto mt-7" />
             <p className="mt-7 text-ivory/70 leading-relaxed">
-              Modèles iconiques, éditions limitées, pièces de collection.
-              Chaque mois, quelques raretés passent par notre atelier —
-              celles qu&apos;on prend le temps de présenter une par une.
+              Les modèles que nous mettons en avant ce mois-ci : ceux dont la
+              finition, le format ou le rapport qualité-prix méritent qu&apos;on
+              s&apos;y arrête.
             </p>
           </div>
         </Reveal>
@@ -127,7 +127,7 @@ export function ExceptionPieces({ products }: ExceptionPiecesProps) {
 
         <Reveal>
           <p className="mt-12 text-center text-xs uppercase tracking-widest text-ivory/40">
-            Pièces uniques — disponibilité en temps réel sur les fiches produit
+            Prix et versions détaillés sur chaque fiche produit
           </p>
         </Reveal>
       </div>

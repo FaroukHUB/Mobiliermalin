@@ -5,7 +5,7 @@ import { ProductCard, type ProductCardData } from '@/components/product/ProductC
 import { urlFor, type SanityProduct } from '@/lib/sanity'
 
 /**
- * "Entrées cette semaine à l'atelier" — les dernières pièces publiées.
+ * "Derniers modèles ajoutés" — les dernières fiches publiées.
  *
  * Alimentée automatiquement par la date d'ajout dans Sanity : rien à
  * gérer, la section se met à jour à chaque nouveau produit publié.
@@ -57,14 +57,13 @@ export function LatestArrivals({ products }: LatestArrivalsProps) {
       <Reveal>
         <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="eyebrow">Arrivages</p>
+            <p className="eyebrow">Nouveautés</p>
             <h2 className="text-h1 mt-2 font-serif">
-              Entrées cette semaine à l&apos;atelier
+              Derniers modèles ajoutés
             </h2>
             <p className="mt-3 max-w-xl leading-relaxed text-ink-mute">
-              Notre stock se renouvelle au rythme des entreprises qui changent
-              de mobilier. Voici les dernières pièces contrôlées et mises en
-              ligne.
+              Le catalogue s&apos;étoffe régulièrement. Voici les dernières
+              fiches mises en ligne.
             </p>
           </div>
           <Link

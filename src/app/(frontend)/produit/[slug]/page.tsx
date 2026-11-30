@@ -65,7 +65,7 @@ export async function generateMetadata({
     description:
       product.seo?.metaDescription ||
       product.shortDescription ||
-      `${product.name} reconditionné, préparé dans notre atelier local. Livraison Marseille, PACA, France.`,
+      `${product.name} — mobilier neuf, livré partout en France. Prix de la livraison affiché avant le paiement, garantie 2 ans.`,
     alternates: { canonical: canonicalPath },
     ...(product.seo?.noIndex && {
       robots: { index: false, follow: true },

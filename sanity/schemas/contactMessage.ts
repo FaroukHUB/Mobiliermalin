@@ -45,13 +45,20 @@ export const contactMessage = {
       readOnly: true,
       options: {
         list: [
-          { value: 'achat', title: 'Achat de mobilier reconditionné' },
+          { value: 'conseil', title: 'Une question avant d\u2019acheter' },
           { value: 'devis-livraison', title: 'Devis livraison pour un produit' },
-          { value: 'vidage', title: 'Vidage de locaux / reprise' },
-          { value: 'mixte', title: 'Achat ET vidage' },
-          { value: 'lld', title: 'Location longue durée (LLD)' },
-          { value: 'devis', title: 'Demande de devis détaillé' },
+          { value: 'quantite', title: 'Commande en quantité' },
+          { value: 'commande', title: 'Suivi d\u2019une commande passée' },
+          { value: 'sav', title: 'Problème sur un meuble livré' },
+          { value: 'retour', title: 'Retour ou rétractation' },
           { value: 'autre', title: 'Autre demande' },
+          // Valeurs héritées du mobilier de bureau, conservées pour que
+          // les anciens messages restent lisibles dans Studio.
+          { value: 'achat', title: '(ancien) Achat de reconditionné' },
+          { value: 'vidage', title: '(ancien) Vidage de locaux' },
+          { value: 'mixte', title: '(ancien) Achat et vidage' },
+          { value: 'lld', title: '(ancien) Location longue durée' },
+          { value: 'devis', title: '(ancien) Devis détaillé' },
         ],
       },
     },
@@ -110,13 +117,18 @@ export const contactMessage = {
       handled?: boolean
     }) {
       const labels: Record<string, string> = {
-        achat: 'Achat',
+        conseil: 'Question avant achat',
         'devis-livraison': 'Devis livraison',
-        vidage: 'Vidage de locaux',
-        mixte: 'Achat + vidage',
-        lld: 'LLD',
-        devis: 'Devis détaillé',
+        quantite: 'Commande en quantité',
+        commande: 'Suivi de commande',
+        sav: 'Problème après livraison',
+        retour: 'Retour / rétractation',
         autre: 'Autre',
+        achat: 'Achat (ancien)',
+        vidage: 'Vidage (ancien)',
+        mixte: 'Achat + vidage (ancien)',
+        lld: 'LLD (ancien)',
+        devis: 'Devis détaillé (ancien)',
       }
       const date = receivedAt
         ? new Date(receivedAt).toLocaleDateString('fr-FR', {

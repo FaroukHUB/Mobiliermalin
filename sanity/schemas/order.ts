@@ -15,8 +15,9 @@ const STATUSES = [
 ]
 
 const FULFILLMENT_MODES = [
-  { title: '🏬 Retrait au showroom', value: 'pickup' },
   { title: '🚚 Livraison', value: 'delivery' },
+  // Conservé pour les commandes d'avant l'arrêt de la vente sur place.
+  { title: '🏬 Retrait (ancien)', value: 'pickup' },
 ]
 
 export const order = {

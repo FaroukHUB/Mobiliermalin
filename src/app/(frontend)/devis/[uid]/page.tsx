@@ -272,7 +272,7 @@ export default async function QuoteAcceptPage({
                     : 'Livraison — formule à choisir ci-dessous'
                   : shippingFee > 0
                     ? `Livraison à ${quote.shippingAddress.city}`
-                    : `Retrait au showroom — La Penne-sur-Huveaune (gratuit)`}
+                    : `Livraison (offerte)`}
               </td>
               <td className="px-3 py-3 text-center text-ink">1</td>
               <td className="px-3 py-3 text-right text-ink">

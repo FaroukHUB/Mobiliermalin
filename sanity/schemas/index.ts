@@ -4,7 +4,6 @@ import { category } from './category'
 import { siteSettings } from './siteSettings'
 import { heroSlide } from './heroSlide'
 import { quote } from './quote'
-import { qualityGuide } from './qualityGuide'
 import { order } from './order'
 import { blogPost } from './blogPost'
 import { guideCluster } from './guideCluster'
@@ -20,7 +19,6 @@ export const schemaTypes: SchemaTypeDefinition[] = [
   siteSettings as unknown as SchemaTypeDefinition,
   heroSlide as unknown as SchemaTypeDefinition,
   quote as unknown as SchemaTypeDefinition,
-  qualityGuide as unknown as SchemaTypeDefinition,
   order as unknown as SchemaTypeDefinition,
   blogPost as unknown as SchemaTypeDefinition,
   guideCluster as unknown as SchemaTypeDefinition,

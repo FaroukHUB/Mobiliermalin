@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   // Le template layout ajoute déjà « | Mobilier Malin » — pas de duplication ici.
   title: 'Votre panier',
   description:
-    'Récapitulatif des articles sélectionnés. Payez en ligne pour un retrait au showroom, ou demandez un devis groupé pour une livraison.',
+    'Récapitulatif de votre sélection. Indiquez votre code postal pour connaître le prix de la livraison, puis payez en ligne.',
   robots: { index: false, follow: true },
 }
 

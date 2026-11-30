@@ -43,14 +43,15 @@ function escapeXml(str: string): string {
     .replace(/'/g, '&apos;')
 }
 
-/** Mapping des états Sanity → conditions Google (new / refurbished / used) */
+/**
+ * Condition Google. Le catalogue est entièrement neuf ; les autres
+ * valeurs ne subsistent que pour d'anciennes fiches qui porteraient
+ * encore un état d'occasion.
+ */
 function mapCondition(
   sanityCondition?: string,
 ): 'new' | 'refurbished' | 'used' {
   if (!sanityCondition || sanityCondition === 'new') return 'new'
-  // Tout le mobilier passé par notre atelier (excellent, très bon, bon,
-  // état correct) est reconditionné → "refurbished" est le mapping Google
-  // le plus précis pour Mobilier Malin.
   return 'refurbished'
 }
 
@@ -110,6 +111,8 @@ function buildDescription(product: SanityProduct): string {
   if (product.brand) parts.push(`Marque ${product.brand}`)
   if (product.condition && product.condition !== 'new') {
     parts.push('reconditionné')
+  } else {
+    parts.push('neuf')
   }
   const dims = [
     product.widthCm ? `L ${product.widthCm} cm` : null,
@@ -195,11 +198,14 @@ function buildItem(product: SanityProduct): string | null {
       <g:product_type>${escapeXml(productType)}</g:product_type>
       ${mpnXml}
       ${identifierExistsXml}
-      <g:shipping>
-        <g:country>FR</g:country>
-        <g:service>Retrait showroom</g:service>
-        <g:price>0.00 EUR</g:price>
-      </g:shipping>
+      <!--
+        Pas de bloc g:shipping : le flux annonçait « Retrait showroom,
+        0,00 EUR » alors que tout est livré et que le tarif dépend du
+        code postal et du montant. Déclarer une livraison gratuite qui
+        n'existe pas expose à une suspension du compte Merchant Center.
+        Les frais se paramètrent dans Merchant Center, ou se calculeront
+        ici par région à partir de la grille du transporteur.
+      -->
     </item>`
 }
 

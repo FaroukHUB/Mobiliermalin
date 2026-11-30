@@ -57,8 +57,8 @@ export default async function QuoteSuccessPage({
 
       <p className="mt-8 text-ink-soft leading-relaxed max-w-xl mx-auto">
         Votre facture officielle PDF vous a été envoyée par email (délai
-        2-5 minutes). Notre équipe organise maintenant la livraison ou le
-        retrait de votre commande.
+        2-5 minutes). Nous transmettons la commande, puis le transporteur
+        vous appelle pour convenir du rendez-vous de livraison.
       </p>
 
       {/* ─── QR Code Google Review ─────────────────────── */}

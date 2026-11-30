@@ -253,7 +253,7 @@ export async function POST(
   )
   stripeParams.append(
     'invoice_creation[invoice_data][footer]',
-    'Produits reconditionnés et contrôlés dans notre atelier de La Penne-sur-Huveaune. Retour sous 14 jours pour les particuliers (loi Hamon). Mobilier Malin — SARL 2 M.',
+    'Mobilier neuf, garantie légale de conformité 2 ans. Retour sous 14 jours pour les particuliers, frais de renvoi à leur charge. Mobilier Malin — SARL 2 M.',
   )
   stripeParams.append(
     'invoice_creation[invoice_data][metadata][quote_numero]',
