@@ -6,7 +6,7 @@ import { LEGAL } from '@/lib/legal'
 export const metadata: Metadata = {
   title: 'Questions fréquentes',
   description:
-    'Réponses aux questions les plus posées sur Mobilier Malin : reconditionnement, livraison, garantie, paiement, rétractation, vidage de locaux.',
+    'Réponses aux questions les plus posées : mobilier neuf, formules et tarifs de livraison, garantie deux ans, paiement, facture, rétractation.',
   alternates: { canonical: '/faq' },
 }
 
@@ -15,16 +15,16 @@ const FAQS = [
     category: 'Le mobilier',
     items: [
       {
-        q: 'Que veut dire "mobilier reconditionné" exactement ?',
-        a: "Chaque pièce que nous remettons à la vente passe par notre atelier de La Penne-sur-Huveaune. Inspection complète, démontage si nécessaire, nettoyage en profondeur, remplacement des composants défaillants (vérins, roulettes, mécanismes), remontage et contrôle final. C'est différent d'un simple revente d'occasion : le produit est remis en condition d'usage professionnel.",
+        q: 'Vos meubles sont-ils neufs ?',
+        a: "Oui, tous. Canapés et lits coffres sont neufs, jamais utilisés, livrés dans leur emballage d\u2019origine. Mobilier Malin a longtemps vendu du mobilier de bureau d\u2019occasion : cette activité est arrêtée, le catalogue est désormais entièrement neuf.",
       },
       {
-        q: "D'où viennent vos meubles ?",
-        a: 'Principalement de réaménagements d\'entreprises régionales (sièges sociaux, agences, cabinets) qui changent leur mobilier tous les sept à dix ans. Nous récupérons souvent des plateaux entiers de Steelcase, Vitra, Haworth ou Herman Miller — des marques pensées pour durer vingt ans en environnement pro.',
+        q: 'Qui fabrique les modèles que vous vendez ?',
+        a: "Ils viennent de la gamme Trust Industrie, dont nous sommes distributeur. Votre vendeur reste la SARL 2 M, qui exploite Mobilier Malin : c\u2019est elle qui encaisse, qui facture et qui répond de la garantie.",
       },
       {
-        q: "Comment connaître l'état exact d'un produit avant de l'acheter ?",
-        a: "Chaque fiche produit indique un état (excellent, très bon, bon, satisfaisant) avec plusieurs photographies. Pour les fauteuils ou pièces premium, nous recommandons une visite au showroom pour essayer en personne. Vous pouvez aussi nous appeler ou nous envoyer un message — nous répondons sous 24 h ouvrées avec des précisions et des photos supplémentaires si nécessaire.",
+        q: 'Comment choisir sans voir le meuble ?',
+        a: "Chaque fiche donne les dimensions, les matières et plusieurs photos, et le prix de chaque version s\u2019affiche dès que vous la sélectionnez. En cas de doute sur une taille ou une teinte, appelez-nous avant de commander : c\u2019est plus simple que de renvoyer un canapé. Et si le meuble ne vous convient pas, vous avez quatorze jours pour changer d\u2019avis.",
       },
     ],
   },
@@ -33,36 +33,37 @@ const FAQS = [
     items: [
       {
         q: 'Quels moyens de paiement acceptez-vous ?',
-        a: "Carte bancaire (Visa, Mastercard, American Express) via Stripe — paiement sécurisé certifié PCI-DSS. Pour les commandes professionnelles importantes, le virement bancaire est possible (coordonnées transmises sur demande). En showroom, l'espèce et la carte sont acceptées.",
+        a: "Carte bancaire (Visa, Mastercard, American Express) via Stripe, en paiement sécurisé. Pour une commande professionnelle importante, le virement est possible : demandez-nous les coordonnées bancaires avant de valider.",
       },
       {
         q: 'Puis-je payer en plusieurs fois ?',
-        a: "Selon les conditions de Stripe au moment de la commande, le paiement en 3 ou 4 fois peut être proposé. Pour les commandes professionnelles avec devis personnalisé, nous étudions au cas par cas un échelonnement adapté.",
+        a: "Selon les conditions de Stripe au moment de la commande, le paiement en trois ou quatre fois peut être proposé à l\u2019écran de paiement. Nous n\u2019avons pas la main dessus : c\u2019est Stripe qui décide de l\u2019éligibilité.",
       },
       {
         q: 'Recevrai-je une facture ?',
-        a: "Oui. Une facture conforme (avec TVA) est émise pour chaque commande, transmise par email après paiement. Pour les entreprises, indiquez votre numéro de TVA intracommunautaire dans la commande ou par email.",
+        a: "Oui, pour chaque commande, envoyée par email dès le paiement validé. Elle porte la TVA, le détail des articles et le montant de la livraison. Pour une entreprise, indiquez votre numéro de TVA intracommunautaire par email après la commande, nous le reportons sur la facture.",
       },
     ],
   },
   {
-    category: 'Livraison & retrait',
+    category: 'Livraison',
     items: [
       {
-        q: 'Où êtes-vous situés ?',
-        a: `${LEGAL.showroom.ligne1}, ${LEGAL.showroom.codePostal} ${LEGAL.showroom.ville}. À cinq minutes d'Aubagne, quinze minutes de Marseille-Joliette, trente-cinq minutes d'Aix-en-Provence. Ouvert du lundi au vendredi de 9 h à 17 h, samedi et dimanche sur rendez-vous au ${LEGAL.telephone}.`,
+        q: 'Peut-on venir retirer sa commande ?',
+        a: "Non. Nous vendons uniquement à distance : il n\u2019y a ni magasin ni showroom à visiter, et le dépôt n\u2019accueille pas de clients. Tout est livré.",
       },
       {
-        q: 'Livrez-vous sur Nice et la Côte d\'Azur ?',
-        a: "Oui. Compte tenu de la demande croissante depuis Nice, nous organisons une à deux journées de livraison dédiées à la Côte d'Azur, ce qui permet de mutualiser les déplacements et de réduire le coût de livraison pour chaque client. Devis sous 24 h ouvrées avec la prochaine date de tournée disponible.",
+        q: 'Où livrez-vous ?',
+        a: "Partout en France métropolitaine et en Corse. Quelques communes isolées échappent à la grille du transporteur : le panier vous le dit immédiatement, et un appel suffit pour chercher une solution.",
       },
       {
-        q: 'Le retrait au showroom est-il gratuit ?',
-        a: "Oui, totalement. Vous choisissez votre créneau de retrait, vous venez chercher votre commande à l'heure choisie, et nous vous aidons à charger dans votre véhicule. Café offert.",
+        q: 'Combien coûte la livraison ?',
+        a: "Cela dépend de votre code postal, du montant de la commande et de la formule retenue : au pied de l\u2019immeuble, dans la pièce de votre choix, ou montée et installée. Indiquez votre code postal dans le panier et le prix exact s\u2019affiche avant le paiement, sans surprise après.",
+        link: { href: '/livraison', label: 'Tout savoir sur la livraison' },
       },
       {
-        q: 'Combien coûte la livraison à domicile ?',
-        a: "Le coût dépend du volume, de l'adresse exacte, de l'étage et des contraintes d'accès (ascenseur, parking). Tout est détaillé dans le devis transmis sous 24 h ouvrées. Aucun frais caché.",
+        q: 'Quand serai-je livré ?',
+        a: "Après le paiement, nous transmettons la commande, puis le transporteur vous appelle pour convenir du jour et du créneau. C\u2019est pour cela que votre numéro de téléphone est demandé au moment de payer.",
       },
     ],
   },
@@ -70,34 +71,31 @@ const FAQS = [
     category: 'Garanties & service après-vente',
     items: [
       {
-        q: 'Comment est préparé votre mobilier reconditionné ?',
-        a: "Chaque pièce est démontée, contrôlée et préparée dans notre propre atelier au 18 chemin Noël Robion, à La Penne-sur-Huveaune. Contrôle qualité en 7 points avant chaque mise en vente. Notre équipe technique reste joignable directement après achat, sans passer par un SAV externalisé. Les garanties légales (conformité 12 mois sur les biens d'occasion, vices cachés 2 ans) s'appliquent de plein droit.",
+        q: 'Quelle garantie sur un meuble neuf ?',
+        a: "La garantie légale de conformité de deux ans s\u2019applique, ainsi que la garantie contre les vices cachés. En cas de problème, vous nous appelez, nous : pas de SAV externalisé, pas de renvoi vers le fabricant.",
       },
       {
-        q: 'Que se passe-t-il si un produit arrive endommagé ?',
-        a: "Mentionnez-le sur le bon de livraison au moment de la réception et signalez-nous l'incident sous 48 h par email avec des photos. Selon la nature du dommage, nous proposons un remplacement, une réparation ou un remboursement.",
+        q: 'Que se passe-t-il si le meuble arrive abîmé ?',
+        a: "Vérifiez la marchandise devant le livreur et notez précisément les réserves sur le bon de livraison — c\u2019est ce document qui engage le transporteur. Prévenez-nous le jour même avec des photos : selon le cas, nous faisons remplacer, réparer ou rembourser.",
       },
       {
-        q: 'Puis-je renvoyer un produit si finalement il ne me convient pas ?',
-        a: 'Oui. Vous bénéficiez du droit légal de rétractation de 14 jours à compter de la réception, sans avoir à justifier de motif. La démarche est gratuite et entièrement guidée depuis notre page dédiée.',
+        q: 'Puis-je renvoyer un produit s\u2019il ne me convient pas ?',
+        a: "Oui, dans les quatorze jours suivant la réception, sans avoir à vous justifier. Le meuble doit repartir complet et emballé, et les frais de retour sont à votre charge sauf accord contraire. Prévenez-nous avant de renvoyer quoi que ce soit : nous organisons l\u2019enlèvement.",
         link: { href: '/retractation', label: 'Exercer mon droit de rétractation' },
       },
     ],
   },
   {
-    category: 'Services associés',
+    category: 'Commandes professionnelles',
     items: [
       {
-        q: 'Vous proposez de vider mes locaux, comment ça marche ?',
-        a: 'Nous nous déplaçons pour évaluer le volume, identifier ce qui peut être repris (réutilisé dans nos circuits) et ce qui doit partir au recyclage. Un devis est établi en conséquence — il peut être positif (paiement de notre part si la valeur de reprise est forte) ou nul.',
+        q: 'Puis-je commander plusieurs exemplaires du même modèle ?',
+        a: "Oui, mais appelez-nous avant de valider : au-delà de quelques pièces, le délai et le tarif de transport se négocient, et nous préférons vous l\u2019annoncer avant que vous ne payiez.",
       },
       {
-        q: 'Est-ce que vous louez du mobilier sur la durée ?',
-        a: 'Oui, nous proposons de la location longue durée (LLD) pour les entreprises qui préfèrent lisser leur investissement mobilier sur plusieurs années.',
-      },
-      {
-        q: "Pouvez-vous équiper plusieurs postes d'un coup ?",
-        a: "C'est même notre spécialité. Pour les commandes de plus de dix postes, nous pouvons nous déplacer dans vos locaux pour mesurer l'espace, conseiller sur l'agencement et bâtir un devis adapté à votre réalité — pas une grille générique.",
+        q: 'Faites-vous des devis ?',
+        a: "Oui. Remplissez votre panier puis demandez un devis livraison, ou écrivez-nous directement avec les modèles et les quantités. Vous recevez un devis chiffré, valable et payable en ligne si vous l\u2019acceptez.",
+        link: { href: '/contact', label: 'Nous écrire' },
       },
     ],
   },

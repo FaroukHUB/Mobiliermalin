@@ -22,12 +22,23 @@ const nextConfig = {
         destination: 'https://mobiliermalin.com/:path*',
         permanent: true,
       },
-      // Ancienne URL Marseille (raccourcie pour meilleur CTR / SEO)
-      {
-        source: '/mobilier-bureau-occasion-marseille',
-        destination: '/bureau-occasion-marseille',
-        permanent: true,
-      },
+      // ─────────────────────────────────────────────────────────────
+      // Fin de l'activité mobilier de bureau d'occasion. Les pages de
+      // ce commerce (blog, guides, charte qualité, attestation RSE,
+      // landings par ville, rayons bureau) n'existent plus. Chacune
+      // renvoie vers la page qui la remplace le mieux, pour ne pas
+      // laisser de 404 à Google ni aux visiteurs qui ont gardé un lien.
+      // ─────────────────────────────────────────────────────────────
+      { source: '/blog', destination: '/boutique', permanent: true },
+      { source: '/blog/:slug*', destination: '/boutique', permanent: true },
+      { source: '/guides', destination: '/boutique', permanent: true },
+      { source: '/guides/:path*', destination: '/boutique', permanent: true },
+      { source: '/charte-qualite', destination: '/livraison', permanent: true },
+      { source: '/attestation-rse', destination: '/notre-demarche', permanent: true },
+      // Landings par ville et rayons bureau, supprimés avec l'activité
+      { source: '/bureau-occasion-:ville', destination: '/boutique', permanent: true },
+      { source: '/mobilier-bureau-occasion-marseille', destination: '/boutique', permanent: true },
+      { source: '/mobilier-bureau-reconditionne-:ville', destination: '/boutique', permanent: true },
       // ─────────────────────────────────────────────────────────────
       // 301 depuis les URL de l'ancien site WordPress toujours vues
       // par Google dans la Search Console. Objectif : rendre chaque
@@ -43,37 +54,6 @@ const nextConfig = {
       {
         source: '/politique-de-confidentialite/',
         destination: '/politique-confidentialite',
-        permanent: true,
-      },
-      {
-        source: '/mobilier-bureau-reconditionne-aix-en-provence',
-        destination: '/bureau-occasion-aix-en-provence',
-        permanent: true,
-      },
-      {
-        source: '/mobilier-bureau-reconditionne-aix-en-provence/',
-        destination: '/bureau-occasion-aix-en-provence',
-        permanent: true,
-      },
-      // Autres slugs "reconditionné" possiblement crawlés par Google
-      {
-        source: '/mobilier-bureau-reconditionne-marseille',
-        destination: '/bureau-occasion-marseille',
-        permanent: true,
-      },
-      {
-        source: '/mobilier-bureau-reconditionne-aubagne',
-        destination: '/bureau-occasion-aubagne',
-        permanent: true,
-      },
-      {
-        source: '/mobilier-bureau-reconditionne-toulon',
-        destination: '/bureau-occasion-toulon',
-        permanent: true,
-      },
-      {
-        source: '/mobilier-bureau-reconditionne-nice',
-        destination: '/bureau-occasion-nice',
         permanent: true,
       },
       // Toute URL héritée WordPress (thème + wp-content / wp-includes)
@@ -104,16 +84,16 @@ const nextConfig = {
       // est la source de vérité Sanity (utilisé par les 8 pages ville
       // via CATEGORY_SLUG). Le slug long `bureaux-individuels` était
       // un fallback statique historique.
-      {
-        source: '/categorie/bureaux-individuels',
-        destination: '/categorie/bureau',
-        permanent: true,
-      },
-      {
-        source: '/categorie/bureaux-individuels/',
-        destination: '/categorie/bureau',
-        permanent: true,
-      },
+      // Rayons de l'ancien catalogue bureau : ils existent encore dans
+      // Sanity mais sans produit, donc sans page. On renvoie au catalogue.
+      { source: '/categorie/bureaux-individuels', destination: '/boutique', permanent: true },
+      { source: '/categorie/fauteuils-ergonomiques', destination: '/boutique', permanent: true },
+      { source: '/categorie/armoires-rangements', destination: '/boutique', permanent: true },
+      { source: '/categorie/chaises-accueil-reunion', destination: '/boutique', permanent: true },
+      { source: '/categorie/chaises-formation', destination: '/boutique', permanent: true },
+      { source: '/categorie/tables-de-reunion', destination: '/boutique', permanent: true },
+      { source: '/categorie/espaces-detente', destination: '/boutique', permanent: true },
+      { source: '/categorie/caissons', destination: '/boutique', permanent: true },
     ]
   },
   // Sécurité + signal SEO : HSTS force https sur tous les liens

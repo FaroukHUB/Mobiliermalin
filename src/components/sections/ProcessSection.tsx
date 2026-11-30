@@ -3,28 +3,23 @@ import { Reveal } from '@/components/animations/Reveal'
 const STEPS = [
   {
     num: '01',
-    title: 'Sélection rigoureuse',
-    body: 'Nous achetons directement aux entreprises en transformation. Marques premium, état contrôlé, provenance documentée.',
+    title: 'Vous choisissez votre version',
+    body: 'Taille, coloris, matelas, sens de l\u2019angle : chaque combinaison a son prix, affiché avant d\u2019ajouter au panier. Aucune surprise à l\u2019étape suivante.',
   },
   {
     num: '02',
-    title: 'Reconditionnement en atelier',
-    body: 'Démontage, nettoyage profond, remplacement des pièces d\'usure, contrôle qualité 7 points dans nos ateliers d\'Aubagne.',
+    title: 'Vous voyez le prix de la livraison',
+    body: 'Indiquez votre code postal dans le panier : les formules disponibles chez vous s\u2019affichent avec leur tarif exact, calculé sur la grille du transporteur.',
   },
   {
     num: '03',
-    title: 'Mise en catalogue',
-    body: 'Photographie professionnelle, fiche détaillée avec dimensions, état, provenance. Fiche technique et attestation RSE générées.',
+    title: 'Vous payez en ligne',
+    body: 'Paiement sécurisé par carte. La facture part par email dès la validation, au nom de la SARL 2 M, avec le détail des articles et du transport.',
   },
   {
     num: '04',
-    title: 'Livraison & installation',
-    body: 'De 1 à 500 postes. Marseille, PACA, France entière. Montage sur place inclus pour les commandes professionnelles.',
-  },
-  {
-    num: '05',
-    title: 'Suivi & seconde vie',
-    body: 'Attestation de valorisation RSE, SAV réactif, rachat possible si vous changez d\'avis. Une relation, pas une transaction.',
+    title: 'Le transporteur vous appelle',
+    body: 'Il convient avec vous du jour et du créneau de livraison, puis dépose le mobilier selon la formule retenue : au pied de l\u2019immeuble, dans la pièce de votre choix, ou monté et installé.',
   },
 ]
 
@@ -33,14 +28,14 @@ export function ProcessSection() {
     <section className="container py-20 md:py-32">
       <Reveal>
         <div className="text-center max-w-2xl mx-auto mb-16">
-          <p className="eyebrow">Comment ça marche</p>
+          <p className="eyebrow">Comment ça se passe</p>
           <h2 className="text-display mt-3 font-serif">
-            Cinq étapes, une exigence
+            De votre choix à votre salon
           </h2>
           <div className="gold-divider mt-6" />
           <p className="mt-6 text-ink-mute">
-            De l&apos;atelier à votre bureau, chaque pièce passe par un parcours
-            méthodique pour garantir qualité et fiabilité.
+            Quatre étapes, et le prix est connu dès la première. Nous vendons
+            à distance, uniquement en livraison : rien ne se retire sur place.
           </p>
         </div>
       </Reveal>

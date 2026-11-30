@@ -43,13 +43,8 @@ interface HeaderProps {
 
 // Pages secondaires de la nav (à côté du mega-menu Catalogue)
 const SECONDARY_NAV = [
-  { label: 'Services', href: '#', children: [
-    { label: 'Attestation RSE', href: '/attestation-rse' },
-    { label: 'Charte qualité', href: '/charte-qualite' },
-  ]},
+  { label: 'Livraison', href: '/livraison' },
   { label: 'Notre démarche', href: '/notre-demarche' },
-  { label: 'Guides', href: '/guides' },
-  { label: 'Blog', href: '/blog' },
   { label: 'Contact', href: '/contact' },
 ] as const
 
@@ -159,54 +154,16 @@ export function Header({ logo, categories = [], showcase = null }: HeaderProps =
             </div>
           )}
 
-          {/* Services dropdown */}
-          <div
-            className="relative"
-            onMouseEnter={() => openMega('services')}
-            onMouseLeave={scheduleClose}
-          >
-            <button
-              type="button"
-              onClick={() => setMegaOpen(megaOpen === 'services' ? null : 'services')}
-              aria-expanded={megaOpen === 'services'}
-              aria-haspopup="true"
-              className={cn(
-                'flex items-center gap-1.5 px-4 py-2 text-sm transition',
-                megaOpen === 'services'
-                  ? 'text-gold-dark'
-                  : 'text-ink hover:text-gold-dark',
-              )}
-            >
-              Services
-              <ChevronDown
-                className={cn(
-                  'h-3.5 w-3.5 transition-transform',
-                  megaOpen === 'services' && 'rotate-180',
-                )}
-                strokeWidth={2}
-              />
-            </button>
-          </div>
-
           {/* Liens simples */}
-          <Link
-            href="/notre-demarche"
-            className="px-4 py-2 text-sm text-ink hover:text-gold-dark transition"
-          >
-            Notre démarche
-          </Link>
-          <Link
-            href="/blog"
-            className="px-4 py-2 text-sm text-ink hover:text-gold-dark transition"
-          >
-            Blog
-          </Link>
-          <Link
-            href="/contact"
-            className="px-4 py-2 text-sm text-ink hover:text-gold-dark transition"
-          >
-            Contact
-          </Link>
+          {SECONDARY_NAV.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="px-4 py-2 text-sm text-ink hover:text-gold-dark transition"
+            >
+              {item.label}
+            </Link>
+          ))}
         </nav>
 
         {/* CTA + panier + burger */}
@@ -215,7 +172,7 @@ export function Header({ logo, categories = [], showcase = null }: HeaderProps =
             href="/contact"
             className="hidden md:inline-flex btn-gold !py-2 !px-4 text-xs"
           >
-            Demander un devis
+            Nous contacter
           </Link>
           <Link
             href={SHOP_URL}
@@ -374,30 +331,6 @@ export function Header({ logo, categories = [], showcase = null }: HeaderProps =
         </div>
       )}
 
-      {/* ═══ DROPDOWN SERVICES ═══ */}
-      {megaOpen === 'services' && (
-        <div
-          className="hidden lg:block absolute top-full bg-ivory border border-line shadow-lg min-w-[260px]"
-          style={{ left: 'calc(50% - 130px)' }}
-          onMouseEnter={() => openMega('services')}
-          onMouseLeave={scheduleClose}
-        >
-          <ul className="py-3">
-            {SECONDARY_NAV[0].children.map((item) => (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  onClick={() => setMegaOpen(null)}
-                  className="block px-5 py-2.5 text-sm text-ink hover:bg-ivory-dark hover:text-gold-dark transition"
-                >
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
-
       {/* ═══ NAV MOBILE ═══ */}
       <div
         className={cn(
@@ -468,72 +401,24 @@ export function Header({ logo, categories = [], showcase = null }: HeaderProps =
             </div>
           )}
 
-          {/* Services (accordéon mobile) */}
-          <div className="border-b border-line">
-            <button
-              type="button"
-              onClick={() =>
-                setMobileExpanded(mobileExpanded === 'services' ? null : 'services')
-              }
-              className="w-full flex items-center justify-between py-3 text-base text-ink"
-              aria-expanded={mobileExpanded === 'services'}
-            >
-              <span>Services</span>
-              <ChevronDown
-                className={cn(
-                  'h-4 w-4 transition-transform',
-                  mobileExpanded === 'services' && 'rotate-180',
-                )}
-                strokeWidth={2}
-              />
-            </button>
-            {mobileExpanded === 'services' && (
-              <ul className="pb-4 pl-3 space-y-2">
-                {SECONDARY_NAV[0].children.map((item) => (
-                  <li key={item.href}>
-                    <Link
-                      href={item.href}
-                      onClick={() => setMobileOpen(false)}
-                      className="text-sm text-ink-soft inline-flex items-center gap-1.5"
-                    >
-                      <span className="text-gold-dark/50">→</span>
-                      {item.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
-
           {/* Liens simples */}
-          <Link
-            href="/notre-demarche"
-            onClick={() => setMobileOpen(false)}
-            className="py-3 text-base text-ink border-b border-line"
-          >
-            Notre démarche
-          </Link>
-          <Link
-            href="/blog"
-            onClick={() => setMobileOpen(false)}
-            className="py-3 text-base text-ink border-b border-line"
-          >
-            Blog
-          </Link>
-          <Link
-            href="/contact"
-            onClick={() => setMobileOpen(false)}
-            className="py-3 text-base text-ink border-b border-line"
-          >
-            Contact
-          </Link>
+          {SECONDARY_NAV.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              onClick={() => setMobileOpen(false)}
+              className="py-3 text-base text-ink border-b border-line"
+            >
+              {item.label}
+            </Link>
+          ))}
 
           <Link
             href="/contact"
             onClick={() => setMobileOpen(false)}
             className="btn-gold mt-4 self-start"
           >
-            Demander un devis
+            Nous contacter
           </Link>
         </nav>
       </div>

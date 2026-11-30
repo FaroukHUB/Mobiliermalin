@@ -1,23 +1,21 @@
 import type { MetadataRoute } from 'next'
 import { CATEGORIES } from '@/lib/categories-data'
-import { BLOG_ARTICLES } from '@/lib/blog-articles'
-import { getAllBlogPosts } from '@/lib/sanity-blog'
 import {
   getAllCategories,
   getAllProductSlugs,
   sanityClient,
 } from '@/lib/sanity'
-import {
-  getAllGuideClusters,
-  getAllGuideArticleSlugs,
-} from '@/lib/sanity-guides'
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://mobiliermalin.com'
 
 /**
  * Sitemap dynamique — généré à chaque revalidation.
- * Lit Sanity pour les produits + catégories afin que chaque nouvel ajout
- * dans Studio apparaisse automatiquement dans le sitemap soumis à Google.
+ *
+ * Il ne liste que ce qui existe : les pages du commerce actuel, les deux
+ * rayons et les fiches produits. Le blog, les guides, la charte qualité
+ * et l'attestation RSE appartenaient au mobilier de bureau d'occasion ;
+ * leurs URL sont désormais redirigées (voir next.config.mjs), elles n'ont
+ * donc rien à faire ici.
  */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date()
@@ -26,17 +24,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: `${siteUrl}`, lastModified: now, changeFrequency: 'weekly', priority: 1.0 },
     { url: `${siteUrl}/boutique`, lastModified: now, changeFrequency: 'daily', priority: 0.9 },
-    { url: `${siteUrl}/notre-demarche`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${siteUrl}/attestation-rse`, lastModified: now, changeFrequency: 'monthly', priority: 0.6 },
-    { url: `${siteUrl}/charte-qualite`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${siteUrl}/livraison`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${siteUrl}/notre-demarche`, lastModified: now, changeFrequency: 'monthly', priority: 0.6 },
     { url: `${siteUrl}/contact`, lastModified: now, changeFrequency: 'yearly', priority: 0.4 },
     { url: `${siteUrl}/faq`, lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
-    { url: `${siteUrl}/blog`, lastModified: now, changeFrequency: 'monthly', priority: 0.4 },
-    // Cocon sémantique — Sprint 2
-    { url: `${siteUrl}/guides`, lastModified: now, changeFrequency: 'weekly', priority: 0.85 },
-    // Landing pages nationales — Phase 1
-    // Landing pages nationales — Phase 2 (V2)
-    // Landing pages nationales — Phase 3 (marques + modèle star)
     { url: `${siteUrl}/retractation`, lastModified: now, changeFrequency: 'yearly', priority: 0.3 },
     { url: `${siteUrl}/mentions-legales`, lastModified: now, changeFrequency: 'yearly', priority: 0.2 },
     { url: `${siteUrl}/cgv`, lastModified: now, changeFrequency: 'yearly', priority: 0.2 },
@@ -44,7 +35,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${siteUrl}/cookies`, lastModified: now, changeFrequency: 'yearly', priority: 0.2 },
   ]
 
-  // 2) Catégories hardcodées (les 7 "univers" historiques)
+  // 2) Les deux rayons, décrits en statique
   const hardcodedCategoryRoutes: MetadataRoute.Sitemap = CATEGORIES.map((c) => ({
     url: `${siteUrl}/categorie/${c.slug}`,
     lastModified: now,
@@ -52,7 +43,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.8,
   }))
 
-  // 3) Catégories Sanity (créées par le client : Assise, Bureau, Rangement, etc.)
+  // 3) Catégories Sanity. getAllCategories ne renvoie que celles qui ont
+  // au moins un produit publié : les rayons vides de l'ancien catalogue
+  // ne sont pas soumis à Google.
   let sanityCategoryRoutes: MetadataRoute.Sitemap = []
   try {
     const sanityCategories = await getAllCategories()
@@ -93,64 +86,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // idem
   }
 
-  // 5) Articles de blog — Sanity + hardcodés (dédup par URL en aval)
-  const blogRoutesStatic: MetadataRoute.Sitemap = BLOG_ARTICLES.map((a) => ({
-    url: `${siteUrl}/blog/${a.slug}`,
-    lastModified: new Date(a.updatedAt),
-    changeFrequency: 'monthly',
-    priority: 0.6,
-  }))
-  let blogRoutesSanity: MetadataRoute.Sitemap = []
-  try {
-    const posts = await getAllBlogPosts()
-    blogRoutesSanity = posts.map((p) => ({
-      url: `${siteUrl}/blog/${p.slug.current}`,
-      lastModified: new Date(p._updatedAt),
-      changeFrequency: 'monthly' as const,
-      priority: 0.6,
-    }))
-  } catch {
-    // Sanity indispo au build → on retombe sur le hardcodé seul
-  }
-  const blogRoutes = [...blogRoutesSanity, ...blogRoutesStatic]
-
-  // 6) Cocon sémantique — clusters + articles guides (Sprint 2)
-  let guideRoutes: MetadataRoute.Sitemap = []
-  try {
-    const [clusters, articleSlugs] = await Promise.all([
-      getAllGuideClusters(),
-      getAllGuideArticleSlugs(),
-    ])
-    const clusterUrls = clusters
-      .filter((c) => !c.seo?.noIndex)
-      .map<MetadataRoute.Sitemap[number]>((c) => ({
-        url: `${siteUrl}/guides/${c.slug.current}`,
-        lastModified: now,
-        changeFrequency: 'weekly',
-        priority: 0.75,
-      }))
-    const articleUrls = articleSlugs
-      .filter((a) => a.clusterSlug && a.articleSlug)
-      .map<MetadataRoute.Sitemap[number]>((a) => ({
-        url: `${siteUrl}/guides/${a.clusterSlug}/${a.articleSlug}`,
-        lastModified: now,
-        changeFrequency: 'monthly',
-        priority: 0.65,
-      }))
-    guideRoutes = [...clusterUrls, ...articleUrls]
-  } catch {
-    // Sanity indispo — le sitemap reste valide sans les guides.
-  }
-
-  // Déduplique par URL (au cas où une catégorie hardcodée existerait aussi en Sanity)
+  // Déduplique par URL (une catégorie décrite en statique existe aussi en Sanity)
   const seen = new Set<string>()
   const all = [
     ...staticRoutes,
     ...hardcodedCategoryRoutes,
     ...sanityCategoryRoutes,
     ...productRoutes,
-    ...blogRoutes,
-    ...guideRoutes,
   ].filter((entry) => {
     if (seen.has(entry.url)) return false
     seen.add(entry.url)

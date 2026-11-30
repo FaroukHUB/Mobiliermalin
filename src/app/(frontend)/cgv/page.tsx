@@ -26,7 +26,7 @@ export default function CGVPage() {
             régissent les relations contractuelles entre la {LEGAL.formeJuridique}{' '}
             {LEGAL.raisonSociale} (ci-après « Mobilier Malin », le « Vendeur »)
             et toute personne physique ou morale (ci-après le « Client »)
-            effectuant un achat de mobilier reconditionné via le site
+            effectuant un achat de mobilier neuf via le site
             mobiliermalin.com ou via un devis transmis par Mobilier Malin.
           </p>
           <p className="mt-4">
@@ -54,24 +54,25 @@ export default function CGVPage() {
 
         <Section title="Article 3 — Produits">
           <p>
-            Les produits proposés sont du mobilier de bureau professionnel
-            reconditionné dans l&apos;atelier du Vendeur situé à La
-            Penne-sur-Huveaune. Chaque fiche produit précise la marque, la
-            référence, l&apos;état (excellent, très bon, bon, satisfaisant)
-            et les éventuelles particularités.
+            Les produits proposés sont du mobilier de maison{' '}
+            <strong className="text-ink">neuf</strong> — canapés et lits
+            coffres — issus de la gamme Trust Industrie, dont le Vendeur est
+            distributeur. Chaque fiche produit précise le modèle, les
+            dimensions, les matières et les déclinaisons disponibles (taille,
+            coloris, matelas, sens de l&apos;angle), chacune avec son prix.
           </p>
           <p className="mt-4">
             Les photographies sont aussi fidèles que possible mais ne sauraient
-            engager le Vendeur sur des aspects mineurs (nuances de teinte,
-            patines d&apos;usage cohérentes avec l&apos;état déclaré). En cas
-            de doute, le Client est invité à venir essayer le produit au
-            showroom ou à contacter le Vendeur avant achat.
+            engager le Vendeur sur des aspects mineurs, notamment les nuances
+            de teinte liées au rendu des écrans. En cas de doute sur une
+            dimension ou une matière, le Client est invité à contacter le
+            Vendeur avant de commander.
           </p>
           <p className="mt-4">
-            Le stock évolue en permanence&nbsp;; les produits sont vendus dans
-            la limite des quantités disponibles. En cas d&apos;indisponibilité
-            postérieure à la commande, le Client en est informé et remboursé
-            intégralement dans les meilleurs délais.
+            Les produits sont vendus dans la limite des disponibilités du
+            fournisseur. En cas d&apos;indisponibilité constatée après la
+            commande, le Client en est informé sans délai et intégralement
+            remboursé.
           </p>
         </Section>
 
@@ -83,11 +84,12 @@ export default function CGVPage() {
             livraison.
           </p>
           <p className="mt-4">
-            Les frais de livraison éventuels sont calculés et communiqués
-            avant validation de la commande, selon le volume, l&apos;adresse
-            de livraison, les contraintes d&apos;accès (étage, ascenseur) et
-            les éventuels services additionnels demandés (montage, mise en
-            place, débarras de l&apos;ancien mobilier).
+            Les frais de livraison sont calculés et affichés{' '}
+            <strong className="text-ink">avant le paiement</strong>, à partir
+            du code postal de livraison, du montant de la commande et de la
+            formule retenue par le Client (dépose au pied de l&apos;immeuble,
+            dépose dans la pièce de son choix, ou montage et installation).
+            Ils figurent sur la facture comme une ligne distincte.
           </p>
           <p className="mt-4">
             Mobilier Malin se réserve le droit de modifier ses prix à tout
@@ -97,22 +99,23 @@ export default function CGVPage() {
         </Section>
 
         <Section title="Article 5 — Commande">
-          <p>Le Client peut commander selon trois modalités :</p>
+          <p>
+            La vente se fait exclusivement à distance et en livraison. Le
+            Vendeur ne dispose d&apos;aucun point de vente ouvert au public,
+            et aucun retrait sur place n&apos;est possible. Le Client peut
+            commander selon deux modalités :
+          </p>
           <ol className="mt-4 space-y-3 list-decimal pl-5 text-[15px]">
             <li>
-              <strong className="text-ink">Achat en ligne avec retrait au showroom</strong>{' '}
-              — sélection du produit, choix d&apos;un créneau de retrait,
-              paiement en ligne via Stripe.
+              <strong className="text-ink">Achat en ligne</strong> — choix du
+              modèle et de sa déclinaison, saisie du code postal de livraison,
+              choix de la formule de livraison, puis paiement via Stripe.
             </li>
             <li>
-              <strong className="text-ink">Devis de livraison</strong> —
-              demande effectuée depuis la fiche produit ou via le formulaire
-              de contact, devis détaillé transmis sous 24 h ouvrées,
-              acceptation et paiement en ligne depuis l&apos;email reçu.
-            </li>
-            <li>
-              <strong className="text-ink">Vente directe au showroom</strong>{' '}
-              — visite, choix, règlement sur place (espèces, carte, virement).
+              <strong className="text-ink">Devis</strong> — demande effectuée
+              depuis le panier ou le formulaire de contact, devis détaillé
+              transmis sous 24 h ouvrées, acceptation et paiement en ligne
+              depuis l&apos;email reçu.
             </li>
           </ol>
           <p className="mt-4">
@@ -135,29 +138,35 @@ export default function CGVPage() {
           <ul className="mt-3 space-y-2 list-disc pl-5 text-[15px]">
             <li><strong className="text-ink">Carte bancaire en ligne</strong> via Stripe — Visa, Mastercard, American Express et les moyens de paiement locaux supportés au moment de la commande. Les paiements en plusieurs fois peuvent être proposés selon les conditions de Stripe.</li>
             <li><strong className="text-ink">Virement bancaire</strong> — pour les commandes professionnelles ou les volumes importants, sur demande, coordonnées transmises par email.</li>
-            <li><strong className="text-ink">Espèces</strong> — uniquement lors d&apos;un règlement directement au showroom de La Penne-sur-Huveaune.</li>
-            <li><strong className="text-ink">Chèque</strong> — sur demande, à l&apos;ordre de la SARL 2 M. La commande est préparée à réception et encaissement du chèque.</li>
+            <li><strong className="text-ink">Chèque</strong> — sur demande, à l&apos;ordre de la SARL 2 M. La commande est transmise au transporteur après encaissement effectif du chèque.</li>
           </ul>
         </Section>
 
-        <Section title="Article 7 — Livraison & retrait">
+        <Section title="Article 7 — Livraison">
           <p>
-            Le retrait au showroom est gratuit, du lundi au vendredi de 9 h à
-            17 h, samedi et dimanche sur rendez-vous, à l&apos;adresse {LEGAL.showroom.ligne1},{' '}
-            {LEGAL.showroom.codePostal} {LEGAL.showroom.ville}.
+            La livraison est assurée par un transporteur partenaire, partout
+            en France métropolitaine et en Corse. Trois formules peuvent être
+            proposées selon la commune&nbsp;: dépose au pied de
+            l&apos;immeuble, dépose dans la pièce choisie par le Client, ou
+            montage et installation avec reprise des emballages. Seules les
+            formules réellement disponibles à l&apos;adresse du Client lui
+            sont proposées, avec leur prix, avant le paiement.
           </p>
           <p className="mt-4">
-            La livraison est assurée par Mobilier Malin ou un prestataire
-            partenaire, dans un délai indicatif de 5 à 7 jours ouvrés sur
-            Marseille et le bassin aixois, et selon les créneaux de tournées
-            programmées pour Nice et la Côte d&apos;Azur. Les délais sont
-            confirmés au moment du devis.
+            Après la commande, le transporteur contacte le Client par
+            téléphone pour convenir de la date et du créneau de livraison. Le
+            Client s&apos;assure que le mobilier peut être acheminé jusqu&apos;au
+            lieu convenu (largeur des portes, cage d&apos;escalier,
+            ascenseur)&nbsp;; une livraison rendue impossible par un défaut
+            d&apos;accès non signalé peut donner lieu à une nouvelle
+            présentation facturée.
           </p>
           <p className="mt-4">
             Le risque pèse sur le Vendeur jusqu&apos;à la remise effective des
             produits au Client. En cas de dommage constaté à la livraison, le
-            Client doit l&apos;indiquer sur le bon de livraison et en informer
-            Mobilier Malin sous 48 h afin de permettre une résolution rapide.
+            Client doit porter des réserves précises sur le bon de livraison
+            et en informer Mobilier Malin sous 48 h, photographies à
+            l&apos;appui, afin de permettre une résolution rapide.
           </p>
         </Section>
 
@@ -180,10 +189,23 @@ export default function CGVPage() {
           </p>
           <p className="mt-4">
             Après notification, le Client dispose de 14 jours pour renvoyer
-            les produits dans leur état d&apos;origine. Mobilier Malin
-            rembourse l&apos;intégralité des sommes versées (produit + frais
-            de livraison standard) sous 14 jours à compter de la réception du
-            retour ou de la preuve d&apos;envoi.
+            les produits complets, dans leur emballage et en état de revente.
+            Mobilier Malin rembourse l&apos;intégralité des sommes versées
+            (prix des produits et frais de livraison standard) sous 14 jours
+            à compter de la récupération des produits ou de la preuve de leur
+            expédition.
+          </p>
+          <p className="mt-4">
+            <strong className="text-ink">Frais de retour.</strong> Conformément
+            à l&apos;article L221-23 du Code de la consommation, les frais de
+            renvoi sont à la charge du Client. S&apos;agissant de biens
+            volumineux qui ne peuvent être renvoyés par voie postale, le
+            retour est organisé par le Vendeur avec son transporteur&nbsp;: le
+            coût correspond au tarif d&apos;enlèvement appliqué à
+            l&apos;adresse du Client, du même ordre que les frais de livraison
+            payés à l&apos;aller. Il est communiqué au Client avant
+            l&apos;enlèvement, et peut être déduit du remboursement avec son
+            accord.
           </p>
           <p className="mt-4 text-sm bg-ivory-light border-l-4 border-gold p-4">
             Le droit de rétractation ne s&apos;applique pas aux contrats
@@ -201,9 +223,11 @@ export default function CGVPage() {
           <ul className="mt-4 space-y-3 text-[15px]">
             <li>
               <strong className="text-ink">Garantie légale de conformité</strong>{' '}
-              (art. L217-3 et suivants du Code de la consommation) — 12 mois
-              à compter de la délivrance pour les biens d&apos;occasion, sauf
-              accord exprès pour un délai inférieur conforme à la loi.
+              (art. L217-3 et suivants du Code de la consommation) —{' '}
+              <strong className="text-ink">2 ans</strong> à compter de la
+              délivrance, les produits vendus étant des biens neufs. Tout
+              défaut apparu dans les 24 mois est présumé exister au jour de la
+              délivrance.
             </li>
             <li>
               <strong className="text-ink">Garantie des vices cachés</strong>{' '}
@@ -215,10 +239,9 @@ export default function CGVPage() {
             Pour exercer une garantie légale, le Client contacte Mobilier
             Malin par email en décrivant le défaut constaté, accompagné si
             possible de photographies. Une solution (réparation, échange,
-            remboursement) est proposée sous 5 jours ouvrés. Nos produits
-            reconditionnés étant contrôlés dans notre atelier de La
-            Penne-sur-Huveaune avant mise en vente, notre équipe technique
-            connaît chaque pièce livrée et reste directement joignable.
+            remboursement) est proposée sous 5 jours ouvrés. Le Client
+            s&apos;adresse à Mobilier Malin, son vendeur, et n&apos;a pas à
+            se retourner vers le fabricant.
           </p>
         </Section>
 

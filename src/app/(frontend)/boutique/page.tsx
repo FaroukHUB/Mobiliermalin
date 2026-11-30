@@ -14,9 +14,9 @@ import { Breadcrumbs } from '@/components/seo/Breadcrumbs'
 export const revalidate = 900
 
 export const metadata: Metadata = {
-  title: 'Boutique — Catalogue de mobilier de bureau reconditionné',
+  title: 'Boutique — canapés et lits coffres neufs',
   description:
-    'Découvrez tout notre catalogue de mobilier de bureau premium reconditionné : bureaux, fauteuils, armoires, tables de réunion, caissons. Marques Steelcase, Herman Miller, Haworth, Vitra, préparés dans notre atelier local.',
+    'Tout le catalogue : canapés d\u2019angle, convertibles et modulables, lits coffres avec sommier et tête de lit. Mobilier neuf, livré partout en France, prix de la livraison connu avant le paiement.',
   alternates: { canonical: '/boutique' },
 }
 
@@ -184,9 +184,9 @@ export default async function BoutiquePage({
           </h1>
           <div className="gold-divider mx-0 mt-8" />
           <p className="mt-8 text-lg text-ink-soft leading-relaxed max-w-2xl">
-            Toutes nos pièces inspectées, nettoyées et reconditionnées dans
-            notre atelier de La Penne-sur-Huveaune. Steelcase, Herman Miller,
-            Haworth, Vitra — livraison France entière.
+            Canapés et lits coffres neufs, choisis dans la gamme Trust
+            Industrie. Chaque modèle se décline : taille, coloris, matelas,
+            sens de l\u2019angle. Livraison partout en France.
           </p>
         </div>
       </section>
@@ -373,14 +373,14 @@ export default async function BoutiquePage({
         ) : hasActiveFilter ? null : (
           <Reveal>
             <div className="bg-ivory-light border border-line p-10 md:p-16 text-center max-w-3xl mx-auto">
-              <p className="eyebrow">Stock en constante évolution</p>
+              <p className="eyebrow">Catalogue en cours de mise en ligne</p>
               <h2 className="font-serif text-2xl md:text-3xl text-ink mt-4">
-                Le catalogue arrive bientôt
+                Les modèles arrivent
               </h2>
               <p className="text-ink-mute mt-4 leading-relaxed">
-                Nous renouvelons notre stock chaque semaine. En attendant que
-                tout soit listé en ligne, contactez-nous : nous avons sûrement
-                ce que vous cherchez dans notre showroom d&apos;Aubagne.
+                Le catalogue s\u2019étoffe au fil des semaines. Vous cherchez un
+                format ou un coloris précis ? Dites-le nous, nous vous dirons
+                s\u2019il existe et sous quel délai.
               </p>
               <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
                 <Link href="/contact" className="btn-primary">
@@ -398,19 +398,19 @@ export default async function BoutiquePage({
       {/* CTA final */}
       <section className="bg-ink text-ivory">
         <div className="container py-16 md:py-20 text-center max-w-3xl mx-auto">
-          <p className="eyebrow text-gold">Vous ne trouvez pas votre bonheur ?</p>
+          <p className="eyebrow text-gold">Une hésitation ?</p>
           <h2 className="font-serif text-h1 mt-3 text-ivory">
-            On a sûrement la pièce qu&apos;il vous faut
+            Mieux vaut appeler que se tromper de taille
           </h2>
           <div className="h-px w-12 bg-gold mx-auto mt-6" />
           <p className="mt-6 text-ivory/70 leading-relaxed">
-            Notre stock dépasse souvent ce qui est listé en ligne. Décrivez-nous
-            votre besoin et notre équipe vous propose les pièces disponibles
-            sous 24 h.
+            Dimensions, matières, accès à votre étage, délai : nous avons la
+            réponse avant que vous ne commandiez, et c\u2019est plus simple que
+            de renvoyer un canapé.
           </p>
           <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
             <Link href="/contact" className="btn-gold inline-flex items-center gap-2">
-              Demander un devis sur-mesure
+              Poser une question
               <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
             </Link>
             <a href="tel:+33676617053" className="btn-outline-light">

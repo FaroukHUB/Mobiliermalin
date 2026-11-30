@@ -6,7 +6,7 @@ import { ContactForm } from '@/components/forms/ContactForm'
 export const metadata: Metadata = {
   title: 'Contact — réponse sous 24 h',
   description:
-    "Une question ? Un projet d'achat ou de vidage de locaux ? Contactez Mobilier Malin par téléphone, email ou via notre formulaire. Réponse garantie sous 24 h ouvrées.",
+    "Une question sur un canapé, une taille de lit, un délai ou une livraison ? Appelez-nous, écrivez-nous ou utilisez le formulaire. Réponse sous 24 h ouvrées.",
   alternates: { canonical: '/contact' },
 }
 
@@ -16,9 +16,9 @@ export default function ContactPage() {
       {/* Hero */}
       <section className="bg-ivory-dark border-b border-line">
         <div className="container py-16 md:py-20 max-w-4xl">
-          <p className="eyebrow">Parlons de votre projet</p>
+          <p className="eyebrow">Nous écrire</p>
           <h1 className="text-display mt-4 font-serif">
-            Acheter, vider, ou les deux ?
+            Une question avant de commander ?
           </h1>
           <div className="gold-divider mx-0 mt-6" />
           <p className="mt-6 text-lg text-ink-soft leading-relaxed">
@@ -55,15 +55,9 @@ export default function ContactPage() {
               />
               <ContactItem
                 icon={MapPin}
-                label="Entrepôt & showroom"
-                value={
-                  <>
-                    18 chemin Noël Robion
-                    <br />
-                    13821 La Penne-sur-Huveaune
-                  </>
-                }
-                hint="Ouvert du lundi au vendredi, samedi et dimanche sur rendez-vous"
+                label="Livraison"
+                value="Toute la France métropolitaine et la Corse"
+                hint="Vente à distance uniquement : pas de magasin, pas de retrait sur place"
               />
               <ContactItem
                 icon={Clock}
@@ -79,10 +73,11 @@ export default function ContactPage() {
             </div>
 
             <div className="bg-ivory-dark border border-line p-6">
-              <p className="font-serif text-lg text-ink">Zones d&apos;intervention</p>
+              <p className="font-serif text-lg text-ink">Avant d&apos;acheter, appelez</p>
               <p className="text-sm text-ink-mute mt-2 leading-relaxed">
-                Marseille, Aubagne, Aix-en-Provence et toute la région PACA.
-                Livraison nationale possible sur devis.
+                Dimensions, matières, accès à votre étage, délai de livraison :
+                mieux vaut une question maintenant qu&apos;un retour ensuite.
+                Nous avons les cotes de chaque colis.
               </p>
             </div>
           </aside>

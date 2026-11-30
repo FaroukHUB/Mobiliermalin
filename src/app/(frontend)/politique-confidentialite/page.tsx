@@ -57,8 +57,9 @@ export default function ConfidentialitePage() {
             </li>
             <li>
               <strong className="text-ink">Commande en ligne</strong> — nom,
-              email, téléphone, adresse de livraison ou de retrait, créneau
-              choisi.
+              email, téléphone, adresse de facturation et de livraison. Le
+              téléphone est transmis au transporteur, qui en a besoin pour
+              convenir du rendez-vous de livraison.
             </li>
             <li>
               <strong className="text-ink">Paiement</strong> — aucune donnée
@@ -87,7 +88,7 @@ export default function ConfidentialitePage() {
           <p>Les données collectées sont utilisées exclusivement pour :</p>
           <ul className="mt-4 space-y-2 list-disc pl-5 text-[15px]">
             <li>répondre aux demandes de contact et établir les devis ;</li>
-            <li>exécuter les commandes (préparation, retrait, livraison) ;</li>
+            <li>exécuter les commandes (transmission au fournisseur, organisation de la livraison) ;</li>
             <li>envoyer les emails transactionnels (confirmation, suivi, accusé de rétractation) ;</li>
             <li>traiter les demandes de rétractation et les remboursements ;</li>
             <li>répondre aux obligations comptables et légales (facturation, conservation des pièces).</li>

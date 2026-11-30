@@ -56,29 +56,30 @@ export default function MentionsLegalesPage() {
               </a>
             </li>
             <li>
-              Adresse postale (showroom &amp; entrepôt)&nbsp;:&nbsp;
+              Adresse postale&nbsp;:&nbsp;
               {LEGAL.showroom.ligne1}, {LEGAL.showroom.codePostal} {LEGAL.showroom.ville}
+              {' '}(dépôt, non ouvert au public&nbsp;: la vente se fait
+              uniquement en ligne, en livraison)
             </li>
           </ul>
         </Section>
 
         <Section title="4. Hébergeur">
           <p>
-            Le site est hébergé par la plateforme{' '}
-            <strong className="text-ink">WordPress.com</strong>, exploitée par&nbsp;:
+            Le site est hébergé par&nbsp;:
           </p>
           <ul className="mt-3 space-y-1.5 text-sm">
-            <li><strong className="text-ink">Automattic Inc.</strong></li>
-            <li>60 29th Street #343, San Francisco, CA 94110, États-Unis</li>
+            <li><strong className="text-ink">Vercel Inc.</strong></li>
+            <li>340 S Lemon Ave #4133, Walnut, CA 91789, États-Unis</li>
             <li>
               Site web&nbsp;:&nbsp;
               <a
-                href="https://wordpress.com"
+                href="https://vercel.com"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-gold-dark hover:underline"
               >
-                wordpress.com
+                vercel.com
               </a>
             </li>
           </ul>
@@ -106,10 +107,9 @@ export default function MentionsLegalesPage() {
             Code de la propriété intellectuelle.
           </p>
           <p className="mt-4">
-            Les marques citées (Steelcase, Herman Miller, Vitra, Haworth, etc.)
-            sont la propriété de leurs détenteurs respectifs et sont utilisées
-            à titre informatif pour désigner les produits reconditionnés
-            proposés à la vente.
+            La marque Trust Industrie est la propriété de son détenteur et
+            est citée à titre informatif pour désigner la gamme de mobilier
+            neuf proposée à la vente.
           </p>
         </Section>
 

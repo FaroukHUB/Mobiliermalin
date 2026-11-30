@@ -477,7 +477,7 @@ export async function getAllProductSlugs(): Promise<string[]> {
  */
 export async function getAllCategories(): Promise<SanityCategory[]> {
   return safeFetch<SanityCategory[]>(
-    `*[_type == "category"] | order(order asc, name asc) {
+    `*[_type == "category" && count(*[_type == "product" && status == "published" && references(^._id)]) > 0] | order(order asc, name asc) {
       _id, name, slug, description, image, variants, order,
       parent->{_id, name, slug}
     }`,
@@ -490,8 +490,11 @@ export async function getAllCategories(): Promise<SanityCategory[]> {
  * Uniquement les catégories de premier niveau (sans parent) — pour la home.
  */
 export async function getTopLevelCategories(): Promise<SanityCategory[]> {
+  // Une catégorie sans produit publié n'est pas montrée : le dataset
+  // garde les 35 rayons de l'ancien catalogue bureau (bureaux,
+  // fauteuils, broyeurs...), ils n'ont plus rien à afficher.
   return safeFetch<SanityCategory[]>(
-    `*[_type == "category" && !defined(parent)] | order(order asc, name asc) {
+    `*[_type == "category" && !defined(parent) && count(*[_type == "product" && status == "published" && references(^._id)]) > 0] | order(order asc, name asc) {
       _id, name, slug, description, image, variants, order
     }`,
     {},

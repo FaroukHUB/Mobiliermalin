@@ -83,8 +83,8 @@ export default function CookiesPage() {
                   <td className="p-3 font-mono text-xs">cart / session</td>
                   <td className="p-3">Mobilier Malin</td>
                   <td className="p-3">
-                    Mémorisation des choix en cours de commande (créneau de
-                    retrait, identifiants temporaires).
+                    Mémorisation du panier et des choix en cours de commande
+                    (déclinaisons retenues, code postal de livraison).
                   </td>
                   <td className="p-3">Session</td>
                 </tr>

@@ -7,7 +7,7 @@ import { DevisRequestForm } from '@/components/forms/DevisRequestForm'
 
 export const metadata: Metadata = {
   title: 'Demander un devis livraison',
-  description: 'Devis personnalisé pour la livraison de votre mobilier reconditionné, sous 24 h ouvrées.',
+  description: 'Demandez un devis chiffré pour votre commande et sa livraison. Réponse sous 24 h ouvrées, devis payable en ligne si vous l\u2019acceptez.',
   // noindex,follow → la page reste hors du SERP tout en laissant Google
   // suivre les liens sortants (produit → fiche produit → catégorie).
   robots: { index: false, follow: true },
@@ -173,7 +173,9 @@ export default async function DevisRequestPage({ searchParams }: Props) {
 
         <div className="mt-8 text-center text-sm text-ink-mute">
           <Truck className="h-4 w-4 inline-block mr-1.5 text-gold" strokeWidth={1.5} />
-          Vous préférez retirer au showroom ?{' '}
+          Vous pouvez aussi commander directement en ligne : le prix de la
+          livraison s&apos;affiche dans le panier dès que vous saisissez votre
+          code postal.{' '}
           {productSlug && (
             <Link href={`/produit/${productSlug}`} className="text-gold-dark hover:text-gold underline">
               Retour à la fiche produit

@@ -1,85 +1,64 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { Quote, Recycle, ShieldCheck, Coins } from 'lucide-react'
+import { Quote, PhoneCall, ShieldCheck, Coins } from 'lucide-react'
 
 export const metadata: Metadata = {
-  title: 'Notre démarche — réemploi du mobilier de bureau',
+  title: 'Notre démarche — qui nous sommes, ce que nous vendons',
   description:
-    "Mobilier Malin a été fondée en 2021 à Aubagne pour donner une seconde vie au mobilier de bureau d'entreprise. Notre histoire, nos valeurs, notre engagement RSE.",
+    "Mobilier Malin, exploité par la SARL 2 M, vend en ligne du mobilier de maison neuf livré partout en France. Notre histoire, notre façon de travailler, et ce que nous ne faisons pas.",
   alternates: { canonical: '/notre-demarche' },
 }
 
 const TIMELINE = [
   {
-    year: '2020',
-    title: 'Le déclic',
-    subtitle: 'Une idée née sur le terrain',
-    body:
-      "Lors de missions de déménagement professionnel à Marseille, notre fondateur constate une réalité simple : d'importants volumes de mobilier de bureau de qualité, encore parfaitement utilisables, n'ont pas de filière organisée pour leur seconde vie. L'idée germe : créer ce maillon manquant.",
-  },
-  {
     year: '2021',
     title: 'La création',
-    subtitle: 'Naissance de Mobilier Malin à Aubagne',
+    subtitle: 'La SARL 2 M ouvre Mobilier Malin',
     body:
-      "La SARL 2 M, sous le nom commercial Mobilier Malin, voit le jour à Aubagne. Les premiers stocks se constituent : quelques dizaines de fauteuils et bureaux récupérés, nettoyés, contrôlés. Les premiers clients — TPE locales, professions libérales — sont conquis par le rapport qualité-prix.",
+      "L\u2019entreprise démarre près de Marseille autour d\u2019une idée simple : récupérer du mobilier de bureau lors des réaménagements d\u2019entreprises, le remettre en état, et le revendre à prix accessible plutôt que de le laisser partir à la benne.",
   },
   {
-    year: '2022',
-    title: 'La montée en puissance',
-    subtitle: 'Le bouche-à-oreille fait son travail',
+    year: '2021 — 2025',
+    title: 'Le mobilier de bureau',
+    subtitle: 'Quatre ans de seconde main',
     body:
-      "Sans publicité, uniquement par recommandations, l'activité s'accélère. L'entrepôt d'Aubagne se remplit et se vide au rythme des acquisitions. Des grandes entreprises marseillaises confient le vidage de leurs locaux, et Mobilier Malin constitue des lots de mobilier premium à prix imbattables.",
+      "Pendant quatre ans, Mobilier Malin équipe des TPE, des cabinets et des entreprises de la région en fauteuils, bureaux et rangements remis en état. Un métier de terrain, fait de lots, de vidages de locaux et de remises en état à l\u2019atelier.",
   },
   {
-    year: '2023',
-    title: "L'engagement RSE formalisé",
-    subtitle: 'Plus qu\'un commerce : une mission',
+    year: '2026',
+    title: 'Le changement de métier',
+    subtitle: 'Du bureau d\u2019occasion au mobilier de maison neuf',
     body:
-      "Mobilier Malin structure sa démarche RSE : attestations de valorisation pour les entreprises donneuses, dons réguliers à des associations locales pour le mobilier non revendable, partenariats avec des structures d'insertion. 840 tonnes de CO₂ évitées sur l'année.",
-  },
-  {
-    year: '2024',
-    title: 'Le cap des 500 entreprises',
-    subtitle: 'La confiance, à grande échelle',
-    body:
-      "Plus de 500 entreprises accompagnées, de la start-up de 3 personnes à la grande entreprise équipant 200 postes de travail. Les avis Google 5 étoiles s'enchaînent. Mobilier Malin s'impose comme la référence du mobilier de bureau reconditionné en région PACA.",
-  },
-  {
-    year: '2025',
-    title: "Aujourd'hui",
-    subtitle: "Le même engagement, à plus grande échelle",
-    body:
-      "L'équipe grandit, le stock s'enrichit, mais l'ADN reste intact : du mobilier d'exception à -60 % du prix neuf, un service humain et réactif, et la conviction que chaque meuble sauvé est une victoire pour la planète.",
+      "L\u2019activité de seconde main s\u2019arrête. Mobilier Malin devient une boutique en ligne de mobilier de maison neuf : canapés et lits coffres, choisis dans la gamme Trust Industrie dont nous sommes distributeur, livrés partout en France. Même société, même numéro, même interlocuteur — un autre métier.",
   },
 ]
 
 const VALUES = [
   {
-    icon: Recycle,
-    title: 'Réemploi avant tout',
+    icon: Coins,
+    title: 'Le prix complet, avant de payer',
     body:
-      "Le meilleur déchet est celui qu'on ne produit pas. Chaque meuble récupéré est une ressource, pas un rebut.",
+      "Le prix de chaque version s\u2019affiche quand vous la choisissez, et celui de la livraison dès que vous donnez votre code postal. Pas de frais révélés à la dernière étape, pas de « devis sur demande » pour masquer le transport.",
   },
   {
     icon: ShieldCheck,
-    title: 'Honnêteté & transparence',
+    title: 'Un seul interlocuteur',
     body:
-      "Chaque pièce est décrite avec précision. L'état du mobilier est évalué et communiqué clairement, sans embellissement.",
+      "Vous achetez à la SARL 2 M : c\u2019est elle qui facture, qui répond de la garantie de deux ans et qui décroche quand vous appelez. Pas de renvoi vers un fabricant ni vers un service après-vente externalisé.",
   },
   {
-    icon: Coins,
-    title: 'Accessibilité',
+    icon: PhoneCall,
+    title: 'Mieux vaut un appel qu\u2019un retour',
     body:
-      "Un beau bureau ergonomique ne devrait pas être réservé aux grandes entreprises. Le mobilier premium devient accessible à tous.",
+      "Un canapé qui ne passe pas dans l\u2019escalier, un lit trop large de vingt centimètres : ces erreurs se règlent en deux minutes au téléphone avant la commande. Nous préférons répondre avant que livrer deux fois.",
   },
 ]
 
 const STATS = [
-  { value: '+500', label: 'Entreprises accompagnées' },
-  { value: '12 000', label: 'Pièces remises en circulation' },
-  { value: '840 t', label: 'CO₂ évités en 2023' },
-  { value: '−60 %', label: 'vs prix du neuf' },
+  { value: '2', label: 'Rayons : canapés et lits coffres' },
+  { value: '19', label: 'Modèles au catalogue' },
+  { value: '165', label: 'Versions disponibles' },
+  { value: '3', label: 'Formules de livraison' },
 ]
 
 export default function NotreDemarchePage() {
@@ -88,20 +67,22 @@ export default function NotreDemarchePage() {
       {/* Hero */}
       <section className="bg-ivory-dark border-b border-line">
         <div className="container py-20 md:py-28 max-w-4xl">
-          <p className="eyebrow">Notre histoire</p>
+          <p className="eyebrow">Qui nous sommes</p>
           <h1 className="text-display-xl mt-4 font-serif">
-            Du mobilier d&apos;exception, qui mérite une seconde adresse
+            Une boutique en ligne, et personne derrière un comptoir
           </h1>
           <div className="gold-divider mx-0 mt-8" />
           <p className="mt-8 text-lg text-ink-soft leading-relaxed">
-            Le tissu économique se transforme en permanence : déménagements,
-            croissances, fusions, fermetures. Avec lui, des volumes
-            considérables de mobilier de qualité — Steelcase, Herman Miller,
-            Haworth, Vitra — cherchent une nouvelle adresse chaque année.
+            Mobilier Malin est le nom commercial de la SARL 2 M. Nous vendons
+            du mobilier de maison neuf — canapés et lits coffres — uniquement
+            en ligne, et nous le faisons livrer partout en France. Il n&apos;y
+            a ni magasin à visiter, ni retrait sur place : c&apos;est ce qui
+            nous permet de tenir les prix du fabricant.
           </p>
           <p className="mt-4 text-lg text-ink leading-relaxed font-medium">
-            Mobilier Malin a été créée pour fluidifier ce passage et donner à
-            ces pièces une seconde vie utile.
+            Nous avons longtemps vendu du mobilier de bureau d&apos;occasion.
+            Cette activité est arrêtée ; nous le disons ici parce que des
+            pages du web en parlent encore.
           </p>
         </div>
       </section>
@@ -110,7 +91,7 @@ export default function NotreDemarchePage() {
       <section className="container py-20 md:py-28">
         <div className="max-w-2xl mb-16">
           <p className="eyebrow">Notre parcours</p>
-          <h2 className="text-display mt-3 font-serif">De 2020 à aujourd&apos;hui</h2>
+          <h2 className="text-display mt-3 font-serif">De 2021 à aujourd&apos;hui</h2>
         </div>
 
         <div className="space-y-12 max-w-4xl">
@@ -146,11 +127,11 @@ export default function NotreDemarchePage() {
         <div className="container py-20 md:py-28 max-w-3xl text-center">
           <Quote className="h-10 w-10 text-gold mx-auto" strokeWidth={1.25} />
           <blockquote className="mt-8 font-serif text-2xl md:text-3xl leading-snug text-ivory">
-            « J&apos;ai vu passer beaucoup de beau mobilier sans qu&apos;une
-            filière dédiée n&apos;existe pour leur donner une nouvelle vie.
-            Mobilier Malin, c&apos;est l&apos;idée simple que les entreprises
-            devraient pouvoir s&apos;équiper bien sans payer plein tarif — et
-            que ces pièces méritent de continuer à servir. »
+            « Acheter un canapé sur internet, c&apos;est accepter de ne pas
+            s&apos;asseoir dessus avant de payer. Alors nous essayons de tout
+            dire avant : le prix de la version choisie, le prix du transport
+            jusque chez vous, ce que fait le livreur une fois sur place, et ce
+            qu&apos;il reste à faire. »
           </blockquote>
           <div className="h-px w-12 bg-gold mx-auto my-8" />
           <p className="font-serif text-lg text-gold">L&apos;équipe Mobilier Malin</p>
@@ -160,8 +141,8 @@ export default function NotreDemarchePage() {
       {/* Stats */}
       <section className="container py-20 md:py-28">
         <div className="text-center max-w-2xl mx-auto mb-12">
-          <p className="eyebrow">En chiffres</p>
-          <h2 className="text-display mt-3 font-serif">L&apos;impact, concrètement</h2>
+          <p className="eyebrow">Le catalogue</p>
+          <h2 className="text-display mt-3 font-serif">Ce que nous vendons</h2>
         </div>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-px bg-line border border-line">
           {STATS.map((s) => (
@@ -208,12 +189,13 @@ export default function NotreDemarchePage() {
       <section className="container py-20 md:py-28 max-w-3xl text-center">
         <p className="eyebrow">Et vous ?</p>
         <h2 className="text-display mt-3 font-serif">
-          Envie d&apos;écrire la prochaine page avec nous ?
+          Un doute avant de commander ?
         </h2>
         <div className="gold-divider mt-6" />
         <p className="mt-6 text-ink-mute leading-relaxed">
-          Que vous souhaitiez équiper vos bureaux ou nous confier le vidage de
-          vos locaux, on est là.
+          Une question sur un modèle, une taille, un délai ou un accès
+          difficile : appelez-nous avant de commander, c&apos;est plus simple
+          pour tout le monde.
         </p>
         <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
           <Link href="/contact" className="btn-gold">

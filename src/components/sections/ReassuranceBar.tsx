@@ -1,25 +1,25 @@
-import { Wrench, Truck, Recycle, Award } from 'lucide-react'
+import { Sparkles, Truck, ShieldCheck, CreditCard } from 'lucide-react'
 
 const ITEMS = [
   {
-    icon: Wrench,
-    title: 'Atelier local',
-    sub: 'La Penne-sur-Huveaune',
+    icon: Sparkles,
+    title: 'Mobilier neuf',
+    sub: 'Canapés & lits coffres',
   },
   {
     icon: Truck,
-    title: 'Livraison',
-    sub: 'Marseille, PACA, France',
+    title: 'Livré partout en France',
+    sub: 'Au pied, en pièce ou installé',
   },
   {
-    icon: Recycle,
-    title: 'Économie circulaire',
-    sub: '−60% vs neuf',
+    icon: ShieldCheck,
+    title: 'Garantie 2 ans',
+    sub: 'Conformité & vices cachés',
   },
   {
-    icon: Award,
-    title: 'Marques premium',
-    sub: 'Steelcase, Haworth, Vitra',
+    icon: CreditCard,
+    title: 'Paiement sécurisé',
+    sub: 'Facture à chaque commande',
   },
 ]
 
@@ -29,7 +29,7 @@ function Item({
   sub,
   className = '',
 }: {
-  icon: typeof Wrench
+  icon: typeof Truck
   title: string
   sub: string
   className?: string

@@ -1,38 +1,22 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import { Mail, Phone, MapPin, Facebook, Instagram, Linkedin } from 'lucide-react'
-import { SHOP_URL } from '@/lib/config'
 
 interface FooterProps {
   logo?: { url: string; alt?: string }
 }
 
 const CATEGORIES = [
-  { label: 'Bureaux individuels', href: '/categorie/bureaux-individuels' },
-  { label: 'Fauteuils ergonomiques', href: '/categorie/fauteuils-ergonomiques' },
-  { label: 'Armoires & rangements', href: '/categorie/armoires-rangements' },
-  { label: 'Chaises d\'accueil & réunion', href: '/categorie/chaises-accueil-reunion' },
-  { label: 'Chaises de formation', href: '/categorie/chaises-formation' },
-  { label: 'Tables de réunion', href: '/categorie/tables-de-reunion' },
-  { label: 'Espaces détente', href: '/categorie/espaces-detente' },
-  { label: 'Caissons de bureau', href: '/categorie/caissons' },
+  { label: 'Tout le catalogue', href: '/boutique' },
+  { label: 'Canapés', href: '/categorie/canapes' },
+  { label: 'Lits coffres', href: '/categorie/lits' },
 ]
 
-const SERVICES = [
-  { label: 'Achat reconditionné', href: SHOP_URL },
-  { label: 'Attestation RSE', href: '/attestation-rse' },
-  { label: 'Charte qualité', href: '/charte-qualite' },
-  { label: 'Demander un devis', href: '/contact' },
-]
-
-// Guides d'achat — cocon éditorial (mis à jour Sprint 2/4)
-const GUIDES = [
-  { label: 'Tous les guides d\'achat', href: '/guides' },
-  { label: 'Ergonomie & bien-être', href: '/guides/ergonomie' },
-  { label: 'Achat B2B', href: '/guides/achat-b2b' },
-  { label: 'Marques & modèles', href: '/guides/marques' },
-  { label: 'RSE & réemploi', href: '/guides/rse-reemploi' },
-  { label: 'Entretien & réparation', href: '/guides/entretien' },
+const INFOS = [
+  { label: 'Livraison', href: '/livraison' },
+  { label: 'Notre démarche', href: '/notre-demarche' },
+  { label: 'Questions fréquentes', href: '/faq' },
+  { label: 'Nous contacter', href: '/contact' },
 ]
 
 const LEGAL = [
@@ -63,19 +47,18 @@ export function Footer({ logo }: FooterProps = {}) {
             </p>
           )}
           <p className="mt-4 text-sm text-ivory/70 max-w-sm leading-relaxed">
-            Mobilier de bureau d&apos;exception, reconditionné avec exigence.
+            Canapés et lits coffres neufs, livrés partout en France.
             <br />
-            Économique, écologique, sans compromis sur la qualité.
+            Vente en ligne uniquement, sans visite ni retrait sur place.
           </p>
 
           <div className="mt-8 space-y-3 text-sm text-ivory/70">
+            {/* Pas d'adresse ici : le dépôt n'accueille pas de clients.
+                Les coordonnées complètes de la SARL 2 M figurent sur la
+                page mentions légales et sur chaque facture. */}
             <p className="flex items-start gap-3">
               <MapPin className="h-4 w-4 mt-0.5 text-gold shrink-0" />
-              <span>
-                18 chemin Noël Robion
-                <br />
-                13821 La Penne-sur-Huveaune
-              </span>
+              <span>Livraison partout en France métropolitaine et en Corse</span>
             </p>
             <p className="flex items-center gap-3">
               <Phone className="h-4 w-4 text-gold shrink-0" />
@@ -154,56 +137,19 @@ export function Footer({ logo }: FooterProps = {}) {
           </ul>
         </div>
 
-        {/* Services */}
-        <div className="md:col-span-2">
+        {/* Informations */}
+        <div className="md:col-span-5">
           <h3 className="text-xs font-medium text-ivory uppercase tracking-widest mb-5">
-            Services
-          </h3>
-          <ul className="space-y-2.5 text-sm text-ivory/70">
-            {SERVICES.map((s) => (
-              <li key={s.href}>
-                <Link href={s.href} className="hover:text-gold transition">
-                  {s.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        {/* Zones + Infos */}
-        <div className="md:col-span-3">
-          <h3 className="text-xs font-medium text-ivory uppercase tracking-widest mb-5 mt-8">
-            Guides d&apos;achat
-          </h3>
-          <ul className="space-y-2.5 text-sm text-ivory/70">
-            {GUIDES.map((g) => (
-              <li key={g.href}>
-                <Link href={g.href} className="hover:text-gold transition">
-                  {g.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-
-          <h3 className="text-xs font-medium text-ivory uppercase tracking-widest mb-5 mt-8">
             Informations
           </h3>
           <ul className="space-y-2.5 text-sm text-ivory/70">
-            <li>
-              <Link href="/notre-demarche" className="hover:text-gold transition">
-                Notre démarche
-              </Link>
-            </li>
-            <li>
-              <Link href="/blog" className="hover:text-gold transition">
-                Blog & actualités
-              </Link>
-            </li>
-            <li>
-              <Link href="/faq" className="hover:text-gold transition">
-                Questions fréquentes
-              </Link>
-            </li>
+            {INFOS.map((i) => (
+              <li key={i.href}>
+                <Link href={i.href} className="hover:text-gold transition">
+                  {i.label}
+                </Link>
+              </li>
+            ))}
           </ul>
         </div>
       </div>

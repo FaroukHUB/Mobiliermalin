@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { CheckCircle2, MapPin, Clock, Phone, Mail, CalendarCheck, ExternalLink, AlertCircle } from 'lucide-react'
+import { CheckCircle2, Phone, Mail, AlertCircle } from 'lucide-react'
 
 export const metadata: Metadata = {
   title: 'Commande confirmée',
@@ -17,15 +17,15 @@ type StripeSession = {
   customer_email?: string
   customer_details?: { email?: string; name?: string; phone?: string }
   metadata?: {
-    fulfillment_mode?: 'pickup' | 'delivery'
-    pickup_label?: string
-    pickup_date?: string
-    pickup_time?: string
+    fulfillment_mode?: 'delivery'
     product_slug?: string
     customer_name?: string
     customer_phone?: string
-    cal_booking_id?: string
-    cal_booking_uid?: string
+    /** Posées par /api/checkout à partir de la grille du transporteur. */
+    livraison_formule?: string
+    livraison_prix_ttc?: string
+    livraison_code_postal?: string
+    transporteur?: string
   }
 }
 
@@ -49,11 +49,6 @@ function formatPrice(cents?: number): string {
   return new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' }).format(cents / 100)
 }
 
-const SHOWROOM_ADDRESS = '18 chemin Noël Robion, 13821 La Penne-sur-Huveaune'
-const MAPS_URL =
-  'https://www.google.com/maps/search/?api=1&query=' +
-  encodeURIComponent(SHOWROOM_ADDRESS)
-
 export default async function OrderSuccessPage({
   searchParams,
 }: {
@@ -65,9 +60,16 @@ export default async function OrderSuccessPage({
   // 🔒 Vérification côté serveur du statut du paiement.
   // On n'affiche PAS de confirmation si Stripe ne confirme pas "paid".
   const isPaid = session?.payment_status === 'paid'
-  const isPickup = session?.metadata?.fulfillment_mode === 'pickup'
-  const pickupLabel = session?.metadata?.pickup_label
-  const hasCalBooking = !!session?.metadata?.cal_booking_id
+  // Le libellé lisible de la formule retenue, posé par /api/checkout.
+  const LIBELLES_LIVRAISON: Record<string, string> = {
+    'Pied Immeuble': 'livraison au pied de l\u2019immeuble',
+    'Piece Au Choix': 'livraison dans la pièce de votre choix',
+    Installation: 'livraison et installation',
+  }
+  const formuleBrute = session?.metadata?.livraison_formule
+  const formuleLivraison = formuleBrute
+    ? LIBELLES_LIVRAISON[formuleBrute] ?? formuleBrute
+    : null
   const customerName = session?.customer_details?.name || session?.metadata?.customer_name
   const customerEmail = session?.customer_details?.email || session?.customer_email
   const customerPhone = session?.customer_details?.phone || session?.metadata?.customer_phone
@@ -116,104 +118,23 @@ export default async function OrderSuccessPage({
         )}
       </div>
 
-      {/* Bloc retrait — affiché uniquement quand le créneau EST fixé */}
-      {isPickup && pickupLabel && (
-        <div className="mt-12 bg-ivory-light border border-line">
-          <div className="bg-ink text-ivory px-6 md:px-8 py-5">
-            <p className="eyebrow text-gold">Récupération de votre commande</p>
-            <h2 className="font-serif text-2xl mt-2">Retrait au showroom</h2>
-          </div>
-
-          <div className="p-6 md:p-8 space-y-6">
-            {/* Créneau */}
-            <div className="flex items-start gap-4">
-              <div className="h-10 w-10 bg-gold/10 border border-gold/30 flex items-center justify-center shrink-0">
-                <CalendarCheck className="h-5 w-5 text-gold-dark" strokeWidth={1.5} />
-              </div>
-              <div>
-                <p className="text-xs uppercase tracking-widest text-ink-mute">
-                  Votre créneau confirmé
-                </p>
-                <p className="font-serif text-lg text-ink mt-1 capitalize">
-                  {pickupLabel}
-                </p>
-                {hasCalBooking && (
-                  <p className="text-xs text-gold-dark mt-1.5 flex items-center gap-1.5">
-                    <span className="inline-block h-1.5 w-1.5 rounded-full bg-gold" />
-                    Réservation ajoutée à l&apos;agenda de notre équipe
-                  </p>
-                )}
-              </div>
-            </div>
-
-            {/* Adresse */}
-            <div className="flex items-start gap-4">
-              <div className="h-10 w-10 bg-gold/10 border border-gold/30 flex items-center justify-center shrink-0">
-                <MapPin className="h-5 w-5 text-gold-dark" strokeWidth={1.5} />
-              </div>
-              <div>
-                <p className="text-xs uppercase tracking-widest text-ink-mute">Adresse</p>
-                <p className="font-serif text-lg text-ink mt-1 leading-snug">
-                  18 chemin Noël Robion
-                  <br />
-                  13821 La Penne-sur-Huveaune
-                </p>
-                <a
-                  href={MAPS_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 mt-2 text-sm text-gold-dark hover:text-gold underline underline-offset-2"
-                >
-                  Voir sur Google Maps
-                  <ExternalLink className="h-3.5 w-3.5" strokeWidth={1.5} />
-                </a>
-              </div>
-            </div>
-
-            {/* Horaires */}
-            <div className="flex items-start gap-4">
-              <div className="h-10 w-10 bg-gold/10 border border-gold/30 flex items-center justify-center shrink-0">
-                <Clock className="h-5 w-5 text-gold-dark" strokeWidth={1.5} />
-              </div>
-              <div>
-                <p className="text-xs uppercase tracking-widest text-ink-mute">Horaires</p>
-                <p className="text-ink mt-1">Lundi au vendredi, 9 h à 17 h</p>
-                <p className="text-ink-mute text-sm mt-0.5">Samedi et dimanche : sur rendez-vous au <a href="tel:+33676617053" className="underline underline-offset-2">06 76 61 70 53</a></p>
-              </div>
-            </div>
-
-            {/* Bonnes pratiques */}
-            <div className="bg-ivory border border-line p-5 mt-2">
-              <p className="text-xs uppercase tracking-widest text-ink-mute mb-3">
-                Le jour J
-              </p>
-              <ul className="space-y-2 text-sm text-ink-soft">
-                <li>
-                  • Présentez-vous à l&apos;adresse ci-dessus à l&apos;heure réservée.
-                </li>
-                <li>
-                  • Munissez-vous d&apos;une <strong className="text-ink">pièce d&apos;identité</strong> et de votre <strong className="text-ink">numéro de commande</strong> (reçu par email).
-                </li>
-                <li>
-                  • Prévoyez un véhicule adapté au gabarit du mobilier (ou contactez-nous si besoin d&apos;aide pour le transport).
-                </li>
-                <li>
-                  • Pour modifier ou annuler le créneau, appelez-nous au moins <strong className="text-ink">24 h à l&apos;avance</strong>.
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* Bloc livraison (si jamais on a un mode livraison via Stripe direct) */}
-      {!isPickup && session && (
+      {/* Ce qui va se passer, dans l'ordre */}
+      {session && (
         <div className="mt-12 bg-ivory-light border border-line p-6 md:p-8">
           <p className="eyebrow">Prochaine étape</p>
-          <h2 className="font-serif text-2xl text-ink mt-2">Livraison de votre commande</h2>
+          <h2 className="font-serif text-2xl text-ink mt-2">
+            Le transporteur vous appelle
+          </h2>
           <p className="text-ink-soft mt-4 leading-relaxed">
-            Notre équipe vous recontacte sous <strong className="text-ink">24 h ouvrées</strong> pour
-            organiser la livraison à l&apos;adresse que vous avez renseignée.
+            Nous transmettons votre commande, puis le transporteur vous
+            contacte au numéro indiqué pour convenir du jour et du créneau de
+            livraison{formuleLivraison ? <> — formule retenue&nbsp;: <strong className="text-ink">{formuleLivraison}</strong></> : null}.
+          </p>
+          <p className="text-ink-soft mt-3 leading-relaxed">
+            Le jour de la livraison, vérifiez la marchandise devant le livreur
+            et notez vos réserves sur le bon de livraison si quelque chose ne
+            va pas&nbsp;: c&apos;est ce document qui nous permet d&apos;agir.
+            Prévenez-nous le jour même.
           </p>
         </div>
       )}

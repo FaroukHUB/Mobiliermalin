@@ -111,12 +111,12 @@ export default function RetractationPage() {
           <Step
             n={2}
             title="Nous vous recontactons sous 24 h ouvrées"
-            text="Pour convenir des modalités de retour (créneau de récupération à votre adresse, ou dépôt au showroom de La Penne-sur-Huveaune)."
+            text="Pour convenir de l'enlèvement du mobilier à votre adresse par le transporteur, et vous indiquer le coût du retour avant qu'il ne soit organisé."
           />
           <Step
             n={3}
             title="Retour du produit sous 14 jours"
-            text="Vous disposez de 14 jours à compter de votre notification pour nous renvoyer le bien, dans son état d'origine et son emballage si possible."
+            text="Vous disposez de 14 jours à compter de votre notification pour nous renvoyer le bien, complet et dans son emballage. S'agissant de meubles volumineux, nous organisons l'enlèvement avec le transporteur ; les frais de retour sont à votre charge."
           />
           <Step
             n={4}

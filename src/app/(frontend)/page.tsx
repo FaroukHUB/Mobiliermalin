@@ -1,20 +1,13 @@
 import type { Metadata } from 'next'
 import { HeroSlider, type HeroSlide } from '@/components/HeroSlider'
 import { ReassuranceBar } from '@/components/sections/ReassuranceBar'
-import { ManifesteSection } from '@/components/sections/ManifesteSection'
-import { BrandsSection } from '@/components/sections/BrandsSection'
 import { CategoriesGrid } from '@/components/sections/CategoriesGrid'
 import { FeaturedProducts } from '@/components/sections/FeaturedProducts'
 import { ExceptionPieces } from '@/components/sections/ExceptionPieces'
-import { RSESection } from '@/components/sections/RSESection'
 import { ProcessSection } from '@/components/sections/ProcessSection'
-import { TestimonialsSection } from '@/components/sections/TestimonialsSection'
-import { BlogSection } from '@/components/sections/BlogSection'
-import { GuidesSection } from '@/components/sections/GuidesSection'
 import { NewsletterSection } from '@/components/sections/NewsletterSection'
 import { HomePromoPopup } from '@/components/promo/HomePromoPopup'
 import { LatestArrivals } from '@/components/sections/LatestArrivals'
-import { SHOP_URL } from '@/lib/config'
 import { getHeroSlides, getSiteSettings, getTopLevelCategories, getFeaturedProducts, getExceptionProducts, getLatestProducts, urlFor, type SanityImage } from '@/lib/sanity'
 
 // Rafraîchissement : 15 minutes au lieu d'une minute. La publication
@@ -29,65 +22,52 @@ export const revalidate = 900
 // utiles).
 export const metadata: Metadata = {
   description:
-    'Mobilier de bureau d\'occasion reconditionné : Steelcase, Herman Miller, Haworth, Vitra. Atelier & showroom à La Penne-sur-Huveaune, contrôle qualité 7 points, livraison Marseille & PACA.',
+    'Canapés d\u2019angle, convertibles, modulables et lits coffres neufs, livrés partout en France. Prix de la livraison connu avant le paiement, facture et garantie 2 ans.',
   alternates: { canonical: '/' },
   keywords: [
-    'mobilier de bureau d\'occasion',
-    'mobilier bureau reconditionné',
-    'mobilier bureau occasion Marseille',
-    'mobilier bureau Aubagne',
-    'meuble occasion Marseille',
-    'bureau occasion',
-    'fauteuil bureau occasion',
-    'fauteuil ergonomique reconditionné',
-    'Steelcase occasion',
-    'Herman Miller reconditionné',
-    'Haworth occasion',
-    'Vitra reconditionné',
-    'ICF occasion',
-    'Zuco reconditionné',
-    'Actiu occasion',
-    'Urban Mesh reconditionné',
-    'mobilier professionnel Marseille',
-    'mobilier bureau Aix-en-Provence',
-    'location longue durée mobilier bureau',
-    'rachat mobilier entreprise',
-    'vidage locaux professionnels',
-    'attestation RSE mobilier',
-    'loi AGEC mobilier',
+    'canapé d\u2019angle',
+    'canapé convertible',
+    'canapé modulable',
+    'canapé velours',
+    'lit coffre',
+    'lit coffre avec matelas',
+    'lit coffre 160x200',
+    'canapé livré à domicile',
+    'livraison canapé France',
+    'mobilier de maison neuf',
   ],
 }
 
 const FALLBACK_SLIDES: HeroSlide[] = [
   {
     id: 'slide-1',
-    title: "Du mobilier de bureau d'exception, à −60 %",
+    title: 'Des canapés qu\u2019on a envie de garder',
     subtitle:
-      'Steelcase, Herman Miller, Haworth, Vitra. Pièces signées, restaurées avec exigence dans notre atelier local.',
+      'Angles, convertibles, modulables. Mobilier neuf, livré partout en France, jusque dans la pièce de votre choix.',
     image: {
-      url: 'https://images.unsplash.com/photo-1497366216548-37526070297c?w=1920&q=80',
-      alt: 'Open-space moderne avec mobilier de bureau premium',
+      url: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=1920&q=80',
+      alt: 'Canapé d\u2019angle dans un salon lumineux',
     },
-    ctaPrimaryLabel: 'Voir le catalogue',
-    ctaPrimaryHref: SHOP_URL,
-    ctaSecondaryLabel: 'Nous contacter',
-    ctaSecondaryHref: '/contact',
+    ctaPrimaryLabel: 'Voir les canapés',
+    ctaPrimaryHref: '/categorie/canapes',
+    ctaSecondaryLabel: 'Comment se passe la livraison',
+    ctaSecondaryHref: '/livraison',
     textPosition: 'left',
     textColor: 'light',
     overlayOpacity: 40,
   },
   {
     id: 'slide-2',
-    title: "La location longue durée, désormais disponible",
+    title: 'Lits coffres, sommier et tête de lit inclus',
     subtitle:
-      'Équipez vos bureaux dès aujourd\'hui. Étalez sur 36 mois. SAV inclus.',
+      'En 140, 160 ou 180. Avec ou sans matelas, le prix s\u2019affiche dès que vous choisissez.',
     image: {
-      url: 'https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=1920&q=80',
-      alt: 'Bureau aménagé pour le travail moderne',
+      url: 'https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=1920&q=80',
+      alt: 'Chambre avec lit coffre et tête de lit capitonnée',
     },
-    ctaPrimaryLabel: 'Voir le catalogue',
-    ctaPrimaryHref: SHOP_URL,
-    ctaSecondaryLabel: 'Demander un devis',
+    ctaPrimaryLabel: 'Voir les lits',
+    ctaPrimaryHref: '/categorie/lits',
+    ctaSecondaryLabel: 'Nous contacter',
     ctaSecondaryHref: '/contact',
     textPosition: 'left',
     textColor: 'light',
@@ -218,7 +198,7 @@ export default async function HomePage() {
           on lui en donne un, réservé aux moteurs et aux lecteurs d'écran.
           Dans les autres modes, le premier slide porte déjà son H1. */}
       {slides[0]?.fullBanner && !slides[0]?.videoUrl && (
-        <h1 className="sr-only">Mobilier de bureau d&apos;occasion reconditionné</h1>
+        <h1 className="sr-only">Canapés et lits coffres neufs, livrés partout en France</h1>
       )}
       <HeroSlider
         slides={slides}
@@ -226,29 +206,15 @@ export default async function HomePage() {
         autoplayDelay={(settings.heroAutoplayDelay ?? 5) * 1000}
         stopOnHover={settings.heroStopOnHover ?? false}
       />
-      {/* ─────────── VENDRE ───────────
-          Les blocs commerce passent avant le récit : catégories,
-          coups de cœur, arrivages. Aucune section n'est retirée,
-          seul l'ordre change. */}
+      {/* La page d'accueil ne raconte plus l'atelier : elle montre ce
+          qu'on vend, dit ce que coûte la livraison, et laisse le
+          catalogue parler. */}
       <ReassuranceBar />
       <CategoriesGrid categories={sanityCategories} />
       <FeaturedProducts products={featuredProducts} />
       <LatestArrivals products={latestProducts} />
-      <BrandsSection />
       <ExceptionPieces products={exceptionProducts} />
-
-      {/* ─────────── RASSURER ───────────
-          Le savoir-faire atelier et l'engagement écologique, juste
-          après les produits, là où le doute se lève. */}
       <ProcessSection />
-      <TestimonialsSection />
-
-      {/* ─────────── APPROFONDIR ───────────
-          Le récit de marque, les services et l'éditorial. */}
-      <RSESection />
-      <ManifesteSection image={sanityImageToMedia(settings.manifesteImage, 'Notre manifeste')} />
-      <GuidesSection />
-      <BlogSection />
       <NewsletterSection />
     </>
   )
