@@ -9,7 +9,6 @@ import { buildProductSchema } from '@/lib/product-schema'
 import { realBrand } from '@/lib/schema-mappings'
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs'
 import { productBreadcrumb } from '@/lib/breadcrumbs'
-import { DeliveryChoice } from '@/components/product/DeliveryChoice'
 import { ProductGallery } from '@/components/product/ProductGallery'
 import { ProductTabs } from '@/components/product/ProductTabs'
 import { ProductFAQ } from '@/components/product/ProductFAQ'
@@ -298,12 +297,6 @@ export default async function ProductPage({
                     }}
                   />
                 </div>
-                <DeliveryChoice
-                  productId={product._id}
-                  slug={product.slug.current}
-                  name={product.name}
-                  price={displayPrice}
-                />
               </>
             ) : isSold ? null : (
               <div className="mt-8 flex flex-wrap gap-3">

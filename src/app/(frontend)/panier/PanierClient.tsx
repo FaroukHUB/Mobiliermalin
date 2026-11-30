@@ -70,8 +70,8 @@ export function PanierClient() {
   }
 
   // ─── Panier avec articles ────────────────────────────
-  // Checkout direct — le créneau de retrait sera choisi APRÈS le paiement,
-  // sur la page /commande/succes, avec vérification serveur du paiement.
+  // Checkout direct. La vente se fait uniquement en livraison :
+  // l'adresse est collectee par Stripe au moment du paiement.
   const handleCheckout = async () => {
     setCheckoutLoading(true)
     setCheckoutError(null)
@@ -87,7 +87,7 @@ export function PanierClient() {
             price: it.price,
             quantity: it.quantity,
           })),
-          fulfillmentMode: 'pickup',
+          fulfillmentMode: 'delivery',
         }),
       })
       if (!res.ok) {
@@ -327,7 +327,7 @@ export function PanierClient() {
                     )}
                   </button>
                   <p className="text-[0.7rem] text-center text-ink-mute leading-relaxed">
-                    Retrait showroom La Penne-sur-Huveaune · Vous choisissez votre créneau juste après le paiement
+                    Livraison partout en France · Adresse demandée à l&apos;étape suivante
                   </p>
                 </div>
 

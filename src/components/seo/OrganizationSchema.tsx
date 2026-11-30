@@ -49,41 +49,10 @@ export function OrganizationSchema({ logoUrl, imageUrl }: Props = {}) {
           availableLanguage: ['French'],
         },
       },
-      {
-        '@type': 'LocalBusiness',
-        '@id': `${siteUrl}/#localbusiness`,
-        name: 'Mobilier Malin',
-        image,
-        url: siteUrl,
-        telephone: '+33-6-76-61-70-53',
-        email: 'mobiliermalin@gmail.com',
-        priceRange: '€€',
-        address: {
-          '@type': 'PostalAddress',
-          streetAddress: '18 chemin Noël Robion',
-          addressLocality: 'La Penne-sur-Huveaune',
-          postalCode: '13821',
-          addressRegion: 'Provence-Alpes-Côte d\'Azur',
-          addressCountry: 'FR',
-        },
-        geo: {
-          '@type': 'GeoCoordinates',
-          latitude: 43.286,
-          longitude: 5.541,
-        },
-        areaServed: [
-          { '@type': 'City', name: 'Marseille' },
-          { '@type': 'City', name: 'Aubagne' },
-          { '@type': 'City', name: 'Aix-en-Provence' },
-          { '@type': 'City', name: 'La Penne-sur-Huveaune' },
-          { '@type': 'AdministrativeArea', name: 'Provence-Alpes-Côte d\'Azur' },
-        ],
-        aggregateRating: {
-          '@type': 'AggregateRating',
-          ratingValue: '5.0',
-          reviewCount: '9',
-        },
-      },
+      // LocalBusiness retire (30/11/2026) : ce type decrit un commerce
+      // ou l'on se rend. L'entrepot de La Penne n'accueille pas de
+      // public et la vente se fait uniquement en ligne, avec livraison.
+      // Le declarer ferait venir des gens devant une porte fermee.
       // ⚠ MerchantReturnPolicy et OfferShippingDetails retirés temporairement
       // (revert 15/07/2026) : les valeurs 14j / 49€ / 2-5j étaient hardcodées
       // sans validation métier. À réimplémenter quand Sanity siteSettings

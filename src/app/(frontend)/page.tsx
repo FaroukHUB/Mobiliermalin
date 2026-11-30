@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import { HeroSlider, type HeroSlide } from '@/components/HeroSlider'
-import { VisitSection } from '@/components/sections/VisitSection'
 import { ReassuranceBar } from '@/components/sections/ReassuranceBar'
 import { ManifesteSection } from '@/components/sections/ManifesteSection'
 import { BrandsSection } from '@/components/sections/BrandsSection'
@@ -9,7 +8,6 @@ import { FeaturedProducts } from '@/components/sections/FeaturedProducts'
 import { ExceptionPieces } from '@/components/sections/ExceptionPieces'
 import { RSESection } from '@/components/sections/RSESection'
 import { ProcessSection } from '@/components/sections/ProcessSection'
-import { ShowroomSection } from '@/components/sections/ShowroomSection'
 import { TestimonialsSection } from '@/components/sections/TestimonialsSection'
 import { BlogSection } from '@/components/sections/BlogSection'
 import { GuidesSection } from '@/components/sections/GuidesSection'
@@ -233,9 +231,6 @@ export default async function HomePage() {
           coups de cœur, arrivages. Aucune section n'est retirée,
           seul l'ordre change. */}
       <ReassuranceBar />
-      {/* Venir au dépôt : encart magazine sous le hero et la barre de
-          rassurance, avant les produits. Lève la confusion sur la visite. */}
-      <VisitSection />
       <CategoriesGrid categories={sanityCategories} />
       <FeaturedProducts products={featuredProducts} />
       <LatestArrivals products={latestProducts} />
@@ -247,7 +242,6 @@ export default async function HomePage() {
           après les produits, là où le doute se lève. */}
       <ProcessSection />
       <TestimonialsSection />
-      <ShowroomSection image={sanityImageToMedia(settings.showroomImage, 'Showroom Aubagne')} />
 
       {/* ─────────── APPROFONDIR ───────────
           Le récit de marque, les services et l'éditorial. */}

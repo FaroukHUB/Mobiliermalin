@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { CheckCircle2, MapPin, Clock, Phone, Mail, CalendarCheck, ExternalLink, AlertCircle } from 'lucide-react'
-import { SlotPickerAfterPayment } from './SlotPickerAfterPayment'
 
 export const metadata: Metadata = {
   title: 'Commande confirmée',
@@ -116,16 +115,6 @@ export default async function OrderSuccessPage({
           </p>
         )}
       </div>
-
-      {/* Si retrait sans créneau encore fixé → afficher le picker */}
-      {isPickup && !pickupLabel && session_id && (
-        <SlotPickerAfterPayment
-          sessionId={session_id}
-          defaultName={customerName}
-          defaultEmail={customerEmail}
-          defaultPhone={customerPhone}
-        />
-      )}
 
       {/* Bloc retrait — affiché uniquement quand le créneau EST fixé */}
       {isPickup && pickupLabel && (

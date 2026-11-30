@@ -21,15 +21,9 @@ type MultiItemPayload = {
 }
 
 type CheckoutPayload = (SingleItemPayload | MultiItemPayload) & {
-  fulfillmentMode?: 'pickup' | 'delivery'
-  pickupDate?: string
-  pickupTime?: string
-  pickupLabel?: string
   customerName?: string
   customerEmail?: string
   customerPhone?: string
-  calBookingId?: string | number
-  calBookingUid?: string
 }
 
 /**
@@ -38,9 +32,8 @@ type CheckoutPayload = (SingleItemPayload | MultiItemPayload) & {
  *  - Legacy (fiche produit isolée) : { slug, name, price, quantity, ... }
  *  - Panier : { items: [{slug, name, price, quantity}, ...], ... }
  *
- * En mode pickup on peut inclure des metadata de créneau
- * (pickupDate/pickupTime/calBooking…). En mode multi-items, le créneau
- * de retrait est convenu séparément (par téléphone/email après paiement).
+ * La vente se fait uniquement en livraison : Stripe collecte l'adresse,
+ * et les frais de transport sont ajoutes selon la grille Trust.
  */
 export async function POST(req: NextRequest) {
   const stripeKey = process.env.STRIPE_SECRET_KEY
@@ -111,17 +104,10 @@ export async function POST(req: NextRequest) {
   }
 
   const {
-    fulfillmentMode,
-    pickupDate,
-    pickupTime,
-    pickupLabel,
     customerName,
     customerEmail,
     customerPhone,
-    calBookingId,
-    calBookingUid,
   } = body as CheckoutPayload
-  const isPickup = fulfillmentMode === 'pickup'
 
   const siteUrl =
     process.env.NEXT_PUBLIC_SITE_URL || `https://${req.headers.get('host')}`
@@ -151,13 +137,9 @@ export async function POST(req: NextRequest) {
 
   params.append('billing_address_collection', 'required')
 
-  // Livraison → collecte d'adresse ; retrait → pas d'adresse de livraison
-  if (!isPickup) {
-    params.append('shipping_address_collection[allowed_countries][0]', 'FR')
-    params.append('shipping_address_collection[allowed_countries][1]', 'BE')
-    params.append('shipping_address_collection[allowed_countries][2]', 'LU')
-    params.append('shipping_address_collection[allowed_countries][3]', 'CH')
-  }
+  // Vente en livraison uniquement, et la grille tarifaire ne couvre que
+  // la France : on ne collecte que des adresses francaises.
+  params.append('shipping_address_collection[allowed_countries][0]', 'FR')
 
   params.append('locale', 'fr')
   params.append('automatic_tax[enabled]', 'false')
@@ -170,14 +152,12 @@ export async function POST(req: NextRequest) {
   params.append('invoice_creation[enabled]', 'true')
   params.append(
     'invoice_creation[invoice_data][description]',
-    isPickup
-      ? 'Retrait au showroom Mobilier Malin'
-      : 'Livraison à domicile Mobilier Malin',
+    'Livraison à domicile Mobilier Malin',
   )
   // Footer légal facture Stripe
   params.append(
     'invoice_creation[invoice_data][footer]',
-    'Produits reconditionnés et contrôlés dans notre atelier de La Penne-sur-Huveaune. Retour sous 14 jours pour les particuliers (loi Hamon). Mobilier Malin — SARL 2 M.',
+    'Retour sous 14 jours pour les particuliers (loi Hamon). Mobilier Malin — SARL 2 M.',
   )
   // Metadata dupliquée sur la facture (cart_summary récupérable côté admin)
   params.append(
@@ -185,9 +165,8 @@ export async function POST(req: NextRequest) {
     lineItems.map((it) => `${it.quantity}× ${it.name}`).join(' | ').slice(0, 500),
   )
 
-  if (isPickup) {
-    params.append('phone_number_collection[enabled]', 'true')
-  }
+  // Le transporteur appelle le client pour convenir du rendez-vous.
+  params.append('phone_number_collection[enabled]', 'true')
 
   if (customerEmail && customerEmail.includes('@')) {
     params.append('customer_email', customerEmail)
@@ -199,7 +178,7 @@ export async function POST(req: NextRequest) {
   const totalItems = lineItems.reduce((sum, it) => sum + it.quantity, 0)
   params.append('metadata[product_slug]', firstSlug)
   params.append('metadata[product_name]', firstName)
-  params.append('metadata[fulfillment_mode]', isPickup ? 'pickup' : 'delivery')
+  params.append('metadata[fulfillment_mode]', 'delivery')
   params.append('metadata[distinct_products]', String(lineItems.length))
   params.append('metadata[total_items]', String(totalItems))
 
@@ -212,19 +191,6 @@ export async function POST(req: NextRequest) {
 
   if (customerName) params.append('metadata[customer_name]', customerName)
   if (customerPhone) params.append('metadata[customer_phone]', customerPhone)
-  if (isPickup && pickupDate && pickupTime) {
-    params.append('metadata[pickup_date]', pickupDate)
-    params.append('metadata[pickup_time]', pickupTime)
-    if (pickupLabel) {
-      params.append('metadata[pickup_label]', pickupLabel)
-    }
-    if (calBookingId) params.append('metadata[cal_booking_id]', String(calBookingId))
-    if (calBookingUid) params.append('metadata[cal_booking_uid]', calBookingUid)
-    params.append(
-      'payment_intent_data[description]',
-      `Retrait au showroom — ${pickupLabel || `${pickupDate} ${pickupTime}`}`,
-    )
-  }
 
   try {
     const res = await fetch(`${STRIPE_API}/checkout/sessions`, {
