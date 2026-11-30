@@ -37,6 +37,7 @@ function sanityToCard(p: SanityProduct): ProductCardData {
     status: 'published',
     stock: p.stock,
     createdAt: p._createdAt,
+    hasVariants: (p.options?.length ?? 0) > 0,
   }
 }
 

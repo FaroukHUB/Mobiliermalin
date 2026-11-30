@@ -152,6 +152,24 @@ export function buildOfferSchema(product: SanityProduct): Record<string, unknown
     }
   }
 
+  // Produit a declinaisons : une seule page, plusieurs prix. Annoncer
+  // 690 € quand la page va de 690 a 2 227 € serait un ecart entre le
+  // balisage et ce que voit l'internaute, ce que Google sanctionne.
+  // AggregateOffer dit l'amplitude reelle.
+  const prixVariantes = (product.variants ?? [])
+    .map((v) => v.price)
+    .filter((p): p is number => typeof p === 'number' && p > 0)
+  if ((product.options?.length ?? 0) > 0 && prixVariantes.length > 1) {
+    const { price: _price, priceSpecification: _spec, ...commun } = offer
+    return {
+      ...commun,
+      '@type': 'AggregateOffer',
+      lowPrice: Math.min(...prixVariantes),
+      highPrice: Math.max(...prixVariantes),
+      offerCount: prixVariantes.length,
+    }
+  }
+
   return offer
 }
 

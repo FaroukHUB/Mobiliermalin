@@ -22,6 +22,13 @@ export type ProductCardData = {
   stock?: number
   /** Date d'ajout ISO — alimente le badge « Nouveau ». */
   createdAt?: string
+  /**
+   * Le produit se décline (taille, coloris, matelas…). Le prix affiché
+   * est alors celui de la version la moins chère, et l'ajout au panier
+   * passe obligatoirement par la fiche produit : personne ne doit
+   * acheter un lit sans avoir dit en quelle taille.
+   */
+  hasVariants?: boolean
 }
 
 const CONDITION_LABELS: Record<string, string> = {
@@ -142,6 +149,9 @@ export function ProductCard({ product }: { product: ProductCardData }) {
           </p>
         )}
         <div className="mt-5 pt-5 border-t border-line/60 flex items-baseline gap-2.5 flex-wrap">
+          {product.hasVariants && (
+            <span className="text-xs text-ink-mute">À partir de</span>
+          )}
           <span
             className={`font-serif text-2xl md:text-[1.6rem] ${hasSale ? 'text-promo' : 'text-ink'}`}
           >
@@ -175,7 +185,17 @@ export function ProductCard({ product }: { product: ProductCardData }) {
           </p>
         )}
 
-        {isAvailable && product.slug && (
+        {isAvailable && product.slug && product.hasVariants ? (
+          // Produit à déclinaisons : la carte renvoie au choix, elle ne
+          // décide pas à la place du client. Le visuel reste celui du
+          // bouton d'ajout pour ne pas casser la grille.
+          <div className="mt-4">
+            <span className="w-full inline-flex items-center justify-center gap-2 py-2.5 text-[0.7rem] uppercase tracking-widest font-semibold bg-gold text-ivory group-hover:bg-gold-dark transition-colors">
+              Choisir ma version
+              <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
+            </span>
+          </div>
+        ) : isAvailable && product.slug ? (
           <div className="mt-4">
             <AddToCartButton
               variant="card"
@@ -195,7 +215,7 @@ export function ProductCard({ product }: { product: ProductCardData }) {
               }}
             />
           </div>
-        )}
+        ) : null}
       </div>
     </Link>
   )

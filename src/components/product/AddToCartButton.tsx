@@ -3,28 +3,33 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { ShoppingBag, Check, ArrowRight, Plus, Minus } from 'lucide-react'
-import { useCart, type CartItem } from '@/lib/cart-context'
+import { cartLineId, useCart, type CartItem } from '@/lib/cart-context'
 
 type Props = {
-  product: Omit<CartItem, 'quantity'>
+  product: Omit<CartItem, 'quantity' | 'lineId'>
   /**
    * primary : gros bouton + quantité sur la fiche produit
    * card    : bouton pleine largeur, permanent, sous le prix d'une carte
    * inline  : pastille discrète en surimpression sur une image
    */
   variant?: 'primary' | 'card' | 'inline'
+  /** Combinaison indisponible : le bouton reste visible mais inerte. */
+  disabled?: boolean
   className?: string
 }
 
 export function AddToCartButton({
   product,
   variant = 'primary',
+  disabled = false,
   className = '',
 }: Props) {
   const { addItem, hasItem, isReady } = useCart()
   const [justAdded, setJustAdded] = useState(false)
   const [quantity, setQuantity] = useState(1)
-  const alreadyInCart = isReady && hasItem(product.id)
+  // Le panier raisonne par déclinaison : « déjà au panier » doit parler
+  // du canapé d'angle gauche, pas du modèle toutes versions confondues.
+  const alreadyInCart = isReady && hasItem(cartLineId(product.id, product.variantValues))
 
   const maxStock = product.maxStock
   const canIncrement =
@@ -36,6 +41,7 @@ export function AddToCartButton({
     // imbriqué dans une carte cliquable (catalogue).
     e.preventDefault()
     e.stopPropagation()
+    if (disabled) return
     addItem({ ...product, quantity })
     setJustAdded(true)
     // Reset l'état après 2s pour que le bouton redevienne cliquable normalement
@@ -132,11 +138,12 @@ export function AddToCartButton({
         <button
           type="button"
           onClick={handleAdd}
-          className={
+          disabled={disabled}
+          className={`${
             justAdded || alreadyInCart
               ? 'btn-outline inline-flex items-center gap-2'
               : 'btn-gold inline-flex items-center gap-2'
-          }
+          } disabled:opacity-50 disabled:cursor-not-allowed`}
         >
           {justAdded ? (
             <>

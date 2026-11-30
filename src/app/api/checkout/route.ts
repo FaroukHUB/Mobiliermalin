@@ -1,27 +1,16 @@
 import { NextResponse, type NextRequest } from 'next/server'
 import { formulesLivraison } from '@/lib/livraison'
+import { getProductsForCheckout, type CheckoutProduct } from '@/lib/sanity'
 
 const STRIPE_API = 'https://api.stripe.com/v1'
 
-type SingleItemPayload = {
-  productId?: string
-  slug?: string
-  name?: string
-  price?: number
-  quantity?: number
-}
-
-type MultiItemPayload = {
-  items: Array<{
-    id?: string
-    slug: string
-    name: string
-    price: number
-    quantity: number
+type CheckoutPayload = {
+  items?: Array<{
+    slug?: string
+    /** Declinaison choisie, dans l'ordre des options du produit. */
+    variantValues?: string[]
+    quantity?: number
   }>
-}
-
-type CheckoutPayload = (SingleItemPayload | MultiItemPayload) & {
   customerName?: string
   customerEmail?: string
   customerPhone?: string
@@ -32,10 +21,13 @@ type CheckoutPayload = (SingleItemPayload | MultiItemPayload) & {
 }
 
 /**
- * Crée une session Stripe Checkout.
- * Accepte deux formats de payload :
- *  - Legacy (fiche produit isolée) : { slug, name, price, quantity, ... }
- *  - Panier : { items: [{slug, name, price, quantity}, ...], ... }
+ * Cree une session Stripe Checkout a partir du panier.
+ *
+ * Le navigateur annonce ce que le client veut : des produits, des
+ * declinaisons, des quantites, un code postal. Il n'annonce aucun prix.
+ * Les prix, les noms et les frais de port sont relus ici, dans Sanity et
+ * dans la grille Trust. Un panier bricole ne peut donc pas s'acheter un
+ * canape a un euro.
  *
  * La vente se fait uniquement en livraison : Stripe collecte l'adresse,
  * et les frais de transport sont ajoutes selon la grille Trust.
@@ -59,53 +51,124 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'JSON invalide' }, { status: 400 })
   }
 
-  // Normalise en un tableau d'items commun
-  type LineItem = { slug: string; name: string; price: number; quantity: number }
-  let lineItems: LineItem[] = []
+  // Ce que le navigateur demande : des produits, des declinaisons et des
+  // quantites. Rien d'autre n'est retenu de sa parole.
+  const demandes = (Array.isArray(body.items) ? body.items : [])
+    .map((it) => ({
+      slug: String(it?.slug || '').trim(),
+      variantValues: Array.isArray(it?.variantValues)
+        ? it.variantValues.map((v) => String(v))
+        : [],
+      quantity: Math.min(50, Math.max(1, Math.floor(Number(it?.quantity) || 1))),
+    }))
+    .filter((it) => it.slug.length > 0)
 
-  if ('items' in body && Array.isArray(body.items)) {
-    // Panier
-    lineItems = body.items
-      .filter(
-        (it): it is LineItem =>
-          typeof it.slug === 'string' &&
-          typeof it.name === 'string' &&
-          typeof it.price === 'number' &&
-          it.price > 0 &&
-          typeof it.quantity === 'number' &&
-          it.quantity > 0,
-      )
-      .map((it) => ({
-        slug: it.slug,
-        name: it.name,
-        price: it.price,
-        quantity: Math.min(50, Math.max(1, Math.floor(it.quantity))),
-      }))
-  } else {
-    // Fiche produit isolée (legacy)
-    const legacy = body as SingleItemPayload
-    if (
-      legacy.slug &&
-      legacy.name &&
-      typeof legacy.price === 'number' &&
-      legacy.price > 0
-    ) {
-      lineItems = [
-        {
-          slug: legacy.slug,
-          name: legacy.name,
-          price: legacy.price,
-          quantity: Math.max(1, Math.min(10, legacy.quantity || 1)),
-        },
-      ]
-    }
-  }
-
-  if (lineItems.length === 0) {
+  if (demandes.length === 0) {
     return NextResponse.json(
       { error: 'Aucun article valide à facturer' },
       { status: 400 },
     )
+  }
+
+  // Relecture du catalogue. En cas de panne, on refuse le paiement :
+  // encaisser un montant qu'on n'a pas pu verifier serait pire.
+  let catalogue: CheckoutProduct[]
+  try {
+    catalogue = await getProductsForCheckout([
+      ...new Set(demandes.map((d) => d.slug)),
+    ])
+  } catch (err) {
+    console.error('[checkout] catalogue illisible', err)
+    return NextResponse.json(
+      {
+        error:
+          'Le catalogue est momentanément indisponible. Réessayez dans un instant.',
+      },
+      { status: 503 },
+    )
+  }
+
+  type LineItem = {
+    slug: string
+    name: string
+    price: number
+    quantity: number
+    sku?: string
+  }
+  const lineItems: LineItem[] = []
+
+  for (const demande of demandes) {
+    const produit = catalogue.find((p) => p.slug === demande.slug)
+    if (!produit || produit.status !== 'published') {
+      return NextResponse.json(
+        {
+          error:
+            "Un article de votre panier n'est plus disponible à la vente. Retirez-le pour continuer.",
+        },
+        { status: 409 },
+      )
+    }
+
+    const options = produit.options?.filter((o) => o.values?.length) ?? []
+    const variantes = produit.variants ?? []
+    let nom = produit.name
+    let prix: number
+    let sku: string | undefined
+
+    if (options.length > 0 && variantes.length > 0) {
+      const choix = demande.variantValues
+      const variante =
+        choix.length === options.length
+          ? variantes.find(
+              (v) =>
+                (v.values?.length ?? 0) === choix.length &&
+                (v.values ?? []).every((val, i) => val === choix[i]),
+            )
+          : undefined
+      if (!variante) {
+        return NextResponse.json(
+          {
+            error: `La version choisie de « ${produit.name} » n'est plus proposée. Rouvrez la fiche produit pour refaire votre choix.`,
+          },
+          { status: 409 },
+        )
+      }
+      prix = variante.price
+      sku = variante.sku
+      nom = `${produit.name} — ${choix.join(' · ')}`
+    } else {
+      prix =
+        produit.salePrice && produit.salePrice < produit.price
+          ? produit.salePrice
+          : produit.price
+    }
+
+    if (!Number.isFinite(prix) || prix <= 0) {
+      return NextResponse.json(
+        {
+          error: `« ${produit.name} » ne peut pas être commandé en ligne. Contactez-nous pour cet article.`,
+        },
+        { status: 409 },
+      )
+    }
+    if (produit.stock <= 0) {
+      return NextResponse.json(
+        {
+          error: `« ${produit.name} » est épuisé. Retirez-le du panier ou contactez-nous.`,
+        },
+        { status: 409 },
+      )
+    }
+
+    lineItems.push({
+      slug: produit.slug,
+      // Stripe refuse les noms trop longs : les lits coffres ont des
+      // intitules a rallonge, auxquels s'ajoute la declinaison.
+      name: nom.slice(0, 250),
+      price: prix,
+      quantity: Math.min(demande.quantity, produit.stock),
+      sku,
+    })
   }
 
   const {
@@ -158,6 +221,12 @@ export async function POST(req: NextRequest) {
       `line_items[${i}][price_data][product_data][metadata][slug]`,
       it.slug,
     )
+    if (it.sku) {
+      params.append(
+        `line_items[${i}][price_data][product_data][metadata][sku]`,
+        it.sku,
+      )
+    }
     params.append(`line_items[${i}][price_data][unit_amount]`, String(unitAmount))
     params.append(`line_items[${i}][quantity]`, String(it.quantity))
   })

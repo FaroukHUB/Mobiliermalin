@@ -273,6 +273,45 @@ export async function getProductBySlugIncludingSold(
 }
 
 /**
+ * Produits d'un panier, pour le paiement.
+ *
+ * Trois différences avec les requêtes du site, et chacune a sa raison :
+ *  - on ne passe pas par le CDN : c'est le prix de maintenant qui est
+ *    encaissé, pas celui d'il y a quelques secondes ;
+ *  - on ne renvoie que ce qui sert à facturer, rien de plus ;
+ *  - on ne rattrape pas l'erreur ici. Si Sanity ne répond pas, le
+ *    paiement doit échouer franchement : mieux vaut « réessayez dans un
+ *    instant » qu'une commande encaissée au prix annoncé par le
+ *    navigateur du client.
+ */
+export type CheckoutProduct = {
+  _id: string
+  name: string
+  slug: string
+  price: number
+  salePrice?: number
+  stock: number
+  status: string
+  options?: Array<{ name: string; values: string[] }>
+  variants?: Array<{ values?: string[]; price: number; sku?: string }>
+}
+
+export async function getProductsForCheckout(
+  slugs: string[],
+): Promise<CheckoutProduct[]> {
+  if (slugs.length === 0) return []
+  return sanityClient.withConfig({ useCdn: false }).fetch<CheckoutProduct[]>(
+    `*[_type == "product" && slug.current in $slugs]{
+      _id, name, "slug": slug.current, price, salePrice, stock, status,
+      options[]{ name, values },
+      variants[]{ values, price, sku }
+    }`,
+    { slugs },
+    { cache: 'no-store' },
+  )
+}
+
+/**
  * Produits liés (cross-sell) — 4 pièces de la même catégorie,
  * en excluant le produit courant. Utilisé sur la fiche produit
  * pour renforcer le maillage interne et la profondeur de session.

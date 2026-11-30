@@ -14,6 +14,7 @@ import { ProductTabs } from '@/components/product/ProductTabs'
 import { ProductFAQ } from '@/components/product/ProductFAQ'
 import { RelatedProducts } from '@/components/product/RelatedProducts'
 import { AddToCartButton } from '@/components/product/AddToCartButton'
+import { ProductVariantPicker } from '@/components/product/ProductVariantPicker'
 import { LEGAL } from '@/lib/legal'
 
 // Rafraîchissement : 15 minutes au lieu d'une minute. La publication
@@ -136,6 +137,15 @@ export default async function ProductPage({
     : 0
   const savings = hasSale ? product.price - product.salePrice! : 0
 
+  // Produit à déclinaisons : le prix, le choix et l'ajout au panier
+  // forment un seul bloc interactif, car le prix dépend du choix.
+  // `product.price` n'est alors qu'un prix d'appel, celui de la version
+  // la moins chère.
+  const options = product.options?.filter((o) => o.values?.length) ?? []
+  const variants = product.variants ?? []
+  const aDesVariantes = options.length > 0 && variants.length > 0
+  const avecSelecteur = aDesVariantes && isInStock
+
   return (
     <>
       <script
@@ -152,7 +162,10 @@ export default async function ProductPage({
             <ProductGallery
               productName={product.name}
               images={galleryItems}
-              discount={discount}
+              // La remise dépend de la version choisie : une pastille
+              // unique sur la photo mentirait sur onze versions. Le
+              // sélecteur affiche l'économie de la version retenue.
+              discount={aDesVariantes ? 0 : discount}
             />
           </div>
 
@@ -175,7 +188,28 @@ export default async function ProductPage({
             )}
             <h1 className="text-display mt-3 font-serif leading-[1.05]">{product.name}</h1>
 
+            {avecSelecteur ? (
+              <ProductVariantPicker
+                options={options}
+                variants={variants}
+                product={{
+                  id: product._id,
+                  slug: product.slug.current,
+                  name: product.name,
+                  imageUrl: galleryItems[0]?.thumbSrc,
+                  imageAlt: product.name,
+                  maxStock: product.stock,
+                  brand: brandLabel,
+                  conditionLabel: conditionLabel || undefined,
+                }}
+              />
+            ) : (
             <div className="mt-6">
+              {aDesVariantes && (
+                <p className="text-[0.65rem] uppercase tracking-widest text-ink-mute mb-1">
+                  À partir de
+                </p>
+              )}
               {hasSale ? (
                 <div className="flex items-end gap-5 flex-wrap">
                   <div>
@@ -245,6 +279,7 @@ export default async function ProductPage({
                 </span>
               )}
             </div>
+            )}
             <p className="mt-1 text-xs text-ink-mute uppercase tracking-widest">
               {isSold
                 ? 'Cette pièce a trouvé preneur'
@@ -280,7 +315,7 @@ export default async function ProductPage({
               <p className="mt-6 text-ink-soft leading-relaxed">{product.shortDescription}</p>
             )}
 
-            {isInStock ? (
+            {avecSelecteur ? null : isInStock ? (
               <>
                 <div className="mt-8">
                   <AddToCartButton

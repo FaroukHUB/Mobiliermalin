@@ -119,8 +119,8 @@ export function PanierClient() {
           <h1 className="text-display mt-6 font-serif">Votre panier est vide</h1>
           <div className="gold-divider mt-6" />
           <p className="mt-6 text-ink-mute leading-relaxed">
-            Vous n&apos;avez encore ajouté aucun article. Découvrez notre
-            catalogue de mobilier de bureau professionnel reconditionné.
+            Vous n&apos;avez encore ajouté aucun article. Découvrez nos
+            canapés et nos lits coffres, livrés partout en France.
           </p>
           <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
             <Link href="/boutique" className="btn-gold inline-flex items-center gap-2">
@@ -150,8 +150,10 @@ export function PanierClient() {
           items: items.map((it) => ({
             id: it.id,
             slug: it.slug,
-            name: it.name,
-            price: it.price,
+            // Le serveur reprend nom et prix dans Sanity ; ce qu'il
+            // retient d'ici, c'est le produit, la déclinaison et la
+            // quantité.
+            variantValues: it.variantValues,
             quantity: it.quantity,
           })),
           fulfillmentMode: 'delivery',
@@ -183,7 +185,10 @@ export function PanierClient() {
     const params = new URLSearchParams()
     items.forEach((it, i) => {
       params.append(`items[${i}][slug]`, it.slug)
-      params.append(`items[${i}][name]`, it.name)
+      params.append(
+        `items[${i}][name]`,
+        it.variantLabel ? `${it.name} — ${it.variantLabel}` : it.name,
+      )
       params.append(`items[${i}][price]`, String(it.price))
       params.append(`items[${i}][quantity]`, String(it.quantity))
     })
@@ -231,7 +236,7 @@ export function PanierClient() {
                   item.quantity < item.maxStock
                 return (
                   <article
-                    key={item.id}
+                    key={item.lineId}
                     className="bg-ivory-light border border-line p-4 md:p-5 grid grid-cols-[80px_1fr_auto] md:grid-cols-[110px_1fr_auto] gap-4 md:gap-5 items-start"
                   >
                     {/* Photo */}
@@ -269,6 +274,11 @@ export function PanierClient() {
                       >
                         {item.name}
                       </Link>
+                      {item.variantLabel && (
+                        <p className="text-xs text-ink-soft mt-1">
+                          {item.variantLabel}
+                        </p>
+                      )}
                       <p className="text-xs text-ink-mute mt-1">
                         {formatPrice(item.price)}
                         <span className="ml-1 text-[0.7em] opacity-60 tracking-wider uppercase">
@@ -289,7 +299,7 @@ export function PanierClient() {
                           <button
                             type="button"
                             onClick={() =>
-                              updateQuantity(item.id, item.quantity - 1)
+                              updateQuantity(item.lineId, item.quantity - 1)
                             }
                             disabled={item.quantity <= 1}
                             aria-label="Diminuer la quantité"
@@ -303,7 +313,7 @@ export function PanierClient() {
                           <button
                             type="button"
                             onClick={() =>
-                              updateQuantity(item.id, item.quantity + 1)
+                              updateQuantity(item.lineId, item.quantity + 1)
                             }
                             disabled={!canIncrement}
                             aria-label="Augmenter la quantité"
@@ -314,7 +324,7 @@ export function PanierClient() {
                         </div>
                         <button
                           type="button"
-                          onClick={() => removeItem(item.id)}
+                          onClick={() => removeItem(item.lineId)}
                           className="inline-flex items-center gap-1 text-xs text-ink-mute hover:text-promo transition"
                         >
                           <Trash2 className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -509,11 +519,11 @@ export function PanierClient() {
                 <ul className="mt-8 pt-6 border-t border-line space-y-3 text-xs text-ink-mute">
                   <li className="flex items-start gap-2">
                     <ShieldCheck className="h-3.5 w-3.5 text-gold mt-0.5 shrink-0" strokeWidth={1.5} />
-                    <span>Contrôlé dans notre atelier local avant expédition</span>
+                    <span>Mobilier neuf, garantie légale de conformité 2 ans</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <Store className="h-3.5 w-3.5 text-gold mt-0.5 shrink-0" strokeWidth={1.5} />
-                    <span>Atelier &amp; showroom La Penne-sur-Huveaune</span>
+                    <Truck className="h-3.5 w-3.5 text-gold mt-0.5 shrink-0" strokeWidth={1.5} />
+                    <span>Livraison partout en France, sur rendez-vous avec le transporteur</span>
                   </li>
                 </ul>
               </div>

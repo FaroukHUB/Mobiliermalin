@@ -3,12 +3,19 @@
 /**
  * Contexte panier — état global + persistance localStorage.
  *
- * Un panier = un tableau d'items (produits distincts avec quantité).
- * Persistance : localStorage clé "mobilier-malin-cart-v1".
+ * Un panier = un tableau de lignes. Une ligne n'est pas un produit mais
+ * un produit dans une déclinaison précise : le lit TOKYO en 160 × 200
+ * avec matelas Milan et le même lit en 140 × 190 sans matelas sont deux
+ * lignes, à deux prix. C'est `lineId` qui porte cette identité, et non
+ * l'_id Sanity, commun à toutes les déclinaisons d'un même modèle.
  *
- * Les prix stockés sont les prix effectifs (salePrice si actif, sinon
- * price). On garde aussi maxStock pour éviter au client de dépasser
- * le stock disponible.
+ * Les prix stockés sont les prix effectifs (prix de la variante choisie,
+ * ou salePrice/price pour un produit sans déclinaison). Ils servent à
+ * l'affichage : le serveur les recalcule depuis Sanity au moment du
+ * paiement, un panier bricolé ne décide pas du montant encaissé.
+ *
+ * Persistance : localStorage clé "mobilier-malin-cart-v2". Le passage en
+ * v2 abandonne volontairement les paniers de l'ancien catalogue bureau.
  */
 
 import {
@@ -21,13 +28,20 @@ import {
   type ReactNode,
 } from 'react'
 
-const STORAGE_KEY = 'mobilier-malin-cart-v1'
+const STORAGE_KEY = 'mobilier-malin-cart-v2'
 
 export type CartItem = {
-  id: string // Sanity _id — identifie de manière unique
+  /** Identité de la ligne : produit + déclinaison choisie. */
+  lineId: string
+  id: string // Sanity _id du produit
   slug: string
   name: string
-  price: number // Prix effectif TTC (ce que le client paiera)
+  price: number // Prix effectif TTC de la déclinaison choisie
+  /** Valeurs retenues, dans l'ordre des options du produit. */
+  variantValues?: string[]
+  /** Les mêmes, prêtes à afficher : « Gauche · Velours ». */
+  variantLabel?: string
+  sku?: string
   imageUrl?: string
   imageAlt?: string
   quantity: number
@@ -36,7 +50,18 @@ export type CartItem = {
   conditionLabel?: string
 }
 
-type AddInput = Omit<CartItem, 'quantity'> & { quantity?: number }
+type AddInput = Omit<CartItem, 'quantity' | 'lineId'> & { quantity?: number }
+
+/**
+ * Clé d'une ligne de panier. Deux déclinaisons d'un même produit doivent
+ * donner deux clés différentes, sans quoi la seconde viendrait gonfler la
+ * quantité de la première, au prix de la première.
+ */
+export function cartLineId(id: string, variantValues?: string[]): string {
+  return variantValues && variantValues.length
+    ? `${id}::${variantValues.join('|')}`
+    : id
+}
 
 type CartContextValue = {
   items: CartItem[]
@@ -45,10 +70,10 @@ type CartContextValue = {
   subtotal: number // total TTC
   isReady: boolean // true dès que localStorage est chargé (évite hydration mismatch)
   addItem: (item: AddInput) => void
-  removeItem: (id: string) => void
-  updateQuantity: (id: string, quantity: number) => void
+  removeItem: (lineId: string) => void
+  updateQuantity: (lineId: string, quantity: number) => void
   clear: () => void
-  hasItem: (id: string) => boolean
+  hasItem: (lineId: string) => boolean
 }
 
 const CartContext = createContext<CartContextValue | null>(null)
@@ -73,16 +98,23 @@ export function CartProvider({ children }: { children: ReactNode }) {
         const parsed = JSON.parse(raw) as unknown
         if (Array.isArray(parsed)) {
           // Filtre défensif : garde uniquement les items bien formés
-          const clean = parsed.filter(
-            (it): it is CartItem =>
-              typeof it === 'object' &&
-              it !== null &&
-              typeof (it as CartItem).id === 'string' &&
-              typeof (it as CartItem).slug === 'string' &&
-              typeof (it as CartItem).name === 'string' &&
-              typeof (it as CartItem).price === 'number' &&
-              typeof (it as CartItem).quantity === 'number',
-          )
+          const clean = parsed
+            .filter(
+              (it): it is CartItem =>
+                typeof it === 'object' &&
+                it !== null &&
+                typeof (it as CartItem).id === 'string' &&
+                typeof (it as CartItem).slug === 'string' &&
+                typeof (it as CartItem).name === 'string' &&
+                typeof (it as CartItem).price === 'number' &&
+                typeof (it as CartItem).quantity === 'number',
+            )
+            // lineId recalculé : un panier écrit par une version
+            // antérieure du site n'en a pas.
+            .map((it) => ({
+              ...it,
+              lineId: it.lineId || cartLineId(it.id, it.variantValues),
+            }))
           setItems(clean)
         }
       }
@@ -104,25 +136,35 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   const addItem = useCallback((input: AddInput) => {
     const requestedQty = input.quantity ?? 1
+    const lineId = cartLineId(input.id, input.variantValues)
     setItems((prev) => {
-      const existingIdx = prev.findIndex((it) => it.id === input.id)
+      const existingIdx = prev.findIndex((it) => it.lineId === lineId)
       if (existingIdx >= 0) {
         // Déjà présent → incrémente la quantité (borné par le stock)
         const next = [...prev]
-        const merged: CartItem = { ...next[existingIdx] }
-        merged.quantity = clampQuantity(
-          merged.quantity + requestedQty,
-          input.maxStock ?? merged.maxStock,
-        )
+        const merged: CartItem = {
+          ...next[existingIdx],
+          // Le prix du catalogue peut avoir bougé depuis la première
+          // mise au panier : c'est celui de maintenant qui compte.
+          price: input.price,
+          quantity: clampQuantity(
+            next[existingIdx].quantity + requestedQty,
+            input.maxStock ?? next[existingIdx].maxStock,
+          ),
+        }
         next[existingIdx] = merged
         return next
       }
-      // Nouveau produit
+      // Nouvelle ligne
       const newItem: CartItem = {
+        lineId,
         id: input.id,
         slug: input.slug,
         name: input.name,
         price: input.price,
+        variantValues: input.variantValues,
+        variantLabel: input.variantLabel,
+        sku: input.sku,
         imageUrl: input.imageUrl,
         imageAlt: input.imageAlt,
         quantity: clampQuantity(requestedQty, input.maxStock),
@@ -134,14 +176,14 @@ export function CartProvider({ children }: { children: ReactNode }) {
     })
   }, [])
 
-  const removeItem = useCallback((id: string) => {
-    setItems((prev) => prev.filter((it) => it.id !== id))
+  const removeItem = useCallback((lineId: string) => {
+    setItems((prev) => prev.filter((it) => it.lineId !== lineId))
   }, [])
 
-  const updateQuantity = useCallback((id: string, quantity: number) => {
+  const updateQuantity = useCallback((lineId: string, quantity: number) => {
     setItems((prev) =>
       prev.map((it) => {
-        if (it.id !== id) return it
+        if (it.lineId !== lineId) return it
         if (quantity <= 0) return it // on empêche le passage à 0 depuis ici
         return { ...it, quantity: clampQuantity(quantity, it.maxStock) }
       }),
@@ -165,7 +207,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
       removeItem,
       updateQuantity,
       clear,
-      hasItem: (id: string) => items.some((it) => it.id === id),
+      hasItem: (lineId: string) => items.some((it) => it.lineId === lineId),
     }
   }, [items, isReady, addItem, removeItem, updateQuantity, clear])
 
