@@ -1,12 +1,9 @@
 import type { Rule } from 'sanity'
 
-const CONDITIONS = [
-  { title: 'Neuf', value: 'new' },
-  { title: 'Excellent état', value: 'excellent' },
-  { title: 'Très bon état', value: 'very-good' },
-  { title: 'Bon état', value: 'good' },
-  { title: 'État correct', value: 'fair' },
-]
+// Le catalogue ne contient plus que du mobilier neuf. La liste garde un
+// seul choix pour que le balisage Product continue de declarer
+// NewCondition sans qu'on puisse se tromper en saisie.
+const CONDITIONS = [{ title: 'Neuf', value: 'new' }]
 
 const STATUSES = [
   { title: 'Brouillon', value: 'draft' },
@@ -15,24 +12,9 @@ const STATUSES = [
   { title: 'Archivé', value: 'archived' },
 ]
 
-// Toute marque absente de cette liste se retrouve rangée en « Autre »,
-// et « Autre » finit affiché au client comme nom de marque. On y ajoute
-// donc les marques réellement vendues au fur et à mesure.
-const BRANDS = [
-  'Steelcase',
-  'Herman Miller',
-  'Haworth',
-  'Vitra',
-  'Klöber',
-  'Majencia',
-  'HÅG',
-  'Knoll',
-  'USM Haller',
-  'ICF',
-  'Zuco',
-  'Actiu',
-  'Autre',
-].map((b) => ({ title: b, value: b }))
+// Le mobilier vient de Trust Industrie. « Autre » reste pour un
+// eventuel produit d'une autre provenance.
+const BRANDS = ['Trust Industrie', 'Autre'].map((b) => ({ title: b, value: b }))
 
 export const product = {
   name: 'product',
@@ -43,7 +25,8 @@ export const product = {
     { name: 'photos', title: 'Photos & vidéo' },
     { name: 'pricing', title: 'Prix & stock' },
     { name: 'specs', title: 'Caractéristiques' },
-    { name: 'ergonomics', title: 'Ergonomie & confort' },
+    { name: 'variantes', title: 'Options & variantes' },
+    { name: 'villa', title: 'Villa immersive' },
     { name: 'seo', title: 'SEO & réseaux sociaux' },
   ],
   fields: [
@@ -283,7 +266,8 @@ export const product = {
       type: 'string',
       group: 'specs',
       options: { list: CONDITIONS, layout: 'radio' },
-      initialValue: 'excellent',
+      initialValue: 'new',
+      readOnly: true,
     },
     {
       name: 'widthCm',
@@ -354,67 +338,142 @@ export const product = {
     // - countryOfOrigin : dérivé de la marque = fabrication trompeuse
     // - warrantyMonths : à réintroduire quand garantie commerciale confirmée
 
-    // ─────── Ergonomie & confort (utilisé dans additionalProperty[]) ───────
+    // ─────── Options & variantes ───────
+    // Un produit a 0 a 3 options (Angle, Matiere, Taille, Matelas...).
+    // Chaque variante est une combinaison de valeurs, dans l'ordre des
+    // options ci-dessous, avec son prix. C'est la variante qui porte le
+    // prix reel : le champ `price` du produit sert de prix d'appel
+    // (« a partir de ») et se recalcule a l'import.
     {
-      name: 'maxUserWeightKg',
-      title: 'Charge maximale utilisateur (kg)',
-      type: 'number',
-      group: 'ergonomics',
-      description: 'Poids max supporté par le produit (surtout fauteuils). Info attendue par Google + IA.',
-      validation: (R: Rule) => R.positive().integer(),
+      name: 'options',
+      title: 'Options proposees',
+      type: 'array',
+      group: 'variantes',
+      description:
+        "Laisser vide si le produit n'a qu'une seule version. L'ordre compte : il doit correspondre a l'ordre des valeurs dans chaque variante.",
+      of: [
+        {
+          type: 'object',
+          name: 'productOption',
+          fields: [
+            {
+              name: 'name',
+              title: 'Nom de l\'option',
+              type: 'string',
+              description: 'Ex : Angle, Matiere, Taille, Matelas',
+              validation: (R: Rule) => R.required(),
+            },
+            {
+              name: 'values',
+              title: 'Valeurs possibles',
+              type: 'array',
+              of: [{ type: 'string' }],
+              validation: (R: Rule) => R.required().min(1),
+            },
+          ],
+          preview: {
+            select: { title: 'name', subtitle: 'values' },
+            prepare({ title, subtitle }: { title?: string; subtitle?: string[] }) {
+              return {
+                title: title || '(option)',
+                subtitle: (subtitle || []).join(' · '),
+              }
+            },
+          },
+        },
+      ],
     },
     {
-      name: 'seatHeightMinCm',
-      title: 'Hauteur d\'assise MIN (cm)',
-      type: 'number',
-      group: 'ergonomics',
-      description: 'Hauteur d\'assise minimale (fauteuil / tabouret réglable).',
-      validation: (R: Rule) => R.positive(),
+      name: 'variants',
+      title: 'Variantes et prix',
+      type: 'array',
+      group: 'variantes',
+      description:
+        "Une ligne par combinaison vendable. Sans option, une seule variante qui porte le prix du produit.",
+      of: [
+        {
+          type: 'object',
+          name: 'productVariant',
+          fields: [
+            {
+              name: 'values',
+              title: 'Valeurs choisies',
+              type: 'array',
+              of: [{ type: 'string' }],
+              description:
+                'Une valeur par option, dans le meme ordre que les options ci-dessus.',
+            },
+            {
+              name: 'price',
+              title: 'Prix TTC (EUR)',
+              type: 'number',
+              validation: (R: Rule) => R.required().positive(),
+            },
+            {
+              name: 'comparePrice',
+              title: 'Prix barre TTC (EUR)',
+              type: 'number',
+              description:
+                "Prix de reference affiche barre. Il doit avoir ete reellement pratique : la loi exige le prix le plus bas des 30 derniers jours.",
+              validation: (R: Rule) => R.positive(),
+            },
+            {
+              name: 'sku',
+              title: 'Reference interne',
+              type: 'string',
+            },
+          ],
+          preview: {
+            select: { values: 'values', price: 'price', compare: 'comparePrice' },
+            prepare({ values, price, compare }: { values?: string[]; price?: number; compare?: number }) {
+              const combinaison = (values || []).join(' · ') || 'Version unique'
+              const prix = typeof price === 'number' ? `${price} EUR` : 'prix manquant'
+              return {
+                title: combinaison,
+                subtitle: compare ? `${prix} (barre ${compare} EUR)` : prix,
+              }
+            },
+          },
+        },
+      ],
     },
     {
-      name: 'seatHeightMaxCm',
-      title: 'Hauteur d\'assise MAX (cm)',
-      type: 'number',
-      group: 'ergonomics',
-      description: 'Hauteur d\'assise maximale.',
-      validation: (R: Rule) => R.positive(),
+      name: 'caracteristiques',
+      title: 'Caracteristiques',
+      type: 'array',
+      group: 'specs',
+      description: 'Tableau affiche sur la fiche : anti-taches, structure, garantie...',
+      of: [
+        {
+          type: 'object',
+          name: 'caracteristique',
+          fields: [
+            { name: 'label', title: 'Intitule', type: 'string', validation: (R: Rule) => R.required() },
+            { name: 'value', title: 'Valeur', type: 'string', validation: (R: Rule) => R.required() },
+          ],
+          preview: {
+            select: { title: 'label', subtitle: 'value' },
+          },
+        },
+      ],
     },
+
+    // ─────── Villa immersive ───────
     {
-      name: 'armrestType',
-      title: 'Type d\'accoudoirs',
+      name: 'villaKey',
+      title: 'Piece de la villa',
       type: 'string',
-      group: 'ergonomics',
-      options: {
-        list: [
-          { title: 'Sans accoudoirs', value: 'none' },
-          { title: 'Fixes', value: 'fixed' },
-          { title: '1D (hauteur)', value: '1D' },
-          { title: '2D (hauteur + largeur)', value: '2D' },
-          { title: '3D (hauteur + largeur + profondeur)', value: '3D' },
-          { title: '4D (3D + pivot latéral)', value: '4D' },
-        ],
-      },
+      group: 'villa',
+      description:
+        "Identifiant de la piece dans la visite immersive (ex : lisa, coco). C'est par lui que la villa retrouve le produit.",
     },
     {
-      name: 'hasLumbarAdjustment',
-      title: 'Soutien lombaire réglable',
-      type: 'boolean',
-      group: 'ergonomics',
-      initialValue: false,
-    },
-    {
-      name: 'hasHeadrest',
-      title: 'Appuie-tête',
-      type: 'boolean',
-      group: 'ergonomics',
-      initialValue: false,
-    },
-    {
-      name: 'desktopMotorized',
-      title: 'Réglage électrique de la hauteur (bureau assis-debout)',
-      type: 'boolean',
-      group: 'ergonomics',
-      initialValue: false,
+      name: 'voixPrix',
+      title: 'Prix annonce par la voix',
+      type: 'number',
+      group: 'villa',
+      description:
+        "Prix prononce dans le clip audio de cette piece. S'il ne correspond plus au prix le plus bas des variantes, le clip est a refaire.",
     },
 
     // Retiré (14/07/2026) : certifications[] — aucun label concret disponible

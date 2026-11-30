@@ -125,6 +125,16 @@ export type SanityProduct = {
   googleProductCategoryOverride?: number
   brand?: string
   condition?: 'new' | 'excellent' | 'very-good' | 'good' | 'fair'
+  options?: Array<{ name: string; values: string[] }>
+  variants?: Array<{
+    values?: string[]
+    price: number
+    comparePrice?: number
+    sku?: string
+  }>
+  caracteristiques?: Array<{ label: string; value: string }>
+  villaKey?: string
+  voixPrix?: number
   widthCm?: number
   depthCm?: number
   heightCm?: number
@@ -134,13 +144,6 @@ export type SanityProduct = {
   sku?: string
   mpn?: string
   // Ergonomie / additionalProperty[]
-  maxUserWeightKg?: number
-  seatHeightMinCm?: number
-  seatHeightMaxCm?: number
-  armrestType?: 'none' | 'fixed' | '1D' | '2D' | '3D' | '4D'
-  hasLumbarAdjustment?: boolean
-  hasHeadrest?: boolean
-  desktopMotorized?: boolean
   featured?: boolean
   featuredOrder?: number
   exception?: boolean
@@ -189,10 +192,12 @@ const PRODUCT_FIELDS = `
   primaryCategory->{_id, name, slug, description, image, variants, order, googleProductCategoryId, googleProductCategoryPath},
   googleProductCategoryOverride,
   brand, condition,
+  options[]{ name, values },
+  variants[]{ values, price, comparePrice, sku },
+  caracteristiques[]{ label, value },
+  villaKey, voixPrix,
   widthCm, depthCm, heightCm, weightKg,
   material, color, sku, mpn,
-  maxUserWeightKg, seatHeightMinCm, seatHeightMaxCm,
-  armrestType, hasLumbarAdjustment, hasHeadrest, desktopMotorized,
   featured, featuredOrder, exception, exceptionOrder,
   seo,
   _createdAt, _updatedAt

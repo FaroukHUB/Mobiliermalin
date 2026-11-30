@@ -23,14 +23,6 @@ import {
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://mobiliermalin.com'
 
-const ARMREST_LABELS: Record<string, string> = {
-  none: 'Sans accoudoirs',
-  fixed: 'Fixes',
-  '1D': '1D (hauteur)',
-  '2D': '2D (hauteur + largeur)',
-  '3D': '3D (hauteur + largeur + profondeur)',
-  '4D': '4D (hauteur + largeur + profondeur + pivot)',
-}
 
 // ─── Video ──────────────────────────────────────────────────
 /**
@@ -163,60 +155,21 @@ export function buildOfferSchema(product: SanityProduct): Record<string, unknown
   return offer
 }
 
-// ─── additionalProperty[] ergonomie ─────────────────────────
+// ─── additionalProperty[] : les caracteristiques du produit ──
+// Reprend le tableau saisi sur la fiche (anti-taches, structure,
+// garantie, fabrication...) et le declare a Google tel quel. Avant, ces
+// proprietes etaient des champs d'ergonomie propres au mobilier de
+// bureau ; le catalogue n'en a plus.
 function buildErgonomicsProperties(
   product: SanityProduct,
 ): Array<Record<string, unknown>> {
-  const props: Array<Record<string, unknown>> = []
-
-  if (product.maxUserWeightKg) {
-    props.push({
+  return (product.caracteristiques || [])
+    .filter((c) => c?.label && c?.value)
+    .map((c) => ({
       '@type': 'PropertyValue',
-      name: 'Charge maximale utilisateur',
-      value: `${product.maxUserWeightKg} kg`,
-      unitCode: 'KGM',
-    })
-  }
-  if (product.seatHeightMinCm && product.seatHeightMaxCm) {
-    props.push({
-      '@type': 'PropertyValue',
-      name: "Hauteur d'assise réglable",
-      value: `${product.seatHeightMinCm}–${product.seatHeightMaxCm} cm`,
-      minValue: product.seatHeightMinCm,
-      maxValue: product.seatHeightMaxCm,
-      unitCode: 'CMT',
-    })
-  }
-  if (product.armrestType) {
-    props.push({
-      '@type': 'PropertyValue',
-      name: "Type d'accoudoirs",
-      value: ARMREST_LABELS[product.armrestType] || product.armrestType,
-    })
-  }
-  if (product.hasLumbarAdjustment !== undefined) {
-    props.push({
-      '@type': 'PropertyValue',
-      name: 'Soutien lombaire réglable',
-      value: product.hasLumbarAdjustment ? 'Oui' : 'Non',
-    })
-  }
-  if (product.hasHeadrest !== undefined) {
-    props.push({
-      '@type': 'PropertyValue',
-      name: 'Appuie-tête',
-      value: product.hasHeadrest ? 'Oui' : 'Non',
-    })
-  }
-  if (product.desktopMotorized !== undefined) {
-    props.push({
-      '@type': 'PropertyValue',
-      name: 'Réglage électrique de la hauteur',
-      value: product.desktopMotorized ? 'Oui' : 'Non',
-    })
-  }
-
-  return props
+      name: c.label,
+      value: c.value,
+    }))
 }
 
 // ─── Product (top-level) ────────────────────────────────────
