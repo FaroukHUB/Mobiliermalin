@@ -3,6 +3,7 @@ import Image from 'next/image'
 import { ArrowUpRight } from 'lucide-react'
 import { formatPrice } from '@/lib/utils'
 import { realBrand } from '@/lib/schema-mappings'
+import { libelleDisponibilite } from '@/lib/disponibilite'
 import { AddToCartButton } from './AddToCartButton'
 
 export type ProductCardData = {
@@ -177,11 +178,7 @@ export function ProductCard({ product }: { product: ProductCardData }) {
               product.stock === 1 ? 'text-promo font-medium' : 'text-ink-mute'
             }`}
           >
-            {product.stock === 0
-              ? 'Sur commande'
-              : product.stock === 1
-                ? 'Plus qu\'un exemplaire'
-                : `${product.stock} en stock`}
+            {libelleDisponibilite(product.stock)}
           </p>
         )}
 

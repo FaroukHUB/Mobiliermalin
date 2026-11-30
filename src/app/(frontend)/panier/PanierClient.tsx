@@ -287,6 +287,7 @@ export function PanierClient() {
                         l&apos;unité
                       </p>
                       {typeof item.maxStock === 'number' &&
+                        item.maxStock > 0 &&
                         item.maxStock <= 3 && (
                           <p className="mt-1 text-[0.65rem] uppercase tracking-widest text-promo">
                             Plus que {item.maxStock} en stock

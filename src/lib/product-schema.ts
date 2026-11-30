@@ -14,6 +14,7 @@
 
 import type { SanityProduct } from './sanity'
 import { urlFor } from './sanity'
+import { stockEstUnDecompte } from './disponibilite'
 import {
   BRAND_OFFICIAL_URL,
   CONDITION_TO_SCHEMA_ORG,
@@ -145,7 +146,11 @@ export function buildOfferSchema(product: SanityProduct): Record<string, unknown
     // les données commerciales ne sont pas confirmées.
   }
 
-  if (product.stock > 0) {
+  // inventoryLevel seulement si le chiffre est un vrai decompte. Le
+  // catalogue est approvisionne a la commande et porte un 99 de
+  // convenance : le declarer a Google serait annoncer un inventaire
+  // qui n'existe pas. `availability` suffit a dire que c'est vendable.
+  if (stockEstUnDecompte(product.stock)) {
     offer.inventoryLevel = {
       '@type': 'QuantitativeValue',
       value: product.stock,

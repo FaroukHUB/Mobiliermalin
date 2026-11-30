@@ -1,16 +1,15 @@
 import Link from 'next/link'
+import { SEUIL_STOCK_REEL } from '@/lib/disponibilite'
 
 /**
  * FAQ produit — questions génériques présentes sur chaque fiche.
  * → Enrichit le contenu (contre "thin content") côté Google
  * → Émet un schema.org/FAQPage pour un rich-snippet potentiel
- * → Ajoute du maillage sortant vers les pages piliers (charte-qualité,
- *   attestation-rse, vidage-de-locaux, contact)
+ * → Maille vers les pages qui engagent : rétractation, livraison, contact
  *
- * Les questions/réponses sont volontairement adaptées au contexte
- * "mobilier de bureau reconditionné" et parlent au visiteur, pas à
- * Google. Elles varient légèrement selon la marque et la condition
- * pour éviter le "duplicate content" strict entre fiches.
+ * Ces réponses sont lues par le client ET par Google : elles ne disent
+ * que ce qui est vrai du commerce d'aujourd'hui — du mobilier neuf,
+ * vendu à distance et livré, jamais retiré sur place.
  */
 
 type ProductFAQProps = {
@@ -22,122 +21,104 @@ type ProductFAQProps = {
 
 type QA = { q: string; a: string; aHtml?: React.ReactNode }
 
-function buildFAQ({ productName, brand, conditionLabel, stock }: ProductFAQProps): QA[] {
+function buildFAQ({ productName, brand, stock }: ProductFAQProps): QA[] {
   const qa: QA[] = []
 
-  // 1. État
+  // 1. Neuf
   qa.push({
-    // « ce modèle » plutôt que le nom de la catégorie : celui-ci est au
-    // pluriel dans le catalogue, et donnait « ce fauteuils ergonomiques ».
-    q: conditionLabel
-      ? `Que signifie « ${conditionLabel.toLowerCase()} » pour ce modèle ?`
-      : `Dans quel état est ce modèle ?`,
-    a: `Chaque pièce est notée selon notre grille interne 5 niveaux (neuf, excellent, très bon, bon, correct). Un contrôle qualité en 7 points est réalisé avant la mise en vente : structure, mécanismes, revêtement, propreté, sécurité, esthétique et fonctionnalité. Le détail est consultable sur notre page charte qualité.`,
+    q: `Ce modèle est-il neuf ?`,
+    a: `Oui. ${productName} est un meuble neuf, jamais utilisé, livré dans son emballage d'origine. Il n'est ni d'exposition, ni reconditionné, ni déstocké. La garantie légale de conformité de deux ans s'applique, ainsi que la garantie contre les vices cachés.`,
     aHtml: (
       <>
-        Chaque pièce est notée selon notre grille interne 5 niveaux (neuf,
-        excellent, très bon, bon, correct). Un{' '}
-        <strong className="text-ink">contrôle qualité en 7 points</strong> est
-        réalisé avant la mise en vente : structure, mécanismes, revêtement,
-        propreté, sécurité, esthétique et fonctionnalité. Le détail est
-        consultable sur notre{' '}
-        <Link href="/charte-qualite" className="text-gold-dark underline underline-offset-2 hover:text-gold">
-          charte qualité
+        Oui. {productName} est un meuble{' '}
+        <strong className="text-ink">neuf, jamais utilisé</strong>, livré dans
+        son emballage d&apos;origine. Il n&apos;est ni d&apos;exposition, ni
+        reconditionné, ni déstocké. La{' '}
+        <Link
+          href="/retractation"
+          className="text-gold-dark underline underline-offset-2 hover:text-gold"
+        >
+          garantie légale de conformité
+        </Link>{' '}
+        de deux ans s&apos;applique, ainsi que la garantie contre les vices
+        cachés.
+      </>
+    ),
+  })
+
+  // 2. Livraison : les trois formules, et le prix qui dépend de l'adresse
+  qa.push({
+    q: `Comment se passe la livraison ?`,
+    a: `La vente se fait exclusivement en livraison, partout en France. Trois formules sont proposées selon votre adresse : au pied de l'immeuble, dans la pièce de votre choix, ou livré et installé. Le tarif dépend de votre code postal et du montant de la commande : indiquez votre code postal dans le panier, le prix exact s'affiche avant le paiement. Le transporteur vous appelle ensuite pour convenir du rendez-vous.`,
+    aHtml: (
+      <>
+        La vente se fait <strong className="text-ink">exclusivement en
+        livraison</strong>, partout en France. Trois formules selon votre
+        adresse : au pied de l&apos;immeuble, dans la pièce de votre choix, ou
+        livré et installé. Le tarif dépend de votre code postal et du montant
+        de la commande : indiquez votre code postal dans le{' '}
+        <Link href="/panier" className="text-gold-dark underline underline-offset-2 hover:text-gold">
+          panier
+        </Link>
+        , le prix exact s&apos;affiche avant le paiement. Le transporteur vous
+        appelle ensuite pour convenir du rendez-vous.
+      </>
+    ),
+  })
+
+  // 3. Retour
+  qa.push({
+    q: `Puis-je changer d'avis après la commande ?`,
+    a: `Oui. En tant que particulier, vous disposez de quatorze jours après la réception pour vous rétracter, sans avoir à vous justifier. Le meuble doit être retourné complet et dans son emballage ; les frais de retour sont à votre charge, sauf accord contraire de notre part. Écrivez-nous avant de renvoyer quoi que ce soit : nous organisons l'enlèvement avec le transporteur.`,
+    aHtml: (
+      <>
+        Oui. En tant que particulier, vous disposez de{' '}
+        <strong className="text-ink">quatorze jours après la réception</strong>{' '}
+        pour vous rétracter, sans avoir à vous justifier. Le meuble doit être
+        retourné complet et dans son emballage ; les frais de retour sont à
+        votre charge, sauf accord contraire de notre part. Écrivez-nous avant
+        de renvoyer quoi que ce soit : nous organisons l&apos;enlèvement avec
+        le transporteur. Le détail figure sur la page{' '}
+        <Link
+          href="/retractation"
+          className="text-gold-dark underline underline-offset-2 hover:text-gold"
+        >
+          droit de rétractation
         </Link>
         .
       </>
     ),
   })
 
-  // 2. Atelier local (ex-garantie)
+  // 4. Disponibilité. On ne cite un nombre que lorsqu'il en est un :
+  // le catalogue est approvisionné à la commande, annoncer « 99
+  // exemplaires » serait inventer un inventaire.
   qa.push({
-    q: `Où et comment est préparé ${productName} avant la vente ?`,
-    a: `Chaque pièce est démontée, contrôlée et préparée dans notre propre atelier au 18 chemin Noël Robion, 13821 La Penne-sur-Huveaune. Notre équipe technique intervient sur chaque produit avant sa mise en vente — rien n'est expédié sans contrôle physique. Vous pouvez d'ailleurs passer voir l'atelier et le showroom du lundi au vendredi de 9 h à 17 h, samedi et dimanche sur rendez-vous — nos clients particuliers comme professionnels sont libres d'essayer avant d'acheter, et de contacter directement l'équipe qui a préparé leur pièce.`,
-    aHtml: (
-      <>
-        Chaque pièce est démontée, contrôlée et préparée dans{' '}
-        <strong className="text-ink">notre propre atelier</strong> au 18 chemin
-        Noël Robion, 13821 La Penne-sur-Huveaune. Notre équipe technique
-        intervient sur chaque produit avant sa mise en vente — rien
-        n&apos;est expédié sans contrôle physique. Vous pouvez
-        d&apos;ailleurs passer voir
-        l&apos;atelier et le showroom{' '}
-        <Link
-          href="/contact"
-          className="text-gold-dark underline underline-offset-2 hover:text-gold"
-        >
-          du lundi au vendredi de 9 h à 17 h, samedi et dimanche sur rendez-vous
-        </Link>{' '}
-        — nos clients sont libres d&apos;essayer avant d&apos;acheter, et de
-        contacter directement l&apos;équipe qui a préparé leur pièce. Les{' '}
-        <Link
-          href="/retractation"
-          className="text-gold-dark underline underline-offset-2 hover:text-gold"
-        >
-          garanties légales
-        </Link>{' '}
-        (conformité, vices cachés) s&apos;appliquent en plus.
-      </>
-    ),
-  })
-
-  // 3. Retrait / livraison
-  qa.push({
-    q: `Comment récupérer ${productName} ?`,
-    a: `Deux options : 1) Retrait gratuit à notre showroom du 18 chemin Noël Robion, 13821 La Penne-sur-Huveaune, du lundi au vendredi entre 9h et 17h (créneau à réserver après paiement) ; 2) Livraison sur devis à Marseille, Aubagne, Aix-en-Provence, La Ciotat, Toulon et dans toute la région PACA — l'aide au déchargement et à la mise en place est incluse.`,
-    aHtml: (
-      <>
-        Deux options : <strong className="text-ink">retrait gratuit</strong> à
-        notre showroom du 18 chemin Noël Robion, 13821 La Penne-sur-Huveaune,
-        du lundi au vendredi entre 9h et 17h (créneau réservé après paiement) ;
-        ou <strong className="text-ink">livraison sur devis</strong> à Marseille,
-        Aubagne, Aix
-        , La Ciotat, Toulon et dans toute la région PACA — aide au déchargement
-        et mise en place incluses.
-      </>
-    ),
-  })
-
-  // 4. Stock / quantités disponibles
-  qa.push({
-    q: `Combien d'exemplaires sont disponibles ?`,
+    q: `Ce modèle est-il disponible ?`,
     a:
-      stock > 1
-        ? `Nous avons actuellement ${stock} exemplaires en stock. Pour équiper plusieurs postes de travail simultanément, contactez-nous : selon la quantité et le modèle, une remise volume peut s'appliquer, et nous pouvons également chercher des unités supplémentaires dans notre réseau.`
+      stock <= 0
+        ? `Cette référence n'est pas commandable en ligne pour le moment. Écrivez-nous avec votre besoin : nous vous indiquons le délai de réapprovisionnement, ou nous vous proposons un modèle équivalent.`
         : stock === 1
-          ? `Il ne reste qu'une seule pièce disponible sur cette référence. Si vous avez besoin de plusieurs exemplaires du même modèle, contactez-nous : notre stock évolue chaque semaine et nous pouvons rechercher des unités identiques dans notre réseau d'entreprises partenaires.`
-          : `Cette référence est actuellement en rupture. Nous recevons de nouveaux lots régulièrement — écrivez-nous avec vos besoins, nous vous préviendrons dès l'arrivée d'un équivalent, souvent sous 2 à 4 semaines.`,
+          ? `Il ne reste qu'une pièce sur cette référence. Si vous en voulez plusieurs, contactez-nous avant de commander : nous vérifions ce qu'il est possible de faire.`
+          : stock <= SEUIL_STOCK_REEL
+            ? `Oui, ${stock} pièces sont disponibles sur cette référence. Pour une quantité supérieure, contactez-nous : selon le modèle, un délai et une remise volume peuvent s'appliquer.`
+            : `Oui, ce modèle est disponible et peut être commandé en ligne. La livraison est organisée avec le transporteur après la commande, qui vous appelle pour convenir du rendez-vous. Pour une commande en quantité, contactez-nous avant de valider : nous étudions le délai et le tarif.`,
     aHtml: null,
   })
 
-  // 5. Facturation TVA (spécifique B2B)
+  // 5. Facture
   qa.push({
-    q: `Puis-je recevoir une facture avec TVA pour ma comptabilité ?`,
-    a: `Oui, tous nos prix sont affichés TTC et une facture conforme (avec numéro TVA intracommunautaire FR39894410729) est émise automatiquement à chaque commande. Elle est envoyée par email dès la validation du paiement et intègre toutes les mentions légales requises : SIREN, adresse siège, taux de TVA appliqué. Utilisable pour votre comptabilité, votre bilan carbone et vos rapports RSE.`,
+    q: `Vais-je recevoir une facture ?`,
+    a: `Oui. Tous nos prix sont affichés TTC et une facture conforme est émise automatiquement à chaque commande, avec le numéro de TVA intracommunautaire FR39894410729. Elle vous est envoyée par email dès la validation du paiement et porte toutes les mentions légales : SIREN, adresse du siège, taux de TVA appliqué, détail de la livraison.`,
     aHtml: null,
   })
 
-  // 6. Reprise / rachat (accroche RSE + maillage)
-  qa.push({
-    q: `Puis-je faire reprendre mon ancien mobilier lors de la commande ?`,
-    a: `Oui. Si vous équipez de nouveaux postes tout en vidant d'anciens locaux ou en remplaçant du mobilier existant, nous proposons une prestation de rachat ou de vidage. Selon l'état, la marque et le volume, cela peut prendre la forme d'un rachat cash, d'un échange en avoir, ou d'un simple débarras avec attestation RSE.`,
-    aHtml: (
-      <>
-        Oui. Si vous équipez de nouveaux postes tout en vidant d&apos;anciens
-        locaux ou en remplaçant du mobilier existant, nous proposons une
-        prestation de rachat ou de vidage de locaux
-        . Selon l&apos;état, la marque et le volume, cela peut prendre la forme
-        d&apos;un rachat cash, d&apos;un échange en avoir, ou d&apos;un simple
-        débarras avec attestation RSE.
-      </>
-    ),
-  })
-
-  // 7. Marque (si connue) → renforce l'expertise
+  // 6. Qui vend, qui garantit. La question revient dès qu'un client
+  // reconnaît le modèle sur le site du fabricant.
   if (brand) {
     qa.push({
-      q: `Pourquoi choisir ${brand} d'occasion plutôt qu'un neuf premier prix ?`,
-      a: `Les modèles ${brand} sont conçus pour un usage professionnel intensif (10 à 15 ans de vie en entreprise). Un ${brand} reconditionné offre une qualité mécanique et un confort largement supérieurs à un équivalent neuf d'entrée de gamme au même prix, avec une empreinte carbone divisée par 4 à 6. C'est le meilleur rapport qualité/durabilité/prix du marché.`,
+      q: `Qui vend ce modèle et qui assure le service après-vente ?`,
+      a: `Ce modèle appartient à la gamme ${brand}, dont Mobilier Malin est distributeur. Votre vendeur est la SARL 2 M, qui exploite Mobilier Malin : c'est elle qui émet la facture, à qui vous payez, et qui répond de la garantie comme du service après-vente. Une seule personne à appeler en cas de problème, quel que soit le sujet.`,
       aHtml: null,
     })
   }

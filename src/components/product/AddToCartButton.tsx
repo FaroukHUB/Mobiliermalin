@@ -4,6 +4,7 @@ import { useState } from 'react'
 import Link from 'next/link'
 import { ShoppingBag, Check, ArrowRight, Plus, Minus } from 'lucide-react'
 import { cartLineId, useCart, type CartItem } from '@/lib/cart-context'
+import { stockEstUnDecompte } from '@/lib/disponibilite'
 
 type Props = {
   product: Omit<CartItem, 'quantity' | 'lineId'>
@@ -170,15 +171,15 @@ export function AddToCartButton({
         )}
       </div>
 
-      {/* Hint stock disponible */}
-      {typeof maxStock === 'number' && maxStock > 0 && (
+      {/* Hint stock : seulement quand le nombre veut dire quelque chose */}
+      {stockEstUnDecompte(maxStock) && (
         <p className="mt-2 text-xs text-ink-mute">
-          {maxStock <= 3 ? (
+          {maxStock! <= 3 ? (
             <span className="text-promo font-medium">
               Plus que {maxStock} en stock
             </span>
           ) : (
-            <>{maxStock} disponibles en stock</>
+            <>{maxStock} disponibles</>
           )}
         </p>
       )}

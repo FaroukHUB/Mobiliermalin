@@ -16,6 +16,7 @@ import { RelatedProducts } from '@/components/product/RelatedProducts'
 import { AddToCartButton } from '@/components/product/AddToCartButton'
 import { ProductVariantPicker } from '@/components/product/ProductVariantPicker'
 import { LEGAL } from '@/lib/legal'
+import { libelleDisponibilite } from '@/lib/disponibilite'
 
 // Rafraîchissement : 15 minutes au lieu d'une minute. La publication
 // dans Studio déclenche /api/revalidate via un webhook, donc le
@@ -172,18 +173,10 @@ export default async function ProductPage({
           <div>
             {(brandLabel || conditionLabel) && (
               <p className="eyebrow inline-flex items-center gap-2 flex-wrap">
+                {/* Plus de lien vers la charte qualité : elle décrit la
+                    grille d'état du mobilier d'occasion, qui n'a plus de
+                    sens devant un produit neuf. */}
                 <span>{[brandLabel, conditionLabel].filter(Boolean).join(' · ')}</span>
-                {conditionLabel && (
-                  <Link
-                    href="/charte-qualite"
-                    target="_blank"
-                    rel="noopener"
-                    className="text-[0.65rem] normal-case tracking-normal text-gold-dark hover:text-gold underline underline-offset-2"
-                    title="Voir notre charte qualité"
-                  >
-                    Qu&apos;est-ce que ça veut dire ?
-                  </Link>
-                )}
               </p>
             )}
             <h1 className="text-display mt-3 font-serif leading-[1.05]">{product.name}</h1>
@@ -283,9 +276,7 @@ export default async function ProductPage({
             <p className="mt-1 text-xs text-ink-mute uppercase tracking-widest">
               {isSold
                 ? 'Cette pièce a trouvé preneur'
-                : isInStock
-                  ? `${product.stock} en stock`
-                  : 'Sur commande'}
+                : libelleDisponibilite(product.stock)}
             </p>
 
             {isSold && (
@@ -349,15 +340,15 @@ export default async function ProductPage({
             <ul className="mt-8 space-y-3 text-sm">
               <li className="flex items-start gap-3 text-ink-soft">
                 <ShieldCheck className="h-4 w-4 text-gold mt-1 shrink-0" strokeWidth={1.5} />
-                <span><strong className="text-ink">Contrôle qualité 7 points</strong> dans notre atelier local</span>
+                <span><strong className="text-ink">Mobilier neuf</strong>, garantie légale de conformité 2 ans</span>
               </li>
               <li className="flex items-start gap-3 text-ink-soft">
                 <Truck className="h-4 w-4 text-gold mt-1 shrink-0" strokeWidth={1.5} />
-                <span>Retrait gratuit au showroom ou livraison sur devis</span>
+                <span>Livraison partout en France : au pied de l&apos;immeuble, dans la pièce ou installé</span>
               </li>
               <li className="flex items-start gap-3 text-ink-soft">
                 <FileBadge2 className="h-4 w-4 text-gold mt-1 shrink-0" strokeWidth={1.5} />
-                <span>Attestation de valorisation RSE incluse</span>
+                <span>Facture émise à chaque commande · 14 jours pour changer d&apos;avis</span>
               </li>
             </ul>
 
