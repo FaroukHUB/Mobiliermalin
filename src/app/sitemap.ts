@@ -35,13 +35,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // Cocon sémantique — Sprint 2
     { url: `${siteUrl}/guides`, lastModified: now, changeFrequency: 'weekly', priority: 0.85 },
     // Landing pages nationales — Phase 1
-    { url: `${siteUrl}/marques`, lastModified: now, changeFrequency: 'weekly', priority: 0.85 },
-    { url: `${siteUrl}/marques/steelcase`, lastModified: now, changeFrequency: 'weekly', priority: 0.85 },
     // Landing pages nationales — Phase 2 (V2)
     // Landing pages nationales — Phase 3 (marques + modèle star)
-    { url: `${siteUrl}/marques/herman-miller`, lastModified: now, changeFrequency: 'weekly', priority: 0.85 },
-    { url: `${siteUrl}/marques/vitra`, lastModified: now, changeFrequency: 'weekly', priority: 0.85 },
-    { url: `${siteUrl}/marques/haworth`, lastModified: now, changeFrequency: 'weekly', priority: 0.85 },
     { url: `${siteUrl}/retractation`, lastModified: now, changeFrequency: 'yearly', priority: 0.3 },
     { url: `${siteUrl}/mentions-legales`, lastModified: now, changeFrequency: 'yearly', priority: 0.2 },
     { url: `${siteUrl}/cgv`, lastModified: now, changeFrequency: 'yearly', priority: 0.2 },

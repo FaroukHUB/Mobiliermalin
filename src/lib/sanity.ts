@@ -414,28 +414,6 @@ export async function getCategoryChildren(parentSlug: string): Promise<SanityCat
 
 // ───────────────────────── Pages locales (SEO) ─────────────────────────
 
-export type SanityLocalPage = {
-  pageKey: string
-  displayName?: string
-  heroImage?: SanityImage
-}
-
-/**
- * Récupère le contenu Sanity d'une page locale par son pageKey.
- * Si le document n'existe pas (l'admin n'a rien créé) → renvoie un objet
- * vide, le composant React utilise alors ses fallbacks hardcodés.
- */
-export async function getLocalPage(pageKey: string): Promise<SanityLocalPage> {
-  const result = await safeFetch<SanityLocalPage | null>(
-    `*[_type == "localPage" && pageKey == $pageKey][0] {
-      pageKey, displayName, heroImage
-    }`,
-    { pageKey },
-    null,
-  )
-  return result || { pageKey }
-}
-
 /**
  * Tous les slugs (pour generateStaticParams).
  */
@@ -552,54 +530,6 @@ export type SanityVideoEmbed = {
   description?: string
   uploadDate?: string
   thumbnailUrl?: string
-}
-
-export type SanityNationalLanding = {
-  _id: string
-  pageKey: string
-  displayName?: string
-  heroEyebrow?: string
-  heroTitle?: string
-  heroIntro?: string
-  heroImage?: SanityImage
-  author?: string
-  publishedAt?: string
-  lastUpdated?: string
-  readingTimeMinutes?: number
-  tldr?: string
-  audienceIntro?: SanityAudiencePersona[]
-  keyStats?: SanityKeyStat[]
-  caseStudies?: SanityCaseStudy[]
-  pricingRanges?: SanityPricingRow[]
-  deliveryTable?: SanityDeliveryRow[]
-  glossary?: SanityGlossaryTerm[]
-  videoEmbed?: SanityVideoEmbed
-  body?: unknown[]
-  faq?: Array<{ question: string; answer: string }>
-  seo?: {
-    metaTitle?: string
-    metaDescription?: string
-    ogImage?: SanityImage
-    noIndex?: boolean
-  }
-}
-
-export async function getNationalLandingByKey(
-  pageKey: string,
-): Promise<SanityNationalLanding | null> {
-  return safeFetch<SanityNationalLanding | null>(
-    `*[_type == "nationalLandingPage" && pageKey == $pageKey][0] {
-      _id, pageKey, displayName,
-      heroEyebrow, heroTitle, heroIntro, heroImage,
-      author, publishedAt, lastUpdated, readingTimeMinutes,
-      tldr, audienceIntro,
-      keyStats, caseStudies, pricingRanges, deliveryTable, glossary,
-      videoEmbed,
-      body, faq, seo
-    }`,
-    { pageKey },
-    null,
-  )
 }
 
 /**

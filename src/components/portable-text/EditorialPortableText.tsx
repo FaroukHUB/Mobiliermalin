@@ -21,7 +21,6 @@ function textOfBlock(value: unknown): string {
  * Renderer PortableText éditorial partagé.
  * Utilisé par :
  *   - guides guideArticle (via /guides/[cluster]/[slug]/page.tsx)
- *   - landing pages nationales (via nationalLandingPage.body)
  *
  * Supporte les types custom : image (upload Sanity), inlineImage (URL
  * externe), callout (4 variantes), divider, dataTable (tableau

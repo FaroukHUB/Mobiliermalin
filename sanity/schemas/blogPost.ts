@@ -148,7 +148,6 @@ export const blogPost = {
                       { type: 'product' },
                       { type: 'category' },
                       { type: 'blogPost' },
-                      { type: 'localPage' },
                     ],
                   },
                 ],

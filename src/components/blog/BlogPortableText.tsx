@@ -69,8 +69,6 @@ function resolveInternalHref(ref: {
       return slug ? `/categorie/${slug}` : '#'
     case 'blogPost':
       return slug ? `/blog/${slug}` : '#'
-    case 'localPage':
-      return ref.pageKey ? `/${ref.pageKey}` : '#'
     default:
       return '#'
   }
