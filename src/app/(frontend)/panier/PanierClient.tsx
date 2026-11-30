@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import {
@@ -18,11 +18,78 @@ import {
 import { useCart } from '@/lib/cart-context'
 import { formatPrice } from '@/lib/utils'
 
+type OptionLivraison = {
+  formule: string
+  titre: string
+  detail: string
+  prixTtc: number
+}
+
 export function PanierClient() {
   const { items, subtotal, distinctCount, isReady, updateQuantity, removeItem, clear } =
     useCart()
   const [checkoutLoading, setCheckoutLoading] = useState(false)
   const [checkoutError, setCheckoutError] = useState<string | null>(null)
+
+  // Livraison : le tarif depend du code postal et du montant du panier.
+  // Le calcul est fait par le serveur, la grille pesant pres d'un
+  // demi-mega et le prix ne devant jamais venir du navigateur.
+  const [codePostal, setCodePostal] = useState('')
+  const [optionsLivraison, setOptionsLivraison] = useState<OptionLivraison[]>([])
+  const [formuleChoisie, setFormuleChoisie] = useState<string | null>(null)
+  const [livraisonErreur, setLivraisonErreur] = useState<string | null>(null)
+  const [livraisonEnCours, setLivraisonEnCours] = useState(false)
+
+  const chercherLivraison = useCallback(async (cp: string, montant: number) => {
+    setLivraisonEnCours(true)
+    setLivraisonErreur(null)
+    try {
+      const res = await fetch('/api/livraison', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ codePostal: cp, totalTtc: montant }),
+      })
+      const data = (await res.json()) as {
+        ok: boolean
+        error?: string
+        options?: OptionLivraison[]
+      }
+      if (!data.ok || !data.options) {
+        setOptionsLivraison([])
+        setFormuleChoisie(null)
+        setLivraisonErreur(data.error || 'Calcul impossible')
+        return
+      }
+      const options = data.options
+      setOptionsLivraison(options)
+      setFormuleChoisie((actuelle) =>
+        actuelle && options.some((o) => o.formule === actuelle)
+          ? actuelle
+          : (options[0]?.formule ?? null),
+      )
+    } catch {
+      setOptionsLivraison([])
+      setLivraisonErreur('Calcul indisponible pour le moment')
+    } finally {
+      setLivraisonEnCours(false)
+    }
+  }, [])
+
+  // Recalcule des que le code postal est complet, et quand le panier bouge.
+  useEffect(() => {
+    const cp = codePostal.replace(/\D/g, '')
+    if (cp.length !== 5 || subtotal <= 0) {
+      setOptionsLivraison([])
+      setFormuleChoisie(null)
+      setLivraisonErreur(null)
+      return
+    }
+    const minuteur = setTimeout(() => chercherLivraison(cp, subtotal), 250)
+    return () => clearTimeout(minuteur)
+  }, [codePostal, subtotal, chercherLivraison])
+
+  const livraison = optionsLivraison.find((o) => o.formule === formuleChoisie) || null
+  const totalAvecLivraison = subtotal + (livraison?.prixTtc ?? 0)
 
   // Anti-hydration mismatch : le contenu du panier est côté client
   if (!isReady) {
@@ -88,6 +155,8 @@ export function PanierClient() {
             quantity: it.quantity,
           })),
           fulfillmentMode: 'delivery',
+          codePostal: codePostal.replace(/\D/g, ''),
+          formuleLivraison: formuleChoisie,
         }),
       })
       if (!res.ok) {
@@ -290,16 +359,93 @@ export function PanierClient() {
                     </dt>
                     <dd className="tabular-nums">{formatPrice(subtotal)}</dd>
                   </div>
-                  <div className="flex justify-between text-ink-mute text-xs">
+                  <div className="flex justify-between text-ink-soft">
                     <dt>Livraison</dt>
-                    <dd>Calculée à l&apos;étape suivante</dd>
+                    <dd className="tabular-nums">
+                      {livraison ? formatPrice(livraison.prixTtc) : '—'}
+                    </dd>
                   </div>
                 </dl>
+
+                {/* Code postal : le tarif depend de la commune et du montant */}
+                <div className="mt-6 pt-6 border-t border-line">
+                  <label
+                    htmlFor="cp-livraison"
+                    className="block text-xs uppercase tracking-widest text-ink-mute"
+                  >
+                    Code postal de livraison
+                  </label>
+                  <input
+                    id="cp-livraison"
+                    inputMode="numeric"
+                    autoComplete="postal-code"
+                    maxLength={5}
+                    value={codePostal}
+                    onChange={(e) => setCodePostal(e.target.value.replace(/\D/g, ''))}
+                    placeholder="13400"
+                    className="mm-input mt-2 w-full"
+                  />
+
+                  {livraisonEnCours && (
+                    <p className="mt-2 text-xs text-ink-mute">Calcul en cours…</p>
+                  )}
+
+                  {livraisonErreur && !livraisonEnCours && (
+                    <p className="mt-2 text-xs text-promo leading-relaxed">{livraisonErreur}</p>
+                  )}
+
+                  {optionsLivraison.length > 0 && !livraisonEnCours && (
+                    <div
+                      role="radiogroup"
+                      aria-label="Formule de livraison"
+                      className="mt-4 space-y-2"
+                    >
+                      {optionsLivraison.map((o) => {
+                        const actif = o.formule === formuleChoisie
+                        return (
+                          <label
+                            key={o.formule}
+                            className={`flex items-start gap-3 border p-3 cursor-pointer transition-colors ${
+                              actif
+                                ? 'border-gold bg-ivory-light'
+                                : 'border-line bg-ivory hover:border-gold/50'
+                            }`}
+                          >
+                            <input
+                              type="radio"
+                              name="formule-livraison"
+                              checked={actif}
+                              onChange={() => setFormuleChoisie(o.formule)}
+                              className="sr-only"
+                            />
+                            <span
+                              aria-hidden="true"
+                              className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border ${
+                                actif ? 'border-gold bg-gold' : 'border-line bg-ivory'
+                              }`}
+                            />
+                            <span className="flex-1 min-w-0">
+                              <span className="flex items-baseline justify-between gap-3">
+                                <span className="text-sm text-ink">{o.titre}</span>
+                                <span className="text-sm text-ink tabular-nums whitespace-nowrap">
+                                  {formatPrice(o.prixTtc)}
+                                </span>
+                              </span>
+                              <span className="mt-1 block text-xs text-ink-mute leading-relaxed">
+                                {o.detail}
+                              </span>
+                            </span>
+                          </label>
+                        )
+                      })}
+                    </div>
+                  )}
+                </div>
 
                 <div className="mt-6 pt-6 border-t border-line flex justify-between items-baseline">
                   <span className="font-medium text-ink">Total</span>
                   <span className="font-serif text-2xl text-ink">
-                    {formatPrice(subtotal)}
+                    {formatPrice(totalAvecLivraison)}
                     <span className="ml-1 text-[0.5em] font-sans tracking-wider opacity-60 align-baseline uppercase">
                       TTC
                     </span>
@@ -311,7 +457,7 @@ export function PanierClient() {
                   <button
                     type="button"
                     onClick={handleCheckout}
-                    disabled={checkoutLoading}
+                    disabled={checkoutLoading || !livraison}
                     className="btn-gold w-full inline-flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
                   >
                     {checkoutLoading ? (
@@ -327,7 +473,9 @@ export function PanierClient() {
                     )}
                   </button>
                   <p className="text-[0.7rem] text-center text-ink-mute leading-relaxed">
-                    Livraison partout en France · Adresse demandée à l&apos;étape suivante
+                    {livraison
+                      ? 'Adresse complète et paiement à l\u2019étape suivante'
+                      : 'Indiquez votre code postal pour connaître les frais de livraison'}
                   </p>
                 </div>
 

@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from 'next/server'
+import { formulesLivraison } from '@/lib/livraison'
 
 const STRIPE_API = 'https://api.stripe.com/v1'
 
@@ -24,6 +25,10 @@ type CheckoutPayload = (SingleItemPayload | MultiItemPayload) & {
   customerName?: string
   customerEmail?: string
   customerPhone?: string
+  /** Code postal saisi au panier, qui a servi a calculer les frais. */
+  codePostal?: string
+  /** Formule retenue : « Pied Immeuble », « Installation »... */
+  formuleLivraison?: string
 }
 
 /**
@@ -107,7 +112,29 @@ export async function POST(req: NextRequest) {
     customerName,
     customerEmail,
     customerPhone,
+    codePostal,
+    formuleLivraison,
   } = body as CheckoutPayload
+
+  // Frais de livraison : recalcules ici a partir du code postal et du
+  // montant reel des articles. Le navigateur annonce la formule choisie,
+  // jamais son prix : un panier bricole ne doit pas pouvoir se faire
+  // livrer a un euro.
+  const totalArticlesTtc = lineItems.reduce((s, it) => s + it.price * it.quantity, 0)
+  const livraison = formulesLivraison(codePostal || '', totalArticlesTtc)
+  if (!livraison.livrable) {
+    return NextResponse.json(
+      {
+        error:
+          livraison.raison === 'code-postal-invalide'
+            ? 'Code postal de livraison manquant ou invalide.'
+            : "Nous ne livrons pas encore à cette adresse.",
+      },
+      { status: 400 },
+    )
+  }
+  const formule =
+    livraison.options.find((o) => o.formule === formuleLivraison) || livraison.options[0]
 
   const siteUrl =
     process.env.NEXT_PUBLIC_SITE_URL || `https://${req.headers.get('host')}`
@@ -140,6 +167,24 @@ export async function POST(req: NextRequest) {
   // Vente en livraison uniquement, et la grille tarifaire ne couvre que
   // la France : on ne collecte que des adresses francaises.
   params.append('shipping_address_collection[allowed_countries][0]', 'FR')
+
+  // Frais de transport presentes comme une option d'expedition Stripe :
+  // ils s'ajoutent au total et apparaissent sur la facture, au lieu de
+  // se cacher dans une ligne d'article.
+  params.append('shipping_options[0][shipping_rate_data][type]', 'fixed_amount')
+  params.append(
+    'shipping_options[0][shipping_rate_data][fixed_amount][amount]',
+    String(Math.round(formule.prixTtc * 100)),
+  )
+  params.append('shipping_options[0][shipping_rate_data][fixed_amount][currency]', 'eur')
+  params.append('shipping_options[0][shipping_rate_data][display_name]', formule.titre)
+  if (formule.transporteur) {
+    params.append('metadata[transporteur]', formule.transporteur)
+  }
+  params.append('metadata[livraison_formule]', formule.formule)
+  params.append('metadata[livraison_prix_ttc]', formule.prixTtc.toFixed(2))
+  params.append('metadata[livraison_code_postal]', String(codePostal || ''))
+  params.append('metadata[livraison_departement]', livraison.departement)
 
   params.append('locale', 'fr')
   params.append('automatic_tax[enabled]', 'false')

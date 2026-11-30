@@ -26,15 +26,15 @@ type Departement = { region: string; zones: Zone[] }
 
 const DEPARTEMENTS = (grille as { departements: Record<string, Departement> }).departements
 
-/** Libelles affiches au client, dans l'ordre ou on veut les proposer. */
+/** Libellés affichés au client, dans l'ordre où on veut les proposer. */
 const LIBELLES: Record<string, { titre: string; detail: string }> = {
   'Pied Immeuble': {
     titre: 'Livraison au pied de l’immeuble',
-    detail: 'Le transporteur depose la marchandise devant l’entree. Le portage reste a votre charge.',
+    detail: 'Le transporteur dépose la marchandise devant l’entrée. Le portage reste à votre charge.',
   },
   'Piece Au Choix': {
-    titre: 'Livraison dans la piece de votre choix',
-    detail: 'Le transporteur monte et depose le mobilier la ou vous le souhaitez, emballe.',
+    titre: 'Livraison dans la pièce de votre choix',
+    detail: 'Le transporteur monte et dépose le mobilier là où vous le souhaitez, emballé.',
   },
   Installation: {
     titre: 'Livraison et installation',
