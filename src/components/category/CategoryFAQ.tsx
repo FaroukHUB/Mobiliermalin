@@ -77,48 +77,8 @@ function buildFAQ({ categoryName, fromPriceLabel, productCount }: CategoryFAQPro
     aHtml: (
       <>
         Oui, nous livrons depuis notre atelier de La Penne-sur-Huveaune vers
-        toute la région :{' '}
-        <Link
-          href="/bureau-occasion-marseille"
-          className="text-gold-dark underline underline-offset-2 hover:text-gold"
-        >
-          Marseille
-        </Link>
-        ,{' '}
-        <Link
-          href="/bureau-occasion-aubagne"
-          className="text-gold-dark underline underline-offset-2 hover:text-gold"
-        >
-          Aubagne
-        </Link>
-        ,{' '}
-        <Link
-          href="/bureau-occasion-aix-en-provence"
-          className="text-gold-dark underline underline-offset-2 hover:text-gold"
-        >
-          Aix-en-Provence
-        </Link>
-        ,{' '}
-        <Link
-          href="/bureau-occasion-la-ciotat"
-          className="text-gold-dark underline underline-offset-2 hover:text-gold"
-        >
-          La Ciotat
-        </Link>
-        ,{' '}
-        <Link
-          href="/bureau-occasion-toulon"
-          className="text-gold-dark underline underline-offset-2 hover:text-gold"
-        >
-          Toulon
-        </Link>
-        ,{' '}
-        <Link
-          href="/bureau-occasion-avignon"
-          className="text-gold-dark underline underline-offset-2 hover:text-gold"
-        >
-          Avignon
-        </Link>
+        toute la région : Marseille, Aubagne, Aix-en-Provence, La Ciotat,
+        Toulon, Avignon
         , Orange, Nice. Retrait{' '}
         <strong className="text-ink">gratuit</strong> au showroom du lundi au
         vendredi. La livraison inclut manutention et mise en place.

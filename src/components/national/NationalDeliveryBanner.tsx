@@ -4,7 +4,6 @@ import { Truck, MapPin, ArrowRight } from 'lucide-react'
 /**
  * Bloc "Livraison France entière" partagé sur les landing pages nationales.
  *
- * Pointe vers /zones-desservies (hub local Sprint 2) pour capter les
  * visiteurs qui veulent vérifier la couverture géographique. Le texte
  * reste neutre sur les tarifs (aucun montant fictif, ne dépend pas
  * d'une politique commerciale figée).
@@ -52,13 +51,6 @@ export function NationalDeliveryBanner() {
                 Autres régions sur devis
               </li>
             </ul>
-            <Link
-              href="/zones-desservies"
-              className="mt-5 inline-flex items-center gap-1.5 text-sm text-gold-dark hover:text-gold underline underline-offset-2"
-            >
-              Voir toutes les zones desservies
-              <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
-            </Link>
           </div>
         </div>
       </div>

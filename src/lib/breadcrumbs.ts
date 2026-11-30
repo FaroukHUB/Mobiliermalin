@@ -115,7 +115,6 @@ export function cityBreadcrumb(city: {
   slug: string // ex: "bureau-occasion-marseille"
 }): BreadcrumbItem[] {
   return [
-    { name: 'Zones desservies', href: '/zones-desservies' },
     { name: city.name },
   ]
 }

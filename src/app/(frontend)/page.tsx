@@ -7,12 +7,9 @@ import { BrandsSection } from '@/components/sections/BrandsSection'
 import { CategoriesGrid } from '@/components/sections/CategoriesGrid'
 import { FeaturedProducts } from '@/components/sections/FeaturedProducts'
 import { ExceptionPieces } from '@/components/sections/ExceptionPieces'
-import { LLDSection } from '@/components/sections/LLDSection'
 import { RSESection } from '@/components/sections/RSESection'
-import { ServicesSection } from '@/components/sections/ServicesSection'
 import { ProcessSection } from '@/components/sections/ProcessSection'
 import { ShowroomSection } from '@/components/sections/ShowroomSection'
-import { ImpactSection } from '@/components/sections/ImpactSection'
 import { TestimonialsSection } from '@/components/sections/TestimonialsSection'
 import { BlogSection } from '@/components/sections/BlogSection'
 import { GuidesSection } from '@/components/sections/GuidesSection'
@@ -75,8 +72,8 @@ const FALLBACK_SLIDES: HeroSlide[] = [
     },
     ctaPrimaryLabel: 'Voir le catalogue',
     ctaPrimaryHref: SHOP_URL,
-    ctaSecondaryLabel: 'Vidage de locaux',
-    ctaSecondaryHref: '/vidage-de-locaux',
+    ctaSecondaryLabel: 'Nous contacter',
+    ctaSecondaryHref: '/contact',
     textPosition: 'left',
     textColor: 'light',
     overlayOpacity: 40,
@@ -90,8 +87,8 @@ const FALLBACK_SLIDES: HeroSlide[] = [
       url: 'https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=1920&q=80',
       alt: 'Bureau aménagé pour le travail moderne',
     },
-    ctaPrimaryLabel: 'Découvrir l\'offre LLD',
-    ctaPrimaryHref: '/location-mobilier-bureau',
+    ctaPrimaryLabel: 'Voir le catalogue',
+    ctaPrimaryHref: SHOP_URL,
     ctaSecondaryLabel: 'Demander un devis',
     ctaSecondaryHref: '/contact',
     textPosition: 'left',
@@ -249,7 +246,6 @@ export default async function HomePage() {
           Le savoir-faire atelier et l'engagement écologique, juste
           après les produits, là où le doute se lève. */}
       <ProcessSection />
-      <ImpactSection />
       <TestimonialsSection />
       <ShowroomSection image={sanityImageToMedia(settings.showroomImage, 'Showroom Aubagne')} />
 
@@ -257,8 +253,6 @@ export default async function HomePage() {
           Le récit de marque, les services et l'éditorial. */}
       <RSESection />
       <ManifesteSection image={sanityImageToMedia(settings.manifesteImage, 'Notre manifeste')} />
-      <ServicesSection />
-      <LLDSection image={sanityImageToMedia(settings.lldSectionImage, 'Location longue durée')} />
       <GuidesSection />
       <BlogSection />
       <NewsletterSection />

@@ -50,7 +50,7 @@ export const heroSlide = {
       name: 'ctaPrimaryHref',
       title: 'Bouton principal — lien',
       type: 'string',
-      description: 'Ex: /boutique ou /location-mobilier-bureau',
+      description: 'Ex: /boutique ou /contact',
     },
     {
       name: 'ctaSecondaryLabel',

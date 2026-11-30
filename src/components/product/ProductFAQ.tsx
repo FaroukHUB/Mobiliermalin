@@ -90,18 +90,8 @@ function buildFAQ({ productName, brand, conditionLabel, stock }: ProductFAQProps
         Deux options : <strong className="text-ink">retrait gratuit</strong> à
         notre showroom du 18 chemin Noël Robion, 13821 La Penne-sur-Huveaune,
         du lundi au vendredi entre 9h et 17h (créneau réservé après paiement) ;
-        ou <strong className="text-ink">livraison sur devis</strong> à{' '}
-        <Link href="/bureau-occasion-marseille" className="text-gold-dark underline underline-offset-2 hover:text-gold">
-          Marseille
-        </Link>
-        ,{' '}
-        <Link href="/bureau-occasion-aubagne" className="text-gold-dark underline underline-offset-2 hover:text-gold">
-          Aubagne
-        </Link>
-        ,{' '}
-        <Link href="/bureau-occasion-aix-en-provence" className="text-gold-dark underline underline-offset-2 hover:text-gold">
-          Aix
-        </Link>
+        ou <strong className="text-ink">livraison sur devis</strong> à Marseille,
+        Aubagne, Aix
         , La Ciotat, Toulon et dans toute la région PACA — aide au déchargement
         et mise en place incluses.
       </>
@@ -135,14 +125,7 @@ function buildFAQ({ productName, brand, conditionLabel, stock }: ProductFAQProps
       <>
         Oui. Si vous équipez de nouveaux postes tout en vidant d&apos;anciens
         locaux ou en remplaçant du mobilier existant, nous proposons une
-        prestation de{' '}
-        <Link href="/rachat-mobilier-bureau" className="text-gold-dark underline underline-offset-2 hover:text-gold">
-          rachat
-        </Link>{' '}
-        ou de{' '}
-        <Link href="/vidage-de-locaux" className="text-gold-dark underline underline-offset-2 hover:text-gold">
-          vidage de locaux
-        </Link>
+        prestation de rachat ou de vidage de locaux
         . Selon l&apos;état, la marque et le volume, cela peut prendre la forme
         d&apos;un rachat cash, d&apos;un échange en avoir, ou d&apos;un simple
         débarras avec attestation RSE.

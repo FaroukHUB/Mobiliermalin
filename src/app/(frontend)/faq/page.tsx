@@ -90,12 +90,10 @@ const FAQS = [
       {
         q: 'Vous proposez de vider mes locaux, comment ça marche ?',
         a: 'Nous nous déplaçons pour évaluer le volume, identifier ce qui peut être repris (réutilisé dans nos circuits) et ce qui doit partir au recyclage. Un devis est établi en conséquence — il peut être positif (paiement de notre part si la valeur de reprise est forte) ou nul.',
-        link: { href: '/vidage-de-locaux', label: 'En savoir plus sur le vidage de locaux' },
       },
       {
         q: 'Est-ce que vous louez du mobilier sur la durée ?',
         a: 'Oui, nous proposons de la location longue durée (LLD) pour les entreprises qui préfèrent lisser leur investissement mobilier sur plusieurs années.',
-        link: { href: '/location-mobilier-bureau', label: 'Découvrir la location longue durée' },
       },
       {
         q: "Pouvez-vous équiper plusieurs postes d'un coup ?",

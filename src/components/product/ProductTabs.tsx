@@ -425,32 +425,7 @@ export function ProductTabs({ description, specs, legal }: ProductTabsProps) {
                 <h3 className="font-serif text-lg text-ink mt-4">Livraison &amp; retrait</h3>
                 <ul className="mt-3 space-y-2 text-sm text-ink-soft">
                   <li>· Retrait gratuit au showroom de La Penne-sur-Huveaune (sur RDV)</li>
-                  <li>
-                    · Livraison sur devis :{' '}
-                    <Link href="/bureau-occasion-marseille" className="hover:text-gold-dark underline underline-offset-2">
-                      Marseille
-                    </Link>
-                    ,{' '}
-                    <Link href="/bureau-occasion-aubagne" className="hover:text-gold-dark underline underline-offset-2">
-                      Aubagne
-                    </Link>
-                    ,{' '}
-                    <Link href="/bureau-occasion-aix-en-provence" className="hover:text-gold-dark underline underline-offset-2">
-                      Aix
-                    </Link>
-                    ,{' '}
-                    <Link href="/bureau-occasion-la-ciotat" className="hover:text-gold-dark underline underline-offset-2">
-                      La Ciotat
-                    </Link>
-                    ,{' '}
-                    <Link href="/bureau-occasion-toulon" className="hover:text-gold-dark underline underline-offset-2">
-                      Toulon
-                    </Link>
-                    ,{' '}
-                    <Link href="/bureau-occasion-avignon" className="hover:text-gold-dark underline underline-offset-2">
-                      Avignon
-                    </Link>
-                  </li>
+                  <li>· Livraison sur devis : Marseille, Aubagne, Aix, La Ciotat, Toulon, Avignon</li>
                   <li>· Aide au déchargement et placement inclus dans la livraison</li>
                   <li>· Délai habituel : 5 à 10 jours ouvrés selon la zone</li>
                 </ul>

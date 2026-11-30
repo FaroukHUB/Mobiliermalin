@@ -141,12 +141,9 @@ export default async function MarqueVitraPage() {
         productsTitle="Notre sélection Vitra"
         toc={toc}
         relatedLinks={[
-          { href: '/fauteuil-ergonomique', label: 'Tous les fauteuils ergonomiques reconditionnés', eyebrow: 'Sélection' },
           { href: '/marques/steelcase', label: 'La marque Steelcase', eyebrow: 'Marque' },
           { href: '/marques/herman-miller', label: 'La marque Herman Miller (Aeron)', eyebrow: 'Marque' },
           { href: '/marques/haworth', label: 'La marque Haworth (Zody)', eyebrow: 'Marque' },
-          { href: '/mobilier-bureau-entreprise', label: 'Équiper une entreprise (BtoB)', eyebrow: 'BtoB' },
-          { href: '/mobilier-de-bureau-occasion', label: "L'univers complet du mobilier occasion", eyebrow: 'HUB' },
         ]}
       />
       <section className="container py-14 md:py-20 max-w-3xl">

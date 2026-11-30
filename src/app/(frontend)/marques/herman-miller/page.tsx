@@ -141,8 +141,6 @@ export default async function MarqueHermanMillerPage() {
         productsTitle="Notre sélection Herman Miller"
         toc={toc}
         relatedLinks={[
-          { href: '/fauteuil-ergonomique', label: 'Tous les fauteuils ergonomiques reconditionnés', eyebrow: 'Sélection' },
-          { href: '/steelcase-leap-v2-occasion', label: "L'alternative : Steelcase Leap V2 d'occasion", eyebrow: 'Modèle' },
           { href: '/marques/steelcase', label: 'La marque Steelcase', eyebrow: 'Marque' },
           { href: '/marques/haworth', label: 'La marque Haworth (Zody)', eyebrow: 'Marque' },
           { href: '/marques/vitra', label: 'La marque Vitra', eyebrow: 'Marque' },

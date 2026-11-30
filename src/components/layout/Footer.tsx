@@ -20,30 +20,9 @@ const CATEGORIES = [
 
 const SERVICES = [
   { label: 'Achat reconditionné', href: SHOP_URL },
-  { label: 'Location longue durée', href: '/location-mobilier-bureau' },
-  { label: 'Vidage de locaux', href: '/vidage-de-locaux' },
   { label: 'Attestation RSE', href: '/attestation-rse' },
   { label: 'Charte qualité', href: '/charte-qualite' },
   { label: 'Demander un devis', href: '/contact' },
-]
-
-// Sélections nationales (landing pages Phase 1)
-const NATIONAL_LANDING = [
-  { label: 'Fauteuil ergonomique', href: '/fauteuil-ergonomique' },
-  { label: "Bureau professionnel d'occasion", href: '/bureau-professionnel-occasion' },
-  { label: 'Mobilier Steelcase', href: '/marques/steelcase' },
-  { label: 'Mobilier de bureau pro', href: '/mobilier-bureau-professionnel' },
-]
-
-const ZONES = [
-  { label: 'Toutes les zones desservies', href: '/zones-desservies' },
-  { label: 'Bureaux Marseille', href: '/bureau-occasion-marseille' },
-  { label: 'Bureaux Aubagne', href: '/bureau-occasion-aubagne' },
-  { label: 'Bureaux Aix-en-Provence', href: '/bureau-occasion-aix-en-provence' },
-  { label: 'Bureaux Nice', href: '/bureau-occasion-nice' },
-  { label: 'Fauteuils Marseille', href: '/fauteuil-occasion-marseille' },
-  { label: 'Fauteuils Aubagne', href: '/fauteuil-occasion-aubagne' },
-  { label: 'Fauteuils Nice', href: '/fauteuil-occasion-nice' },
 ]
 
 // Guides d'achat — cocon éditorial (mis à jour Sprint 2/4)
@@ -189,36 +168,10 @@ export function Footer({ logo }: FooterProps = {}) {
               </li>
             ))}
           </ul>
-
-          <h3 className="text-xs font-medium text-ivory uppercase tracking-widest mb-5 mt-8">
-            Sélections
-          </h3>
-          <ul className="space-y-2.5 text-sm text-ivory/70">
-            {NATIONAL_LANDING.map((n) => (
-              <li key={n.href}>
-                <Link href={n.href} className="hover:text-gold transition">
-                  {n.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
         </div>
 
         {/* Zones + Infos */}
         <div className="md:col-span-3">
-          <h3 className="text-xs font-medium text-ivory uppercase tracking-widest mb-5">
-            Zones d&apos;intervention
-          </h3>
-          <ul className="space-y-2.5 text-sm text-ivory/70">
-            {ZONES.map((z) => (
-              <li key={z.href}>
-                <Link href={z.href} className="hover:text-gold transition">
-                  {z.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-
           <h3 className="text-xs font-medium text-ivory uppercase tracking-widest mb-5 mt-8">
             Guides d&apos;achat
           </h3>

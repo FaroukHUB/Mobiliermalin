@@ -44,8 +44,6 @@ interface HeaderProps {
 // Pages secondaires de la nav (à côté du mega-menu Catalogue)
 const SECONDARY_NAV = [
   { label: 'Services', href: '#', children: [
-    { label: 'Location longue durée', href: '/location-mobilier-bureau' },
-    { label: 'Vidage de locaux', href: '/vidage-de-locaux' },
     { label: 'Attestation RSE', href: '/attestation-rse' },
     { label: 'Charte qualité', href: '/charte-qualite' },
   ]},

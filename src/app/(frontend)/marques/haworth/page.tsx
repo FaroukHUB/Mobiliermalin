@@ -141,12 +141,10 @@ export default async function MarqueHaworthPage() {
         productsTitle="Notre sélection Haworth"
         toc={toc}
         relatedLinks={[
-          { href: '/fauteuil-ergonomique', label: 'Tous les fauteuils ergonomiques reconditionnés', eyebrow: 'Sélection' },
           { href: '/guides/ergonomie/fauteuil-de-bureau-ergonomique-mal-de-dos', label: 'Choisir son fauteuil quand on a mal au dos', eyebrow: 'Guide' },
           { href: '/marques/steelcase', label: 'La marque Steelcase', eyebrow: 'Marque' },
           { href: '/marques/herman-miller', label: 'La marque Herman Miller (Aeron)', eyebrow: 'Marque' },
           { href: '/marques/vitra', label: 'La marque Vitra', eyebrow: 'Marque' },
-          { href: '/mobilier-de-bureau-occasion', label: "L'univers complet du mobilier occasion", eyebrow: 'HUB' },
         ]}
       />
       <section className="container py-14 md:py-20 max-w-3xl">
