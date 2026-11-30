@@ -29,7 +29,7 @@ const SITE_URL =
 
 const STORE_NAME = 'Mobilier Malin'
 const STORE_DESCRIPTION =
-  'Mobilier de bureau professionnel reconditionné à Marseille. Steelcase, Vitra, Haworth, Herman Miller — atelier & showroom à La Penne-sur-Huveaune, livraison PACA.'
+  'Canapés d\u2019angle, convertibles et modulables, lits coffres avec sommier et tête de lit. Mobilier de maison neuf, livré partout en France.'
 
 // ─── Utilitaires ───────────────────────────────────────────────────
 
@@ -54,7 +54,12 @@ function mapCondition(
   return 'refurbished'
 }
 
-/** Détermine la catégorie Google Shopping selon la catégorie Sanity */
+/**
+ * Catégorie Google Shopping. Le catalogue ne compte que deux rayons ;
+ * on garde une détection par mot-clé pour rester juste si un troisième
+ * apparaît, mais le repli est désormais le mobilier de maison, pas le
+ * mobilier de bureau.
+ */
 function mapGoogleCategory(
   categorySlug?: string,
   categoryName?: string,
@@ -62,50 +67,18 @@ function mapGoogleCategory(
   const s = (categorySlug || '').toLowerCase()
   const n = (categoryName || '').toLowerCase()
 
-  if (s.includes('bureau') || n.includes('bureau'))
-    return 'Business & Industrial > Office > Office Furniture > Desks'
-  if (
-    s.includes('fauteuil') ||
-    s.includes('siege') ||
-    s.includes('siège') ||
-    s.includes('chaise') ||
-    n.includes('fauteuil') ||
-    n.includes('siège') ||
-    n.includes('chaise')
-  )
-    return 'Business & Industrial > Office > Office Furniture > Office Chairs'
-  if (
-    s.includes('armoire') ||
-    s.includes('rangement') ||
-    s.includes('caisson') ||
-    n.includes('armoire') ||
-    n.includes('rangement') ||
-    n.includes('caisson')
-  )
-    return 'Business & Industrial > Office > Office Furniture > Filing Cabinets'
-  if (
-    s.includes('table') ||
-    s.includes('reunion') ||
-    n.includes('table') ||
-    n.includes('réunion')
-  )
-    return 'Business & Industrial > Office > Office Furniture > Conference Tables'
-  if (
-    s.includes('cloison') ||
-    s.includes('acoustique') ||
-    s.includes('phonique') ||
-    n.includes('cloison') ||
-    n.includes('acoustique')
-  )
-    return 'Business & Industrial > Office > Office Furniture > Office Partitions'
-  if (
-    s.includes('lampe') ||
-    s.includes('luminaire') ||
-    n.includes('lampe')
-  )
-    return 'Home & Garden > Lighting > Lamps'
-  // Fallback générique bureau
-  return 'Business & Industrial > Office > Office Furniture'
+  if (s.includes('canape') || n.includes('canapé') || n.includes('canape'))
+    return 'Furniture > Sofas'
+  if (s.includes('lit') || n.includes('lit'))
+    return 'Furniture > Beds & Accessories > Beds & Bed Frames'
+  if (s.includes('matelas') || n.includes('matelas'))
+    return 'Furniture > Beds & Accessories > Mattresses'
+  if (s.includes('table') || n.includes('table'))
+    return 'Furniture > Tables'
+  if (s.includes('rangement') || n.includes('rangement') || n.includes('armoire'))
+    return 'Furniture > Cabinets & Storage'
+  // Repli : du mobilier de maison.
+  return 'Furniture'
 }
 
 /** Convertit Portable Text en texte brut si shortDescription est vide */
@@ -146,7 +119,7 @@ function buildDescription(product: SanityProduct): string {
     .filter(Boolean)
     .join(' × ')
   if (dims) parts.push(dims)
-  parts.push('Contrôlé dans notre atelier à La Penne-sur-Huveaune. Livraison Marseille & PACA.')
+  parts.push('Mobilier neuf, livré partout en France : au pied de l\u2019immeuble, dans la pièce de votre choix ou installé.')
   return parts.join(' — ')
 }
 
@@ -184,7 +157,7 @@ function buildItem(product: SanityProduct): string | null {
   // primaryCategory (nouveau système) prioritaire, fallback legacy category
   const cat = product.primaryCategory || product.category
   const category = mapGoogleCategory(cat?.slug?.current, cat?.name)
-  const productType = cat?.name || 'Mobilier de bureau'
+  const productType = cat?.name || 'Mobilier de maison'
 
   const hasSale =
     product.salePrice &&

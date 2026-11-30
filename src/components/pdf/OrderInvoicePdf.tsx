@@ -28,7 +28,6 @@ export type OrderInvoicePdfInput = {
     country?: string
   }
   fulfillmentMode: 'pickup' | 'delivery'
-  pickupLabel?: string // "mardi 3 septembre à 14 h 30"
   items: OrderInvoiceItem[]
   amountTotalCents: number // TTC total facturé par Stripe
   tvaRate: number // ex: 20
@@ -331,7 +330,6 @@ export function OrderInvoicePdf({
   customer,
   shippingAddress,
   fulfillmentMode,
-  pickupLabel,
   items,
   amountTotalCents,
   tvaRate,
@@ -363,7 +361,7 @@ export function OrderInvoicePdf({
               Mobilier Malin · {LEGAL.raisonSociale}
             </Text>
             <Text style={styles.brandName}>
-              Mobilier de bureau reconditionné
+              Mobilier de maison neuf · livraison France
             </Text>
           </View>
         </View>
@@ -436,7 +434,7 @@ export function OrderInvoicePdf({
               <Text
                 style={[styles.partyLine, { marginTop: 4, fontStyle: 'italic' }]}
               >
-                Retrait au showroom
+                Adresse de livraison communiquée au transporteur
               </Text>
             )}
             {customer.phone && (
@@ -447,11 +445,7 @@ export function OrderInvoicePdf({
             {customer.email && (
               <Text style={styles.partyLine}>{customer.email}</Text>
             )}
-            {pickupLabel && (
-              <View style={styles.paidBadge}>
-                <Text>Créneau retrait : {pickupLabel}</Text>
-              </View>
-            )}
+
           </View>
         </View>
 
@@ -529,9 +523,8 @@ export function OrderInvoicePdf({
           {LEGAL.showroom.ville} · SIREN {LEGAL.siren} · TVA{' '}
           {LEGAL.tvaIntracom}
           {'\n'}
-          Produits reconditionnés et contrôlés dans notre atelier de La
-          Penne-sur-Huveaune. Retour sous 14 jours pour les particuliers (loi
-          Hamon).
+          Mobilier neuf. Garantie légale de conformité 2 ans. Retour sous
+          14 jours pour les particuliers, frais de renvoi à leur charge.
         </Text>
       </Page>
     </Document>

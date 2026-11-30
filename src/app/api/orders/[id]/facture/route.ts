@@ -142,7 +142,6 @@ export async function GET(
     },
     shippingAddress: order.shippingAddress,
     fulfillmentMode: order.fulfillmentMode === 'delivery' ? 'delivery' : 'pickup',
-    pickupLabel: order.pickupSlot?.label,
     items: finalItems,
     amountTotalCents: order.amountTotalCents,
     tvaRate: LEGAL.tauxTvaDefaut,

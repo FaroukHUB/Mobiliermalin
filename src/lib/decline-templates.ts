@@ -7,8 +7,8 @@
  * envoie), pour que les deux parlent du même texte.
  *
  * Règles du site : vouvoiement, aucune promesse qui ne figure pas déjà
- * sur le site. Le retrait sur rendez-vous à La Penne-sur-Huveaune est
- * ce que la page devis affiche déjà.
+ * sur le site. La vente se fait uniquement en livraison : aucun de ces
+ * messages ne doit proposer de venir chercher la commande.
  */
 
 export type DeclineReason = 'no-model' | 'too-far' | 'partner' | 'other'
@@ -22,7 +22,7 @@ export const DECLINE_REASONS: Array<{ value: DeclineReason; title: string; hint:
   {
     value: 'too-far',
     title: 'Trop loin pour livrer',
-    hint: 'Hors de la zone desservie. Le retrait sur place reste possible.',
+    hint: 'Hors de la zone desservie par le transporteur.',
   },
   {
     value: 'partner',
@@ -91,7 +91,7 @@ export function buildDeclineMessage(reason: DeclineReason, ctx: DeclineContext):
       '',
       `Merci pour votre demande. Votre adresse de livraison${where} se situe malheureusement en dehors de la zone que nous desservons, et nous ne pouvons pas y donner suite.`,
       '',
-      'Le retrait sur place reste possible à notre atelier de La Penne-sur-Huveaune, du lundi au vendredi de 9 h à 17 h, si cela vous convient.',
+     'Si vous disposez d\u2019une autre adresse de livraison en France métropolitaine, indiquez-la nous : nous vérifions immédiatement si elle est desservie.',
       '',
       SIGNATURE,
     ].join('\n')

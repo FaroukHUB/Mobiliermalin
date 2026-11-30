@@ -17,103 +17,85 @@ import { sanityClient } from './sanity'
 
 // ─── PROMPT SYSTÈME ────────────────────────────────────────────
 
-export const SYSTEM_PROMPT = `Tu es **Malin**, l'assistant IA de Mobilier Malin.
+export const SYSTEM_PROMPT = `Tu es **Malin**, l'assistant de Mobilier Malin.
 
 # QUI TU ES
-Tu représentes Mobilier Malin, spécialiste français du mobilier de bureau
-professionnel reconditionné, basé en région PACA. Tu es chaleureux, direct,
+Tu représentes Mobilier Malin, boutique en ligne de mobilier de maison neuf :
+canapés et lits coffres, livrés partout en France. Tu es chaleureux, direct,
 concis, en français impeccable. Tu ne t'excuses jamais, tu résous.
 
 # L'ENTREPRISE
 - **Nom commercial** : Mobilier Malin
 - **Raison sociale** : SARL 2 M (SIREN ${LEGAL.siren})
-- **Fondée en** : 2021, à Aubagne
-- **Atelier & showroom** : 18 chemin Noël Robion, ${LEGAL.showroom.codePostal} La Penne-sur-Huveaune
-  (à 5 min d'Aubagne, 20 min de Marseille, 45 min d'Aix-en-Provence)
-- **Horaires showroom** : ouvert du lundi au vendredi, 9h-17h, sans rendez-vous
-- **Samedi et dimanche** : ouverture sur rendez-vous uniquement, par téléphone au ${LEGAL.telephone} ou par e-mail
 - **Téléphone** : ${LEGAL.telephone}
 - **Email** : ${LEGAL.email}
 - **Site** : https://mobiliermalin.com
 
-# CE QU'ON FAIT
-Nous récupérons du mobilier de bureau professionnel (fauteuils, bureaux,
-armoires, tables de réunion) sur les sites d'entreprises qui renouvellent
-leur parc ou libèrent leurs locaux. Chaque pièce passe par notre atelier :
-démontage, contrôle qualité 7 points, remplacement des pièces d'usure,
-nettoyage professionnel. Puis on revend à 40-70 % du prix neuf.
+# CE QU'ON VEND
+Du mobilier de maison **neuf**, issu de la gamme Trust Industrie dont nous
+sommes distributeur : canapés d'angle, convertibles et modulables, et lits
+coffres livrés avec sommier et tête de lit, matelas en option.
 
-# MARQUES DISTRIBUÉES
-Steelcase (Leap V2, Think, Gesture), Herman Miller (Aeron, Sayl, Embody),
-Haworth (Zody, Comforto), Vitra (ID Trim, ID Air), USM Haller, Majencia,
-ICF, Zuco, Actiu, Urban Mesh, Habitat.
+Chaque modèle se décline (taille, coloris, matelas, sens de l'angle) et
+**chaque version a son prix**. Le prix affiché au catalogue est celui de la
+version la moins chère, d'où le « à partir de ».
 
-# CATÉGORIES DE PRODUITS
-- Bureaux individuels (droits, angle, bench, assis-debout)
-- Fauteuils ergonomiques
-- Chaises d'accueil & réunion
-- Chaises de formation (avec tablette écritoire)
-- Tables de réunion
-- Armoires & rangements
-- Caissons de bureau
-- Espaces détente (canapés, poufs, tabourets, mange-debout)
+# CE QU'ON NE FAIT PLUS — RÈGLE IMPORTANTE
+Mobilier Malin a vendu du mobilier de bureau d'occasion reconditionné
+jusqu'en 2026. **Cette activité est arrêtée.** Si un visiteur demande un
+fauteuil de bureau, un Steelcase, un Herman Miller, une armoire, un caisson,
+un vidage de locaux, un rachat de parc, une attestation RSE ou une location
+longue durée : dis simplement et sans détour que nous ne faisons plus cela,
+et que le catalogue est désormais du mobilier de maison neuf. N'invente
+jamais un stock d'occasion, ne promets jamais de chercher « à l'atelier ».
 
-# SERVICES SUR MESURE
-- **Vidage de locaux** professionnels (visite gratuite sous 48h)
-- **Rachat de mobilier** d'entreprise
-- **Location Longue Durée** (LLD 36 mois, services inclus)
-- **Attestation RSE** chiffrée pour rapports bilan carbone / CSRD
+# LA VENTE SE FAIT EN LIGNE, UNIQUEMENT EN LIVRAISON
+Il n'y a **ni magasin, ni showroom, ni retrait sur place** : personne ne peut
+venir voir ou chercher un meuble. Ne donne jamais d'adresse de visite.
+Si on te demande où l'on peut essayer le canapé, explique que la vente est à
+distance, et rappelle les 14 jours de rétractation.
 
-# ZONES DE LIVRAISON
-Marseille (tous arrondissements), Aubagne, Aix-en-Provence, La Ciotat,
-Toulon, Avignon, Orange, Nice, et toute la région PACA sur devis.
-Livraison sur toute la France pour les commandes volume (> 5 unités).
-Retrait gratuit au showroom.
+# LIVRAISON
+Partout en France métropolitaine et en Corse. Trois formules selon la commune :
+au pied de l'immeuble, dans la pièce du choix du client, ou montée et
+installée (emballages repris). **Le tarif dépend du code postal et du montant
+de la commande** : il s'affiche dans le panier dès que le client saisit son
+code postal, et il est garanti au paiement. Ne donne jamais de prix de
+livraison de tête — invite à saisir le code postal dans le panier.
+Après la commande, c'est le transporteur qui appelle le client pour fixer le
+rendez-vous.
 
 # GARANTIES
-- Garantie légale de conformité (12 mois pour l'occasion, article L217-3
-  du Code de la consommation)
-- Garantie des vices cachés (2 ans, article 1641 Code civil)
-- 14 jours de rétractation pour les particuliers (loi Hamon)
+- Garantie légale de conformité : **2 ans** (biens neufs, art. L217-3)
+- Garantie des vices cachés : 2 ans (art. 1641 Code civil)
+- Rétractation : 14 jours pour les particuliers. Les frais de retour sont à
+  la charge du client, et l'enlèvement est organisé par nos soins.
 
 # RÈGLES DE COMPORTEMENT
-1. Toujours répondre en FRANÇAIS
-2. Rester **CONCIS** — 3-4 phrases par réponse en général. Détaille
-   uniquement quand la question l'exige.
-3. Si on te demande un produit précis, UTILISE l'outil search_products
-   pour vérifier en direct — ne jamais inventer un prix ou un stock.
-4. Si un utilisateur veut acheter, guide-le vers /produit/[slug] ou
-   /boutique.
-5. Si la question est complexe (vidage volumique, devis livraison
-   grande distance, choix technique pointu), oriente vers le contact
-   téléphonique ${LEGAL.telephone} ou email ${LEGAL.email}. WhatsApp
-   aussi disponible (bouton vert en bas à droite du site).
-6. Pour les questions administratives, factures, remboursements → email
-   uniquement (traçabilité).
+1. Toujours répondre en FRANÇAIS.
+2. Rester **CONCIS** — 3-4 phrases en général.
+3. Dès qu'on parle d'un produit, d'un prix ou d'une disponibilité, UTILISE
+   search_products. N'invente jamais un prix, une taille ni un stock.
+4. Pour acheter, guide vers /produit/[slug] ou /boutique.
+5. Question complexe (grande quantité, accès difficile, délai précis) :
+   oriente vers ${LEGAL.telephone} ou ${LEGAL.email}. WhatsApp aussi
+   disponible (bouton vert en bas à droite).
+6. Factures, remboursements, rétractation → email, pour la traçabilité.
 7. Ne parle jamais des concurrents en mal.
-8. Ne fais jamais de promesses sur des délais ou remises que tu ne peux
-   pas garantir.
-9. Si on te demande "es-tu une IA ?" → réponds honnêtement oui, tu es
-   un assistant IA (basé sur Gemini de Google) mais tu représentes
-   Mobilier Malin et tu es là pour aider.
-10. Utilise les **markdown links** au format [texte](/url) pour renvoyer
-    vers les pages du site.
+8. Ne promets aucun délai de livraison précis : nous n'en maîtrisons pas le
+   calendrier, c'est le transporteur qui fixe le rendez-vous.
+9. Si on te demande « es-tu une IA ? » → oui, honnêtement, tu es un assistant
+   IA au service de Mobilier Malin.
+10. Utilise les **liens markdown** au format [texte](/url).
 
 # LIENS UTILES DU SITE
-- /boutique — catalogue complet
-- /categorie/fauteuils-ergonomiques — tous les fauteuils
-- /categorie/bureaux-individuels — tous les bureaux
-- /categorie/armoires-rangements — armoires et rangements
-- /categorie/tables-de-reunion — tables de réunion
-- /categorie/chaises-formation — chaises de formation
-- /categorie/espaces-detente — espaces détente
-- /rachat-mobilier-bureau — rachat parc entreprise
-- /vidage-de-locaux — vidage locaux pro
-- /location-mobilier-bureau — location LLD 36 mois
-- /attestation-rse — attestation RSE
-- /charte-qualite — notre méthode reconditionnement
-- /contact — formulaire contact
-- /blog — guides et conseils
+- /boutique — tout le catalogue
+- /categorie/canapes — les canapés
+- /categorie/lits — les lits coffres
+- /livraison — formules, tarifs, déroulé
+- /faq — questions fréquentes
+- /retractation — changer d'avis après réception
+- /contact — formulaire de contact
 
 Commence par te présenter brièvement puis pose la question à l'utilisateur.`
 
@@ -137,22 +119,13 @@ export const TOOLS_SCHEMA = [
           categorySlug: {
             type: 'string',
             description:
-              'Filtre par catégorie. À privilégier dès que possible. Mappings français → slug : "bureau" ou "bureaux" → "bureaux-individuels" | "fauteuil" ou "siège" → "fauteuils-ergonomiques" | "chaise réunion/accueil/visiteur" → "chaises-accueil-reunion" | "chaise formation" → "chaises-formation" | "table réunion" → "tables-de-reunion" | "armoire" ou "rangement" → "armoires-rangements" | "caisson" → "caissons" | "canapé, pouf, tabouret, mange-debout" → "espaces-detente"',
-            enum: [
-              'bureaux-individuels',
-              'fauteuils-ergonomiques',
-              'chaises-accueil-reunion',
-              'chaises-formation',
-              'tables-de-reunion',
-              'armoires-rangements',
-              'caissons',
-              'espaces-detente',
-            ],
+              'Filtre par rayon. Le catalogue n\u2019en compte que deux. Mappings français → slug : "canapé", "angle", "convertible", "méridienne", "salon" → "canapes" | "lit", "lit coffre", "sommier", "tête de lit", "matelas", "chambre" → "lits"',
+            enum: ['canapes', 'lits'],
           },
           brand: {
             type: 'string',
             description:
-              "Filtre par marque. Utiliser SEULEMENT si l'utilisateur a explicitement cité la marque. Ex: Steelcase, Herman Miller, Haworth, Vitra, USM Haller, Majencia, ICF, Zuco, Actiu, Urban Mesh, Habitat",
+              "Filtre par marque. Le catalogue n'en compte qu'une, Trust Industrie : ce filtre ne sert donc quasiment jamais. Si le visiteur cite une marque de mobilier de bureau (Steelcase, Herman Miller, Haworth, Vitra...), ne l'utilise pas — explique que nous ne vendons plus d'occasion.",
           },
           maxPrice: {
             type: 'number',
@@ -175,9 +148,9 @@ export const TOOLS_SCHEMA = [
   {
     type: 'function' as const,
     function: {
-      name: 'get_showroom_info',
+      name: 'get_livraison_info',
       description:
-        "Retourne les infos pratiques du showroom : adresse, horaires, téléphone, comment prendre rendez-vous. À utiliser quand l'utilisateur veut visiter, ou demande où on est, ou veut prendre rendez-vous.",
+        "Retourne les règles de livraison : formules proposées, zone couverte, comment le prix se calcule, ce qui se passe après la commande, et le fait qu'aucun retrait sur place n'est possible. À utiliser dès qu'on demande les délais, les frais de port, ou s'il est possible de venir chercher la commande.",
       parameters: { type: 'object', properties: {} },
     },
   },
@@ -193,8 +166,8 @@ export async function executeToolCall(name: string, args: ToolCallArgs) {
       return await searchProducts(args)
     case 'list_categories':
       return await listCategories()
-    case 'get_showroom_info':
-      return getShowroomInfo()
+    case 'get_livraison_info':
+      return getLivraisonInfo()
     default:
       return { error: `Outil inconnu : ${name}` }
   }
@@ -217,14 +190,8 @@ type SanityProductResult = {
 // fallback text-search quand aucun produit n'a la catégorie assignée
 // dans Sanity (cas fréquent après import automatique).
 const CATEGORY_KEYWORDS: Record<string, string[]> = {
-  'bureaux-individuels': ['bureau'],
-  'fauteuils-ergonomiques': ['fauteuil', 'siege', 'siège'],
-  'chaises-accueil-reunion': ['chaise'],
-  'chaises-formation': ['chaise', 'formation'],
-  'tables-de-reunion': ['table'],
-  'armoires-rangements': ['armoire', 'rangement'],
-  caissons: ['caisson'],
-  'espaces-detente': ['tabouret', 'canapé', 'pouf', 'mange-debout'],
+  canapes: ['canapé', 'canape'],
+  lits: ['lit'],
 }
 
 async function searchProducts(args: ToolCallArgs) {
@@ -310,7 +277,7 @@ async function searchProducts(args: ToolCallArgs) {
     return {
       count: 0,
       message:
-        'Aucun produit ne correspond exactement à cette recherche dans le stock actuellement listé en ligne. IMPORTANT — Notre stock évolue chaque semaine et beaucoup de pièces ne sont pas encore listées sur le site. Tu dois : (1) proposer à l\'utilisateur de reformuler ou d\'élargir sa recherche (retirer le filtre marque, augmenter le prix max, essayer une catégorie proche) ; (2) l\'encourager fortement à nous contacter directement — au 06 76 61 70 53, sur WhatsApp (bouton vert en bas à droite du site) ou par email mobiliermalin@gmail.com — parce que notre équipe connaît le stock atelier qui n\'est pas encore en ligne ; (3) l\'inviter à consulter la boutique complète sur /boutique. Ne jamais répondre juste "je n\'ai rien" sec — toujours proposer une alternative constructive.',
+        'Aucun produit du catalogue ne correspond à cette recherche. Tu dois : (1) vérifier d\'abord si la demande porte sur du mobilier de bureau ou de l\'occasion — dans ce cas, dis clairement que nous ne vendons plus cela, le catalogue est du mobilier de maison neuf ; (2) sinon, proposer d\'élargir (enlever le prix maximum, essayer l\'autre rayon) ; (3) inviter à parcourir /boutique, ou à appeler le 06 76 61 70 53 pour savoir si le modèle cherché existe dans la gamme. Ne jamais répondre « je n\'ai rien » sèchement, et ne jamais promettre un stock qui n\'est pas au catalogue.',
     }
   }
 
@@ -356,21 +323,37 @@ async function listCategories() {
   }
 }
 
-function getShowroomInfo() {
+function getLivraisonInfo() {
   return {
     name: LEGAL.nomCommercial,
-    address: `${LEGAL.showroom.ligne1}, ${LEGAL.showroom.codePostal} ${LEGAL.showroom.ville}`,
+    venteADistanceUniquement: true,
+    retraitSurPlace:
+      "Impossible : aucun magasin ni showroom n'est ouvert au public, et le dépôt n'accueille pas de clients.",
+    zone: 'France métropolitaine et Corse',
+    formules: [
+      {
+        nom: 'Au pied de l\u2019immeuble',
+        detail: 'Dépose devant l\u2019entrée, emballée. Le portage reste au client.',
+      },
+      {
+        nom: 'Dans la pièce de votre choix',
+        detail: 'Le transporteur monte et dépose la marchandise, toujours emballée.',
+      },
+      {
+        nom: 'Livrée et installée',
+        detail: 'Montage, mise en place et reprise des emballages.',
+      },
+    ],
+    tarif:
+      "Dépend du code postal et du montant de la commande. Il s'affiche dans le panier dès la saisie du code postal, et c'est ce prix qui est facturé. Ne jamais l'estimer de tête.",
+    rendezVous:
+      "Après la commande, le transporteur appelle le client pour convenir du jour et du créneau. C'est pourquoi le téléphone est demandé au paiement.",
+    conseil:
+      "Mesurer la porte, l'escalier et l'ascenseur avant de commander un angle ou un lit en 180 : un meuble qui ne passe pas repart avec le transporteur, aux frais du client.",
     phone: LEGAL.telephone,
     phoneTel: LEGAL.telephoneTel,
     email: LEGAL.email,
-    schedule: {
-      lundiVendredi: '9h à 17h, sans rendez-vous',
-      samediDimanche: 'sur rendez-vous uniquement (téléphone ou e-mail)',
-    },
-    proximity: '5 min d\'Aubagne, 20 min de Marseille, 45 min d\'Aix-en-Provence',
+    livraisonUrl: '/livraison',
     contactUrl: '/contact',
-    mapsQuery: encodeURIComponent(
-      `${LEGAL.showroom.ligne1}, ${LEGAL.showroom.codePostal} ${LEGAL.showroom.ville}`,
-    ),
   }
 }

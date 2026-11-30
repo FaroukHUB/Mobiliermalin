@@ -7,12 +7,12 @@ import { Loader2, CheckCircle2, AlertCircle } from 'lucide-react'
 type Status = 'idle' | 'submitting' | 'success' | 'error'
 
 const PROJECT_TYPES = [
-  { value: 'achat', label: 'Achat de mobilier reconditionné' },
+  { value: 'conseil', label: 'Une question avant d\u2019acheter' },
   { value: 'devis-livraison', label: 'Devis livraison pour un produit' },
-  { value: 'vidage', label: 'Vidage de locaux / reprise' },
-  { value: 'mixte', label: 'Achat ET vidage' },
-  { value: 'lld', label: 'Location longue durée (LLD)' },
-  { value: 'devis', label: 'Demande de devis détaillé' },
+  { value: 'quantite', label: 'Commande en quantité' },
+  { value: 'commande', label: 'Suivi d\u2019une commande passée' },
+  { value: 'sav', label: 'Problème sur un meuble livré' },
+  { value: 'retour', label: 'Retour ou rétractation' },
   { value: 'autre', label: 'Autre demande' },
 ]
 
@@ -23,8 +23,8 @@ function buildPrefilledMessage(produit?: string | null, prix?: string | null): s
   if (prix) parts.push(`• Prix indiqué : ${prix} €`)
   parts.push('\nMerci de me communiquer :')
   parts.push('— Le coût de livraison vers mon adresse')
-  parts.push('— Les délais et options possibles (montage, étage, etc.)')
-  parts.push('\nAdresse de livraison : …')
+  parts.push('— La formule de livraison possible chez moi (pied d\u2019immeuble, pièce au choix, installation)')
+  parts.push('\nCode postal de livraison : …')
   parts.push('Étage : …  |  Ascenseur : oui / non')
   parts.push('\nCordialement,')
   return parts.join('\n')

@@ -13,12 +13,12 @@ type ContactPayload = {
 }
 
 const PROJECT_TYPE_LABELS: Record<string, string> = {
-  achat: 'Achat de mobilier reconditionné',
+  conseil: 'Une question avant d\u2019acheter',
   'devis-livraison': 'Devis livraison pour un produit',
-  vidage: 'Vidage de locaux / reprise',
-  mixte: 'Achat ET vidage',
-  lld: 'Location longue durée (LLD)',
-  devis: 'Demande de devis détaillé',
+  quantite: 'Commande en quantité',
+  commande: 'Suivi d\u2019une commande passée',
+  sav: 'Problème sur un meuble livré',
+  retour: 'Retour ou rétractation',
   autre: 'Autre demande',
 }
 

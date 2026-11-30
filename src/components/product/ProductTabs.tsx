@@ -8,7 +8,6 @@ import {
   Ruler,
   Truck,
   ShieldCheck,
-  FileBadge2,
   Phone,
   Mail,
   Check,
@@ -320,22 +319,22 @@ export function ProductTabs({ description, specs, legal }: ProductTabsProps) {
               {/* Maillage sortant : ancres contextuelles */}
               <div className="mt-10 pt-6 border-t border-line/60 flex flex-wrap gap-4 text-xs text-ink-mute">
                 <Link
-                  href="/charte-qualite"
+                  href="/livraison"
                   className="inline-flex items-center gap-1.5 hover:text-gold-dark underline underline-offset-2"
                 >
-                  📐 Comprendre nos niveaux d&apos;état
+                  🚚 Les trois formules de livraison
+                </Link>
+                <Link
+                  href="/retractation"
+                  className="inline-flex items-center gap-1.5 hover:text-gold-dark underline underline-offset-2"
+                >
+                  ↩️ 14 jours pour changer d&apos;avis
                 </Link>
                 <Link
                   href="/notre-demarche"
                   className="inline-flex items-center gap-1.5 hover:text-gold-dark underline underline-offset-2"
                 >
-                  ♻️ Notre démarche reconditionnement
-                </Link>
-                <Link
-                  href="/attestation-rse"
-                  className="inline-flex items-center gap-1.5 hover:text-gold-dark underline underline-offset-2"
-                >
-                  📄 Attestation RSE incluse
+                  🏠 Qui nous sommes
                 </Link>
               </div>
             </div>
@@ -353,7 +352,7 @@ export function ProductTabs({ description, specs, legal }: ProductTabsProps) {
                 {specs.brand && (
                   <div className="flex flex-col gap-1 pb-4 border-b border-line/60">
                     <dt className="text-xs uppercase tracking-widest text-ink-mute">
-                      Marque d&apos;origine
+                      Marque
                     </dt>
                     <dd className="font-serif text-lg text-ink">{specs.brand}</dd>
                   </div>
@@ -362,12 +361,7 @@ export function ProductTabs({ description, specs, legal }: ProductTabsProps) {
                   <div className="flex flex-col gap-1 pb-4 border-b border-line/60">
                     <dt className="text-xs uppercase tracking-widest text-ink-mute">État</dt>
                     <dd className="font-serif text-lg text-ink">
-                      <Link
-                        href="/charte-qualite"
-                        className="hover:text-gold-dark underline underline-offset-4 decoration-gold/40"
-                      >
-                        {CONDITION_LABELS[specs.condition]}
-                      </Link>
+                      {CONDITION_LABELS[specs.condition]}
                     </dd>
                   </div>
                 )}
@@ -422,53 +416,30 @@ export function ProductTabs({ description, specs, legal }: ProductTabsProps) {
             <div className="grid md:grid-cols-2 gap-6">
               <div className="bg-ivory border-l-4 border-gold p-6">
                 <Truck className="h-6 w-6 text-gold" strokeWidth={1.5} />
-                <h3 className="font-serif text-lg text-ink mt-4">Livraison &amp; retrait</h3>
+                <h3 className="font-serif text-lg text-ink mt-4">Livraison</h3>
                 <ul className="mt-3 space-y-2 text-sm text-ink-soft">
-                  <li>· Retrait gratuit au showroom de La Penne-sur-Huveaune (sur RDV)</li>
-                  <li>· Livraison sur devis : Marseille, Aubagne, Aix, La Ciotat, Toulon, Avignon</li>
-                  <li>· Aide au déchargement et placement inclus dans la livraison</li>
-                  <li>· Délai habituel : 5 à 10 jours ouvrés selon la zone</li>
+                  <li>· Partout en France métropolitaine et en Corse</li>
+                  <li>· Trois formules : au pied de l&apos;immeuble, dans la pièce de votre choix, ou installée</li>
+                  <li>· Tarif calculé sur votre code postal, affiché dans le panier avant le paiement</li>
+                  <li>· Le transporteur vous appelle pour fixer le rendez-vous</li>
                 </ul>
               </div>
 
               <div className="bg-ivory border-l-4 border-gold p-6">
                 <ShieldCheck className="h-6 w-6 text-gold" strokeWidth={1.5} />
-                <h3 className="font-serif text-lg text-ink mt-4">Notre atelier local</h3>
+                <h3 className="font-serif text-lg text-ink mt-4">Garanties</h3>
                 <ul className="mt-3 space-y-2 text-sm text-ink-soft">
+                  <li>· Mobilier neuf, jamais utilisé, livré emballé</li>
+                  <li>· Garantie légale de conformité 2 ans, vices cachés 2 ans</li>
+                  <li>· Votre vendeur est la SARL 2 M : pas de SAV externalisé</li>
                   <li>
-                    · Atelier &amp; showroom à La Penne-sur-Huveaune —{' '}
-                    <em>tout est préparé sur place par notre équipe</em>
-                  </li>
-                  <li>
-                    · Contrôle qualité 7 points sur place avant mise en vente{' '}
-                    <Link href="/charte-qualite" className="text-gold-dark underline underline-offset-2 hover:text-gold">
-                      voir la charte
+                    · 14 jours pour changer d&apos;avis —{' '}
+                    <Link href="/retractation" className="text-gold-dark underline underline-offset-2 hover:text-gold">
+                      la marche à suivre
                     </Link>
                   </li>
-                  <li>· Équipe locale joignable directement, pas de SAV externalisé</li>
-                  <li>· 14 jours de rétractation pour les particuliers</li>
                 </ul>
               </div>
-            </div>
-
-            <div className="bg-ivory border border-line p-6">
-              <FileBadge2 className="h-6 w-6 text-gold" strokeWidth={1.5} />
-              <h3 className="font-serif text-lg text-ink mt-4">Attestation de valorisation RSE</h3>
-              <p className="mt-3 text-sm text-ink-soft leading-relaxed">
-                À chaque commande professionnelle, nous remettons une
-                attestation chiffrée indiquant le poids de mobilier remis
-                en circulation et les émissions de CO₂ évitées par rapport
-                à un équivalent neuf. Utile pour vos rapports RSE, bilans
-                carbone et appels d&apos;offres incluant des critères
-                d&apos;économie circulaire.{' '}
-                <Link
-                  href="/attestation-rse"
-                  className="text-gold-dark underline underline-offset-2 hover:text-gold"
-                >
-                  En savoir plus
-                </Link>
-                .
-              </p>
             </div>
 
             <div className="pt-6 border-t border-line flex flex-wrap items-center gap-6 text-sm text-ink-mute">

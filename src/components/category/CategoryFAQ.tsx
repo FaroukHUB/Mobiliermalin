@@ -23,100 +23,27 @@ function buildFAQ({ categoryName, fromPriceLabel, productCount }: CategoryFAQPro
   const qa: QA[] = []
 
   qa.push({
-    q: `Pourquoi acheter ses ${lower} en reconditionné plutôt qu'en neuf ?`,
-    a: `Le mobilier de bureau professionnel (Steelcase, Herman Miller, Haworth, Vitra…) est conçu pour 10 à 15 ans d'usage intensif. En reconditionné, vous avez la qualité mécanique et le confort du haut de gamme à 40 à 70 % du prix neuf, avec une empreinte carbone divisée par 4 à 6. C'est le meilleur rapport qualité / durabilité / prix du marché, et un choix concret pour votre bilan RSE.`,
-    aHtml: (
-      <>
-        Le mobilier de bureau professionnel (Steelcase, Herman Miller, Haworth,
-        Vitra…) est conçu pour <strong className="text-ink">10 à 15 ans</strong>{' '}
-        d&apos;usage intensif. En reconditionné, vous avez la qualité
-        mécanique et le confort du haut de gamme à{' '}
-        <strong className="text-ink">40 à 70 % du prix neuf</strong>, avec une{' '}
-        empreinte carbone divisée par 4 à 6. C&apos;est le meilleur rapport
-        qualité / durabilité / prix du marché, et un choix concret pour votre{' '}
-        <Link
-          href="/attestation-rse"
-          className="text-gold-dark underline underline-offset-2 hover:text-gold"
-        >
-          bilan RSE
-        </Link>
-        .
-      </>
-    ),
-  })
-
-  qa.push({
-    q: `Où contrôlez-vous les ${lower} avant la vente ?`,
-    a: `Tout se passe dans notre propre atelier à La Penne-sur-Huveaune (à 5 minutes d'Aubagne, 20 minutes de Marseille). Chaque pièce passe par un contrôle qualité en 7 points : structure, mécanismes, vérins, revêtement, nettoyage, sécurité et finition esthétique. Les pièces sont ensuite classées selon notre grille 5 niveaux (neuf, excellent, très bon, bon, correct). Notre équipe technique intervient physiquement sur chaque produit et reste joignable directement après achat.`,
-    aHtml: (
-      <>
-        Tout se passe dans{' '}
-        <strong className="text-ink">notre propre atelier</strong> à La
-        Penne-sur-Huveaune (5 min d&apos;Aubagne, 20 min de Marseille). Chaque
-        pièce passe par un{' '}
-        <strong className="text-ink">contrôle qualité en 7 points</strong> :
-        structure, mécanismes, vérins, revêtement, nettoyage, sécurité et
-        finition esthétique. Les pièces sont ensuite classées selon notre
-        grille 5 niveaux (neuf, excellent, très bon, bon, correct). Le détail
-        est publié dans notre{' '}
-        <Link
-          href="/charte-qualite"
-          className="text-gold-dark underline underline-offset-2 hover:text-gold"
-        >
-          charte qualité
-        </Link>
-        . Notre équipe reste joignable directement après achat, sans
-        passer par un SAV externalisé.
-      </>
-    ),
-  })
-
-  qa.push({
-    q: `Livrez-vous les ${lower} à Marseille et dans la région PACA ?`,
-    a: `Oui, nous livrons depuis notre atelier de La Penne-sur-Huveaune vers toute la région : Marseille, Aubagne, Aix-en-Provence, La Ciotat, Toulon, Avignon, Orange, Nice. Le retrait au showroom reste gratuit, du lundi au vendredi de 9 h à 17 h, samedi et dimanche sur rendez-vous. Pour la livraison, le devis inclut la manutention et la mise en place — indiquez-nous simplement l'étage et la présence d'ascenseur.`,
-    aHtml: (
-      <>
-        Oui, nous livrons depuis notre atelier de La Penne-sur-Huveaune vers
-        toute la région : Marseille, Aubagne, Aix-en-Provence, La Ciotat,
-        Toulon, Avignon
-        , Orange, Nice. Retrait{' '}
-        <strong className="text-ink">gratuit</strong> au showroom du lundi au
-        vendredi. La livraison inclut manutention et mise en place.
-      </>
-    ),
-  })
-
-  qa.push({
-    q: `Combien ${de(lower)}${lower} avez-vous en stock ?`,
-    a:
-      productCount > 0
-        ? `Actuellement ${productCount} ${productCount > 1 ? 'références disponibles' : 'référence disponible'} sur cette catégorie, mais notre stock évolue chaque semaine — nous recevons régulièrement de nouveaux lots issus de vidages de locaux professionnels dans la région. Si vous cherchez un modèle précis ou un volume important, contactez-nous : nous pouvons rechercher dans notre réseau.`
-        : `Notre stock évolue chaque semaine. Cette catégorie est momentanément vide, mais des lots issus de vidages de locaux arrivent régulièrement. Contactez-nous en indiquant vos besoins — nous vous préviendrons dès l'arrivée d'une pièce correspondante, souvent sous 2 à 4 semaines.`,
+    q: `Vos ${lower} sont-${elles(categoryName)} neuf${sPluriel(categoryName)} ?`,
+    a: `Oui. Tout le catalogue est neuf, jamais utilisé, livré dans son emballage d'origine, avec la garantie légale de conformité de deux ans. Mobilier Malin a vendu du mobilier de bureau d'occasion jusqu'en 2026 : cette activité est arrêtée.`,
     aHtml: null,
   })
 
   qa.push({
-    q: `Puis-je équiper toute mon entreprise (open-space, plusieurs postes) ?`,
-    a: `Oui, une grande partie de notre activité consiste à équiper des PME, cabinets et startups qui ouvrent ou déménagent. Nous pouvons composer des lots homogènes (mêmes fauteuils, mêmes bureaux, mêmes cloisonnements) et proposer des remises volume à partir de 5 postes. Un rendez-vous conseil au showroom permet de tester le confort avant validation.`,
+    q: `Comment se passe la livraison ?`,
+    a: `Nous livrons partout en France métropolitaine et en Corse, avec trois formules selon la commune : dépose au pied de l'immeuble, dépose dans la pièce de votre choix, ou montage et installation avec reprise des emballages. Le tarif dépend de votre code postal et du montant de la commande ; il s'affiche dans le panier avant le paiement.`,
     aHtml: (
       <>
-        Oui, une grande partie de notre activité consiste à équiper des PME,
-        cabinets et startups qui ouvrent ou déménagent. Nous composons des{' '}
-        <strong className="text-ink">lots homogènes</strong> (mêmes fauteuils,
-        mêmes bureaux, mêmes cloisonnements) avec{' '}
-        <strong className="text-ink">remises volume dès 5 postes</strong>. Un{' '}
+        Nous livrons partout en France métropolitaine et en Corse, avec{' '}
+        <strong className="text-ink">trois formules</strong> selon la commune :
+        dépose au pied de l&apos;immeuble, dépose dans la pièce de votre choix,
+        ou montage et installation avec reprise des emballages. Le tarif dépend
+        de votre code postal et du montant de la commande ; il s&apos;affiche
+        dans le panier avant le paiement.{' '}
         <Link
-          href="/contact"
+          href="/livraison"
           className="text-gold-dark underline underline-offset-2 hover:text-gold"
         >
-          rendez-vous conseil
-        </Link>{' '}
-        au showroom permet de tester le confort avant validation. Voir aussi{' '}
-        <Link
-          href="/mobilier-bureau-professionnel"
-          className="text-gold-dark underline underline-offset-2 hover:text-gold"
-        >
-          notre offre professionnels
+          Voir le détail des formules
         </Link>
         .
       </>
@@ -124,40 +51,44 @@ function buildFAQ({ categoryName, fromPriceLabel, productCount }: CategoryFAQPro
   })
 
   qa.push({
-    q: `Faites-vous la reprise de mon ancien mobilier ?`,
-    a: `Oui. Si vous renouvelez votre équipement ou libérez des locaux, nous proposons rachat, échange en avoir ou vidage avec attestation RSE selon l'état, la marque et le volume. Une visite gratuite sur site est proposée pour établir un chiffrage précis dans la région PACA.`,
-    aHtml: (
-      <>
-        Oui. Si vous renouvelez votre équipement ou libérez des locaux, nous
-        proposons{' '}
-        <Link
-          href="/rachat-mobilier-bureau"
-          className="text-gold-dark underline underline-offset-2 hover:text-gold"
-        >
-          rachat
-        </Link>
-        , échange en avoir ou{' '}
-        <Link
-          href="/vidage-de-locaux"
-          className="text-gold-dark underline underline-offset-2 hover:text-gold"
-        >
-          vidage avec attestation RSE
-        </Link>{' '}
-        selon l&apos;état, la marque et le volume. Visite gratuite sur site
-        pour un chiffrage précis dans toute la région PACA.
-      </>
-    ),
+    q: `Puis-je voir ${lePluriel(categoryName)} ${lower} avant d'acheter ?`,
+    a: `Non : la vente se fait uniquement en ligne, il n'y a ni magasin ni showroom à visiter. En contrepartie, vous disposez de quatorze jours après la réception pour changer d'avis, et nous répondons au téléphone avant la commande si vous hésitez sur une dimension, une matière ou un coloris.`,
+    aHtml: null,
+  })
+
+  qa.push({
+    q: `Combien ${de(lower)}${lower} proposez-vous ?`,
+    a:
+      productCount > 0
+        ? `${productCount} ${productCount > 1 ? 'modèles sont présentés' : 'modèle est présenté'} dans ce rayon, chacun décliné en plusieurs versions (taille, coloris, matelas ou sens de l'angle selon les modèles), avec un prix propre à chaque version. Pour une commande en quantité, appelez-nous avant de valider : le délai et le transport se discutent.`
+        : `Ce rayon est en cours de mise en ligne. Dites-nous ce que vous cherchez : nous vous indiquerons si le modèle existe dans la gamme et sous quel délai.`,
+    aHtml: null,
   })
 
   if (fromPriceLabel) {
     qa.push({
-      q: `Quel budget prévoir pour vos ${lower} ?`,
-      a: `${fromPriceLabel} pour cette catégorie chez Mobilier Malin. Les tarifs varient selon la marque, l'état (neuf / excellent / très bon), les options (accoudoirs, appuie-tête, mécanismes synchrones…) et parfois la couleur du revêtement. Tous nos prix sont affichés TTC, facture professionnelle avec TVA remise à chaque commande.`,
+      q: `Quel budget prévoir ?`,
+      a: `${fromPriceLabel} pour ce rayon. L'écart entre les versions vient surtout de la taille et des options — pour un lit, la présence et le modèle de matelas font presque doubler le prix. Chaque version affiche le sien avant l'ajout au panier. Tous les prix sont TTC, hors livraison, et une facture est émise à chaque commande.`,
       aHtml: null,
     })
   }
 
   return qa
+}
+
+/** « sont-ils » / « sont-elles », d'après le nom du rayon. */
+function elles(name: string): string {
+  return /^(chaises|armoires|tables|assises)/i.test(name.trim()) ? 'elles' : 'ils'
+}
+
+/** Accord de « neuf » au pluriel féminin. */
+function sPluriel(name: string): string {
+  return /^(chaises|armoires|tables|assises)/i.test(name.trim()) ? 'ves' : 's'
+}
+
+/** « les » suffit, mais on garde la forme au cas où le rayon soit au singulier. */
+function lePluriel(name: string): string {
+  return /s\s*$/i.test(name.trim()) ? 'les' : 'le'
 }
 
 /**

@@ -5,7 +5,7 @@ import { LEGAL } from '@/lib/legal'
  * Catalogue produits PDF — structure éditoriale professionnelle :
  *
  *   p.1  Couverture photo pleine page (slide hero du site) + titre
- *   p.2  Édito (positionnement reconditionné, promesses)
+ *   p.2  Édito (positionnement, promesses)
  *   p.3  Table des matières (vignette + pages + description par catégorie)
  *   …    Par catégorie : page d'ouverture photo pleine page, puis
  *        fiches produits 2 colonnes (photo, specs, prix TTC)
@@ -512,7 +512,7 @@ export function CataloguePdf({
           <Text style={styles.coverTitle}>CATALOGUE</Text>
           <Text style={styles.coverYear}>{year}</Text>
           <Text style={styles.coverTag}>
-            Mobilier de bureau reconditionné · {totalCount} pièces · Prix TTC
+            Canapés & lits coffres neufs · {totalCount} modèles · Prix TTC
           </Text>
         </View>
       </Page>
@@ -521,23 +521,20 @@ export function CataloguePdf({
       <Page size="A4" style={styles.editoPage}>
         <View style={styles.editoBox}>
           <Text style={styles.editoBoxText}>
-            Le mobilier de bureau reconditionné,{'\n'}sans compromis sur la qualité
+            Du mobilier de maison neuf,{'\n'}livré jusque chez vous
           </Text>
         </View>
         <Text style={styles.editoParagraph}>
-          Bienvenue dans le catalogue Mobilier Malin. Chaque pièce présentée
-          dans ces pages est passée entre les mains de notre équipe, dans
-          notre atelier de La Penne-sur-Huveaune : inspection, nettoyage
-          approfondi, test de tous les réglages et remplacement des pièces
-          d&apos;usure quand c&apos;est nécessaire.
+          Bienvenue dans le catalogue Mobilier Malin. Vous y trouverez des
+          canapés d&apos;angle, convertibles et modulables, et des lits
+          coffres livrés avec leur sommier et leur tête de lit. Tous neufs,
+          tous livrés, partout en France.
         </Text>
         <Text style={styles.editoParagraph}>
-          Équiper un bureau, un openspace ou une salle de réunion ne devrait
-          pas obliger à choisir entre budget, qualité et impact
-          environnemental. Le reconditionné permet les trois : des marques
-          professionnelles conçues pour durer plus de dix ans, à une fraction
-          du prix du neuf, et une seconde vie qui évite la production d&apos;un
-          meuble supplémentaire.
+          Chaque modèle se décline : taille, coloris, matelas, sens de
+          l&apos;angle. Les prix indiqués ici sont ceux de la version la
+          moins chère ; le prix exact de la vôtre s&apos;affiche sur le site
+          dès que vous l&apos;avez choisie.
         </Text>
         <View style={styles.editoHighlights}>
           <View style={styles.editoHighlight}>
@@ -549,16 +546,16 @@ export function CataloguePdf({
           <View style={styles.editoHighlight}>
             <Text style={styles.editoHighlightDot}>—</Text>
             <Text style={styles.editoHighlightText}>
-              Prix TTC affichés, dans la limite des stocks : le stock évolue
-              chaque semaine, appelez-nous pour confirmer une disponibilité.
+              Prix TTC, hors livraison : le coût du transport dépend de votre
+              code postal et s&apos;affiche dans le panier avant le paiement.
             </Text>
           </View>
           <View style={styles.editoHighlight}>
             <Text style={styles.editoHighlightDot}>—</Text>
             <Text style={styles.editoHighlightText}>
-              Essai sur place à {LEGAL.showroom.ville} du lundi au vendredi de 9 h à 17 h,
-              livraison dans toute la France, remises dégressives pour
-              l&apos;équipement de plusieurs postes.
+              Vente à distance uniquement : au pied de l&apos;immeuble, dans
+              la pièce de votre choix ou installée, partout en France et en
+              Corse. Quatorze jours pour changer d&apos;avis.
             </Text>
           </View>
         </View>
@@ -586,7 +583,7 @@ export function CataloguePdf({
                 <Text style={styles.tocName}>{s.category}</Text>
                 <Text style={styles.tocDesc}>
                   {s.description ||
-                    `${s.pages.flat().length} pièce${s.pages.flat().length > 1 ? 's' : ''} reconditionnée${s.pages.flat().length > 1 ? 's' : ''} en stock.`}
+                    `${s.pages.flat().length} modèle${s.pages.flat().length > 1 ? 's' : ''} au catalogue.`}
                 </Text>
               </View>
             </View>

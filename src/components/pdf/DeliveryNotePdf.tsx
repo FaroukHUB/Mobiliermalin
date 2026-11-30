@@ -408,7 +408,7 @@ export function DeliveryNotePdf({
           ) : null}
           <View style={{ flex: 1 }}>
             <Text style={styles.brandTagline}>Mobilier Malin · SARL 2 M</Text>
-            <Text style={styles.brandName}>Mobilier de bureau reconditionné</Text>
+            <Text style={styles.brandName}>Mobilier de maison neuf · livraison France</Text>
           </View>
         </View>
 
@@ -465,7 +465,7 @@ export function DeliveryNotePdf({
                     ) : null}
                   </>
                 ) : (
-                  <Text style={styles.partyLine}>Retrait au showroom / adresse non précisée</Text>
+                  <Text style={styles.partyLine}>Adresse de livraison non précisée</Text>
                 )}
                 {customer.phone ? (
                   <Text style={[styles.partyLine, { marginTop: 6 }]}>{customer.phone}</Text>

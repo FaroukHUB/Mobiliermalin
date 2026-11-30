@@ -23,11 +23,11 @@ type Message = {
   content: string
 }
 
-const STORAGE_KEY = 'mm-chat-history-v1'
+const STORAGE_KEY = 'mm-chat-history-v2'
 const WELCOME_MESSAGE: Message = {
   role: 'assistant',
   content:
-    "Bonjour, je suis **Malin**, l'assistant IA de Mobilier Malin. Je peux t'aider à trouver un fauteuil, un bureau, une armoire — ou t'orienter vers notre équipe pour un projet plus complexe. Que cherches-tu ?",
+    "Bonjour, je suis **Malin**, l'assistant de Mobilier Malin. Je peux vous aider à choisir un canapé ou un lit coffre, à comprendre les formules de livraison, ou vous passer le relais à l'équipe. Que cherchez-vous ?",
 }
 
 // Rendu minimal markdown : gras + liens

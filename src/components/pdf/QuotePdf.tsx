@@ -30,8 +30,8 @@ export type QuotePdfInput = {
     phone?: string
     company?: string
   }
-  // Optionnelle : une vente au showroom ou un retrait n'a pas
-  // d'adresse de livraison. Le bloc adresse ne s'affiche que si présente.
+  // Optionnelle : un devis établi avant que le client ait donné son
+  // adresse n'en a pas. Le bloc ne s'affiche que si elle est présente.
   shippingAddress?: {
     street?: string
     postalCode?: string
@@ -457,7 +457,7 @@ export function QuotePdf({
           ) : null}
           <View style={{ flex: 1 }}>
             <Text style={styles.brandTagline}>Mobilier Malin · SARL 2 M</Text>
-            <Text style={styles.brandName}>Mobilier de bureau reconditionné</Text>
+            <Text style={styles.brandName}>Mobilier de maison neuf · livraison France</Text>
           </View>
         </View>
 
@@ -735,8 +735,8 @@ export function QuotePdf({
           <Text style={styles.cgvSectionTitle}>Article 1 — Objet</Text>
           <Text style={styles.cgvText}>
             Les présentes Conditions Générales de Vente (« CGV ») régissent les ventes de mobilier
-            de bureau reconditionné et neuf, ainsi que les prestations associées (livraison, montage,
-            évacuation), conclues entre la société {LEGAL.raisonSociale} ({LEGAL.formeJuridique}), exploitant
+            de maison neuf et les prestations de livraison associées (dépose, mise en pièce,
+            montage), conclues entre la société {LEGAL.raisonSociale} ({LEGAL.formeJuridique}), exploitant
             sous le nom commercial « {LEGAL.nomCommercial} », et ses clients professionnels ou particuliers
             (ci-après « le Client »).
           </Text>
@@ -775,26 +775,23 @@ export function QuotePdf({
         </View>
 
         <View style={styles.cgvSection}>
-          <Text style={styles.cgvSectionTitle}>Article 5 — État du mobilier reconditionné</Text>
+          <Text style={styles.cgvSectionTitle}>Article 5 — État du mobilier</Text>
           <Text style={styles.cgvText}>
-            Le mobilier reconditionné a fait l'objet d'un contrôle qualité comprenant l'inspection
-            visuelle, le nettoyage approfondi, le test de toutes les fonctionnalités mécaniques et,
-            si nécessaire, le remplacement des pièces d'usure. L'état est précisé sur la fiche
-            produit (Neuf / Excellent / Très bon / Bon / Correct). Le mobilier reconditionné peut
-            présenter de légères marques d'usage cohérentes avec son état déclaré, sans incidence
-            sur sa fonctionnalité.
+            Le mobilier vendu est neuf et n'a jamais été utilisé. Il est livré dans son emballage
+            d'origine. Les dimensions, matières et coloris figurent sur la fiche produit ; les
+            photographies sont aussi fidèles que possible, les nuances de teinte pouvant varier
+            selon le rendu des écrans.
           </Text>
         </View>
 
         <View style={styles.cgvSection}>
           <Text style={styles.cgvSectionTitle}>Article 6 — Garantie</Text>
           <Text style={styles.cgvText}>
-            {LEGAL.nomCommercial} accorde une garantie commerciale de six (6) mois sur le mobilier
-            reconditionné, couvrant tout vice de fonctionnement non imputable à un usage anormal,
-            une mauvaise manipulation ou une modification par le Client. La garantie légale de
-            conformité et la garantie des vices cachés (articles L.217-4 et suivants du Code de la
-            consommation, articles 1641 et suivants du Code civil) s'appliquent en sus pour les
-            Clients particuliers.
+            Le mobilier étant neuf, la garantie légale de conformité s'applique pendant deux (2)
+            ans à compter de la délivrance (articles L.217-3 et suivants du Code de la
+            consommation), ainsi que la garantie des vices cachés (articles 1641 et suivants du
+            Code civil). Elles ne couvrent ni l'usage anormal, ni une mauvaise manipulation, ni une
+            modification du bien par le Client.
           </Text>
         </View>
 

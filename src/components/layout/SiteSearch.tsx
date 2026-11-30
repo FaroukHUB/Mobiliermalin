@@ -136,7 +136,7 @@ export function SiteSearch() {
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Rechercher un fauteuil, un bureau, une marque…"
+              placeholder="Rechercher un canapé, un lit, un modèle…"
               className="flex-1 border-b-2 border-ink bg-transparent py-2 font-serif text-lg text-ink placeholder:font-sans placeholder:text-base placeholder:text-ink-mute/70 focus:outline-none"
             />
             {loading && (

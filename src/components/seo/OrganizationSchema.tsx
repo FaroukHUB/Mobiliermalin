@@ -33,7 +33,7 @@ export function OrganizationSchema({ logoUrl, imageUrl }: Props = {}) {
         url: siteUrl,
         logo,
         description:
-          "Mobilier de bureau d'exception reconditionné. Steelcase, Herman Miller, Haworth, Vitra à -60% du prix neuf. Atelier & showroom à La Penne-sur-Huveaune, livraison France.",
+          "Boutique en ligne de mobilier de maison neuf : canapés d'angle, convertibles et modulables, lits coffres avec sommier et tête de lit. Livraison partout en France, vente à distance uniquement.",
         foundingDate: '2021',
         sameAs: [
           'https://www.facebook.com/mobiliermalin',
