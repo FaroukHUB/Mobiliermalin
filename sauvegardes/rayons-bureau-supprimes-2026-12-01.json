@@ -1,0 +1,2183 @@
+{
+ "date": "2026-12-01",
+ "raison": "Fin de l'activite mobilier de bureau d'occasion : rayons sans produit publie.",
+ "categoriesSupprimees": [
+  {
+   "_createdAt": "2026-05-14T08:53:30Z",
+   "_id": "1a6d5653-1511-4b17-be97-65f508ebc9c4",
+   "_rev": "1ONiLMYVoeZ5cIggu5TSkH",
+   "_system": {
+    "base": {
+     "id": "1a6d5653-1511-4b17-be97-65f508ebc9c4",
+     "rev": "2URUckYx4IF1vZU4Hv3Ts3"
+    }
+   },
+   "_type": "category",
+   "_updatedAt": "2026-05-28T10:22:35Z",
+   "description": "Lampes de bureau articulées et lampes d'architecte, design classique ou contemporain. Sources LED basse consommation, intensité réglable.",
+   "image": {
+    "_type": "image",
+    "asset": {
+     "_ref": "image-ffafb5dbfb3cc5a680c0f999d915cd7826ffdff6-1402x1122-webp",
+     "_type": "reference"
+    }
+   },
+   "name": "Lampes de bureaux",
+   "order": 0,
+   "parent": {
+    "_ref": "e4b162e4-98c6-45f6-a117-170e41a697b3",
+    "_type": "reference"
+   },
+   "slug": {
+    "_type": "slug",
+    "current": "lampes-de-bureaux"
+   }
+  },
+  {
+   "_createdAt": "2026-07-08T09:05:14Z",
+   "_id": "23feb1d7-2b11-4bd1-b552-24d1608ab3a0",
+   "_rev": "UU3TduUm3J6XIwRB5ImhYE",
+   "_system": {
+    "base": {
+     "id": "23feb1d7-2b11-4bd1-b552-24d1608ab3a0",
+     "rev": "x9FCWzb8bUob5YcAWRaOrT"
+    }
+   },
+   "_type": "category",
+   "_updatedAt": "2026-07-08T10:49:12Z",
+   "image": {
+    "_type": "image",
+    "asset": {
+     "_ref": "image-71ebdeedefbf14f37db3f39cec4037c813666d50-1536x1024-webp",
+     "_type": "reference"
+    }
+   },
+   "name": "Chaises de formation",
+   "order": 0,
+   "parent": {
+    "_ref": "fbe20b71-d764-4bc2-9ea4-de86c522f12d",
+    "_type": "reference"
+   },
+   "slug": {
+    "_type": "slug",
+    "current": "chaises-formation"
+   }
+  },
+  {
+   "_createdAt": "2026-05-14T08:24:49Z",
+   "_id": "31fdeb43-6261-47ea-90a4-51de9bba3acd",
+   "_rev": "1ONiLMYVoeZ5cIggu5VvlJ",
+   "_system": {
+    "base": {
+     "id": "31fdeb43-6261-47ea-90a4-51de9bba3acd",
+     "rev": "kyJ3CWEU7rj65tRWkZ3Zyi"
+    }
+   },
+   "_type": "category",
+   "_updatedAt": "2026-05-28T10:35:46Z",
+   "description": "Fauteuils lounge confortables pour halls d'entreprise, lobbies hôteliers et espaces collaboratifs. Pièces signées, souvent issues de showrooms premium.",
+   "image": {
+    "_type": "image",
+    "asset": {
+     "_ref": "image-42d752f7cdf8d54113b58e38a4f1f6f7116e6300-1402x1122-webp",
+     "_type": "reference"
+    }
+   },
+   "name": "Fauteuil lounge",
+   "order": 0,
+   "parent": {
+    "_ref": "4d259635-50ff-44d5-bcdb-b2d9020b6cc8",
+    "_type": "reference"
+   },
+   "slug": {
+    "_type": "slug",
+    "current": "fauteuil-lounge"
+   }
+  },
+  {
+   "_createdAt": "2026-05-13T13:58:32Z",
+   "_id": "394f0eff-707e-4a0a-95ea-8bf457bf2540",
+   "_rev": "P23FNiESoAPgE6KCt8b538",
+   "_system": {
+    "base": {
+     "id": "394f0eff-707e-4a0a-95ea-8bf457bf2540",
+     "rev": "DVP6g6F071xIQuIM1r0WkV"
+    }
+   },
+   "_type": "category",
+   "_updatedAt": "2026-05-28T11:20:21Z",
+   "description": "Chaises de réunion empilables ou à roulettes, pensées pour les salles polyvalentes, les boards et les cantines d'entreprise. Lots de 4 à 50 unités identiques.",
+   "image": {
+    "_type": "image",
+    "asset": {
+     "_ref": "image-39af427152cebb1d95ba04778d82a6628e8ef120-1402x1122-webp",
+     "_type": "reference"
+    }
+   },
+   "name": "Chaises de réunion",
+   "order": 0,
+   "parent": {
+    "_ref": "fbe20b71-d764-4bc2-9ea4-de86c522f12d",
+    "_type": "reference"
+   },
+   "slug": {
+    "_type": "slug",
+    "current": "chaises-de-reunions"
+   }
+  },
+  {
+   "_createdAt": "2026-05-14T08:19:21Z",
+   "_id": "3f5fbdd1-ea62-4b9e-b744-c36977599a91",
+   "_rev": "P23FNiESoAPgE6KCt8LDd2",
+   "_system": {
+    "base": {
+     "id": "3f5fbdd1-ea62-4b9e-b744-c36977599a91",
+     "rev": "2URUckYx4IF1vZU4HukLFz"
+    }
+   },
+   "_type": "category",
+   "_updatedAt": "2026-05-28T10:45:20Z",
+   "description": "Vestiaires métalliques pour ateliers, vestiaires d'entreprise ou espaces sportifs. Cases individuelles avec serrure, portes ventilées, robustesse industrielle.",
+   "image": {
+    "_type": "image",
+    "asset": {
+     "_ref": "image-199bd7e6eb94bcbef8acdf67946d8c814b9719b0-1402x1122-webp",
+     "_type": "reference"
+    }
+   },
+   "name": "Vestiaire",
+   "order": 0,
+   "parent": {
+    "_ref": "c0deba32-7bd5-4b85-af11-a50f7f14f6d5",
+    "_type": "reference"
+   },
+   "slug": {
+    "_type": "slug",
+    "current": "vestiaire"
+   }
+  },
+  {
+   "_createdAt": "2026-05-14T08:18:38Z",
+   "_id": "458a3a85-b011-404c-82fc-1d3866d2edff",
+   "_rev": "KfqNbT44gqyvyWsDYEsdLT",
+   "_system": {
+    "base": {
+     "id": "458a3a85-b011-404c-82fc-1d3866d2edff",
+     "rev": "d1pwjKb5NMjFXC1bpf5Udf"
+    }
+   },
+   "_type": "category",
+   "_updatedAt": "2026-05-28T10:19:57Z",
+   "image": {
+    "_type": "image",
+    "asset": {
+     "_ref": "image-620560105763b662e46c5ff86d4217f34c8bb4d6-1402x1122-webp",
+     "_type": "reference"
+    }
+   },
+   "name": "Caissons de bureaux",
+   "order": 0,
+   "parent": {
+    "_ref": "c0deba32-7bd5-4b85-af11-a50f7f14f6d5",
+    "_type": "reference"
+   },
+   "slug": {
+    "_type": "slug",
+    "current": "caissons-de-bureaux"
+   }
+  },
+  {
+   "_createdAt": "2026-05-14T08:23:18Z",
+   "_id": "4784311d-1c69-4278-bf05-d20f18141a36",
+   "_rev": "Mfi3eZy008ACjOTsyEulWG",
+   "_system": {
+    "base": {
+     "id": "4784311d-1c69-4278-bf05-d20f18141a36",
+     "rev": "pbBiC36nXkYbpwCnurAiAr"
+    }
+   },
+   "_type": "category",
+   "_updatedAt": "2026-05-28T10:34:07Z",
+   "description": "Chaises design signées par les grandes maisons (Vitra, Hay, Magis, Pedrali). Pièces de caractère pour réveiller un espace ou créer une signature visuelle.",
+   "image": {
+    "_type": "image",
+    "asset": {
+     "_ref": "image-a50615aaa24e4e33c5aa9c9b18947e7d982016d2-1122x1402-webp",
+     "_type": "reference"
+    }
+   },
+   "name": "Chaises Design",
+   "order": 0,
+   "parent": {
+    "_ref": "4d259635-50ff-44d5-bcdb-b2d9020b6cc8",
+    "_type": "reference"
+   },
+   "slug": {
+    "_type": "slug",
+    "current": "chaises-design"
+   }
+  },
+  {
+   "_createdAt": "2026-05-12T04:48:03Z",
+   "_id": "4b2028c0-38c2-4803-b9dc-4940f7186a5c",
+   "_rev": "eI9X6b9QIZttO6vJ0COP2v",
+   "_system": {
+    "base": {
+     "id": "4b2028c0-38c2-4803-b9dc-4940f7186a5c",
+     "rev": "eI9X6b9QIZttO6vJ0AkCJ3"
+    }
+   },
+   "_type": "category",
+   "_updatedAt": "2026-05-13T13:21:48Z",
+   "description": "Postes de travail individuels reconditionnés : bureaux droits, en angle, bench collaboratifs et solutions assis-debout. Dimensions standard, marques pro, livraison France entière.",
+   "image": {
+    "_type": "image",
+    "asset": {
+     "_ref": "image-f6c78d9802e300069fc040c8a061a2055fc3a59e-1536x1024-jpg",
+     "_type": "reference"
+    }
+   },
+   "name": "Bureaux",
+   "order": 0,
+   "slug": {
+    "_type": "slug",
+    "current": "bureau"
+   },
+   "variants": [
+    "Bureaux droit",
+    "Bureaux en L",
+    "Mélaminé",
+    "Bois Massif",
+    "Blanc",
+    "Gris",
+    "Bois clair"
+   ]
+  },
+  {
+   "_createdAt": "2026-05-12T07:56:25Z",
+   "_id": "4d259635-50ff-44d5-bcdb-b2d9020b6cc8",
+   "_rev": "0znzUVn6dAZ7F6PKnbz8xj",
+   "_system": {
+    "base": {
+     "id": "4d259635-50ff-44d5-bcdb-b2d9020b6cc8",
+     "rev": "RKRc4uxrbtm49GvZOnkep7"
+    }
+   },
+   "_type": "category",
+   "_updatedAt": "2026-09-11T09:43:02Z",
+   "description": "Mobilier d'assise pour les espaces informels : fauteuils lounge design, canapés modulaires, poufs colorés. Pièces signées Vitra, Hay, Knoll, Steelcase Coalesse pour créer des espaces conviviaux et créatifs.",
+   "image": {
+    "_type": "image",
+    "asset": {
+     "_ref": "image-fc8bdbd5b829bb2a04fed90fb75c980d5ac715f2-1536x1024-webp",
+     "_type": "reference"
+    }
+   },
+   "name": "convivialité",
+   "order": 0,
+   "slug": {
+    "_type": "slug",
+    "current": "convivialite"
+   },
+   "variants": [
+    "Fauteuil lounge",
+    "Canapé",
+    "Pouf"
+   ]
+  },
+  {
+   "_createdAt": "2026-05-14T08:07:31Z",
+   "_id": "5381a346-b9e1-4027-b9c8-9dac02efed95",
+   "_rev": "DVP6g6F071xIQuIM1qwGTG",
+   "_system": {
+    "base": {
+     "id": "5381a346-b9e1-4027-b9c8-9dac02efed95",
+     "rev": "yBY2PjpnQIxctloPUSUemq"
+    }
+   },
+   "_type": "category",
+   "_updatedAt": "2026-05-28T10:55:04Z",
+   "description": "Postes de travail collaboratifs en bench, conçus pour les open-spaces modernes. 2, 4, 6 ou 8 postes alignés, partage de cloisons et passages de câbles intégrés.",
+   "image": {
+    "_type": "image",
+    "asset": {
+     "_ref": "image-e5d4dde3bde315611da36d9565b091d66d85ac0e-1402x1122-webp",
+     "_type": "reference"
+    }
+   },
+   "name": "Bench",
+   "order": 0,
+   "parent": {
+    "_ref": "4b2028c0-38c2-4803-b9dc-4940f7186a5c",
+    "_type": "reference"
+   },
+   "slug": {
+    "_type": "slug",
+    "current": "bench"
+   }
+  },
+  {
+   "_createdAt": "2026-05-14T08:32:01Z",
+   "_id": "57cdc7fd-5b2c-454f-8ac4-396239a36f60",
+   "_rev": "Mfi3eZy008ACjOTsyEuMAA",
+   "_system": {
+    "base": {
+     "id": "57cdc7fd-5b2c-454f-8ac4-396239a36f60",
+     "rev": "yBY2PjpnQIxctloPUTCBSD"
+    }
+   },
+   "_type": "category",
+   "_updatedAt": "2026-05-28T10:28:54Z",
+   "description": "Poufs colorés en tissu ou simili cuir pour créer des espaces conviviaux, des coins lecture ou des zones brainstorming. Légers, modulables, vivants.",
+   "image": {
+    "_type": "image",
+    "asset": {
+     "_ref": "image-deac883d1a00dfcdd63dcf8b07ebc259e8dbb49d-1402x1122-webp",
+     "_type": "reference"
+    }
+   },
+   "name": "Pouf",
+   "order": 0,
+   "parent": {
+    "_ref": "4d259635-50ff-44d5-bcdb-b2d9020b6cc8",
+    "_type": "reference"
+   },
+   "slug": {
+    "_type": "slug",
+    "current": "pouf"
+   }
+  },
+  {
+   "_createdAt": "2026-05-14T09:00:01Z",
+   "_id": "59b56652-c078-493b-81a9-13ed5839d67a",
+   "_rev": "M5d7YTu2Ie2kjZJkcyDU3a",
+   "_type": "category",
+   "_updatedAt": "2026-05-28T10:17:05Z",
+   "description": "Corbeilles à papiers et bacs de tri (papier, plastique, organique) pour organiser le tri sélectif au bureau. Plusieurs tailles et matériaux.",
+   "image": {
+    "_type": "image",
+    "asset": {
+     "_ref": "image-4d2fb65d5995b6d98006d49c5b17d3e156117d2c-1402x1122-webp",
+     "_type": "reference"
+    }
+   },
+   "name": "Corbeilles à papiers",
+   "order": 0,
+   "parent": {
+    "_ref": "e4b162e4-98c6-45f6-a117-170e41a697b3",
+    "_type": "reference"
+   },
+   "slug": {
+    "_type": "slug",
+    "current": "corbeilles-a-papiers"
+   }
+  },
+  {
+   "_createdAt": "2026-05-14T08:38:08Z",
+   "_id": "6787c56e-06d4-42a8-a186-c8bfa5fb9aa6",
+   "_rev": "Mfi3eZy008ACjOTsyEp814",
+   "_system": {
+    "base": {
+     "id": "6787c56e-06d4-42a8-a186-c8bfa5fb9aa6",
+     "rev": "uwYpHhFcq5pZ2sTCL4afBz"
+    }
+   },
+   "_type": "category",
+   "_updatedAt": "2026-05-28T10:01:57Z",
+   "description": "Cloisons mobiles et amovibles pour redéfinir vos espaces à la demande. Modèles acoustiques ou simples séparateurs visuels, plusieurs hauteurs et finitions.",
+   "image": {
+    "_type": "image",
+    "asset": {
+     "_ref": "image-f959b19aef023408be9ec5d2b3b9bcf0d62ffb67-1402x1122-webp",
+     "_type": "reference"
+    }
+   },
+   "name": "Cloison Amovible",
+   "order": 0,
+   "parent": {
+    "_ref": "b0a99bfe-696d-48d2-a171-bb6a5b871c02",
+    "_type": "reference"
+   },
+   "slug": {
+    "_type": "slug",
+    "current": "cloison-amovible"
+   }
+  },
+  {
+   "_createdAt": "2026-05-14T08:35:44Z",
+   "_id": "67e17fab-2e83-4614-b42f-b3ad4ff65053",
+   "_rev": "KfqNbT44gqyvyWsDYEpU6u",
+   "_system": {
+    "base": {
+     "id": "67e17fab-2e83-4614-b42f-b3ad4ff65053",
+     "rev": "yBY2PjpnQIxctloPUTD1rq"
+    }
+   },
+   "_type": "category",
+   "_updatedAt": "2026-05-28T09:58:36Z",
+   "description": "Cabines phoniques individuelles pour appels confidentiels, visios sans bruit et moments de concentration. Acoustique professionnelle, ventilation, éclairage intégré.",
+   "image": {
+    "_type": "image",
+    "asset": {
+     "_ref": "image-ecf33d090296beb3016b7c1d24f3b5029046582f-1402x1122-webp",
+     "_type": "reference"
+    }
+   },
+   "name": "Cabine Phonique",
+   "order": 0,
+   "parent": {
+    "_ref": "b0a99bfe-696d-48d2-a171-bb6a5b871c02",
+    "_type": "reference"
+   },
+   "slug": {
+    "_type": "slug",
+    "current": "cabine-phonique"
+   }
+  },
+  {
+   "_createdAt": "2026-05-14T08:12:32Z",
+   "_id": "6dd72a08-bc28-4907-9062-f2188594d705",
+   "_rev": "DVP6g6F071xIQuIM1qvuKv",
+   "_system": {
+    "base": {
+     "id": "6dd72a08-bc28-4907-9062-f2188594d705",
+     "rev": "yBY2PjpnQIxctloPUSvlEO"
+    }
+   },
+   "_type": "category",
+   "_updatedAt": "2026-05-28T10:49:28Z",
+   "description": "Bureaux en L et configurations d'angle pour optimiser l'espace ou créer un retour de plan. Idéaux pour les bureaux directionnels et les postes avec rangement intégré.",
+   "image": {
+    "_type": "image",
+    "asset": {
+     "_ref": "image-c23164b3492bb0dd26b3139fdb6060c48ab5f06e-1402x1122-webp",
+     "_type": "reference"
+    }
+   },
+   "name": "Bureau d'angle",
+   "order": 0,
+   "parent": {
+    "_ref": "4b2028c0-38c2-4803-b9dc-4940f7186a5c",
+    "_type": "reference"
+   },
+   "slug": {
+    "_type": "slug",
+    "current": "bureau-angle"
+   }
+  },
+  {
+   "_createdAt": "2026-05-14T08:15:28Z",
+   "_id": "7e51bd21-fd32-4c09-91f3-18c06c7596d8",
+   "_rev": "xhMK2vIYZ5L8VNwYsY9jpY",
+   "_system": {
+    "base": {
+     "id": "7e51bd21-fd32-4c09-91f3-18c06c7596d8",
+     "rev": "jeqFMaQ3w3Cyvl2Vp9OcCs"
+    }
+   },
+   "_type": "category",
+   "_updatedAt": "2026-05-28T11:20:50Z",
+   "description": "Armoires hautes (180 cm) à 4 ou 5 niveaux pour archivage volumineux. Étagères réglables, serrures vérifiées, deux clés fournies.",
+   "image": {
+    "_type": "image",
+    "asset": {
+     "_ref": "image-00c7590abc35ae31b1326c887fb43e03c5b20a61-1402x1122-webp",
+     "_type": "reference"
+    }
+   },
+   "name": "Armoires haute",
+   "order": 0,
+   "parent": {
+    "_ref": "c0deba32-7bd5-4b85-af11-a50f7f14f6d5",
+    "_type": "reference"
+   },
+   "slug": {
+    "_type": "slug",
+    "current": "armoires-haute"
+   }
+  },
+  {
+   "_createdAt": "2026-05-14T08:22:12Z",
+   "_id": "9325318e-69e0-40cc-a4ab-c21b767b2565",
+   "_rev": "P23FNiESoAPgE6KCt8Ki1M",
+   "_system": {
+    "base": {
+     "id": "9325318e-69e0-40cc-a4ab-c21b767b2565",
+     "rev": "Qk5QXDeXL071VcUqBV7JqX"
+    }
+   },
+   "_type": "category",
+   "_updatedAt": "2026-05-28T10:39:49Z",
+   "description": "Tables pliantes pour salles polyvalentes, formations et événements ponctuels. Faciles à ranger et à déplacer, plateaux solides et stables une fois déployés.",
+   "image": {
+    "_type": "image",
+    "asset": {
+     "_ref": "image-8a652eda663eff7207d444a7e7f529a7da240d3b-1402x1122-webp",
+     "_type": "reference"
+    }
+   },
+   "name": "Table pliante",
+   "order": 0,
+   "parent": {
+    "_ref": "d763f0d5-8b9b-46d2-af75-abae188d6304",
+    "_type": "reference"
+   },
+   "slug": {
+    "_type": "slug",
+    "current": "table-pliante"
+   }
+  },
+  {
+   "_createdAt": "2026-05-14T08:20:17Z",
+   "_id": "9c3727c1-5fdf-49a4-8693-de9f333677cd",
+   "_rev": "GwMnBaSLHLgxs5vxB79FPe",
+   "_system": {
+    "base": {
+     "id": "9c3727c1-5fdf-49a4-8693-de9f333677cd",
+     "rev": "yBY2PjpnQIxctloPUT81m0"
+    }
+   },
+   "_type": "category",
+   "_updatedAt": "2026-05-28T10:42:06Z",
+   "description": "Tables de réunion dans toutes les configurations : rondes, ovales, carrées ou rectangulaires. Plateaux bois ou verre, piétements métal ou bois, de 4 à 12 places.",
+   "image": {
+    "_type": "image",
+    "asset": {
+     "_ref": "image-1eff428182d4ef643676f910f2274b41537de2d5-1536x1024-webp",
+     "_type": "reference"
+    }
+   },
+   "name": "Table de réunion",
+   "order": 0,
+   "parent": {
+    "_ref": "d763f0d5-8b9b-46d2-af75-abae188d6304",
+    "_type": "reference"
+   },
+   "slug": {
+    "_type": "slug",
+    "current": "table-reunion"
+   }
+  },
+  {
+   "_createdAt": "2026-05-13T14:02:43Z",
+   "_id": "a0d4f1aa-dbbd-42f2-afcd-cf2625192bd1",
+   "_rev": "P23FNiESoAPgE6KCt8Nyoe",
+   "_system": {
+    "base": {
+     "id": "a0d4f1aa-dbbd-42f2-afcd-cf2625192bd1",
+     "rev": "pTrpUTrxdxk7jH7M7c6Efo"
+    }
+   },
+   "_type": "category",
+   "_updatedAt": "2026-05-28T11:03:09Z",
+   "description": "Bureaux droits standards en 120, 140 ou 160 cm. Plateaux mélaminé chêne, blanc ou bois véritable. La base solide d'un poste de travail moderne.",
+   "image": {
+    "_type": "image",
+    "asset": {
+     "_ref": "image-86f2b336daf3144598890d98a2fd73eeb3419544-1448x1086-webp",
+     "_type": "reference"
+    }
+   },
+   "name": "Bureau droit",
+   "order": 0,
+   "parent": {
+    "_ref": "4b2028c0-38c2-4803-b9dc-4940f7186a5c",
+    "_type": "reference"
+   },
+   "slug": {
+    "_type": "slug",
+    "current": "bureau-droit"
+   }
+  },
+  {
+   "_createdAt": "2026-05-14T08:59:05Z",
+   "_id": "aff2591b-3646-4edc-9781-ccbdeac55417",
+   "_rev": "Mfi3eZy008ACjOTsyEtQ5M",
+   "_system": {
+    "base": {
+     "id": "aff2591b-3646-4edc-9781-ccbdeac55417",
+     "rev": "yBY2PjpnQIxctloPUTKNj0"
+    }
+   },
+   "_type": "category",
+   "_updatedAt": "2026-05-28T10:19:16Z",
+   "description": "Broyeurs à papiers de bureau pour la destruction sécurisée de vos documents confidentiels. Coupe croisée, capacité variable selon volume.",
+   "image": {
+    "_type": "image",
+    "asset": {
+     "_ref": "image-77d7585af6e07491cbca386e678687f0ffcdf4e8-1402x1122-webp",
+     "_type": "reference"
+    }
+   },
+   "name": "Broyeurs à papiers",
+   "order": 0,
+   "parent": {
+    "_ref": "e4b162e4-98c6-45f6-a117-170e41a697b3",
+    "_type": "reference"
+   },
+   "slug": {
+    "_type": "slug",
+    "current": "broyeurs-a-papiers"
+   }
+  },
+  {
+   "_createdAt": "2026-05-12T07:55:04Z",
+   "_id": "b0a99bfe-696d-48d2-a171-bb6a5b871c02",
+   "_rev": "M5d7YTu2Ie2kjZJkcy9z1T",
+   "_system": {
+    "base": {
+     "id": "b0a99bfe-696d-48d2-a171-bb6a5b871c02",
+     "rev": "IPlykr3mGf9VtcOkYgvl3A"
+    }
+   },
+   "_type": "category",
+   "_updatedAt": "2026-05-28T10:06:24Z",
+   "description": "Solutions d'isolation acoustique pour open-spaces : cabines phoniques individuelles et cloisons amovibles. Indispensables pour préserver la concentration et la confidentialité.",
+   "image": {
+    "_type": "image",
+    "asset": {
+     "_ref": "image-59f10ec69cd5e364cdfc0f10681042acb8398120-1536x1024-webp",
+     "_type": "reference"
+    }
+   },
+   "name": "Cloison & Acoustique ",
+   "order": 0,
+   "slug": {
+    "_type": "slug",
+    "current": "cloison-acoustique"
+   }
+  },
+  {
+   "_createdAt": "2026-07-08T13:51:27Z",
+   "_id": "ba651433-238f-4952-8d7f-e823c0e3b44e",
+   "_rev": "x9FCWzb8bUob5YcAWSSDmN",
+   "_type": "category",
+   "_updatedAt": "2026-07-08T13:57:23Z",
+   "image": {
+    "_type": "image",
+    "asset": {
+     "_ref": "image-ca456b3217ceba7eddcb8b8945612bd46fd66258-1536x1024-png",
+     "_type": "reference"
+    }
+   },
+   "name": "Tables",
+   "order": 0,
+   "slug": {
+    "_type": "slug",
+    "current": "table"
+   }
+  },
+  {
+   "_createdAt": "2026-05-14T08:14:07Z",
+   "_id": "bf8eded1-f422-42e5-8d73-bfd3f2202c40",
+   "_rev": "2IHRNqcDWJSlWDXUxPjMig",
+   "_system": {
+    "base": {
+     "id": "bf8eded1-f422-42e5-8d73-bfd3f2202c40",
+     "rev": "Trit8qk7vTChvkiNSN6Pg9"
+    }
+   },
+   "_type": "category",
+   "_updatedAt": "2026-05-26T16:59:53Z",
+   "description": "Armoires basses à placer sous les fenêtres ou en complément de bureau. Portes battantes ou coulissantes, finition mélaminé ou métal, plusieurs coloris.",
+   "image": {
+    "_type": "image",
+    "asset": {
+     "_ref": "image-2262f33077fbe351e80e72e208428b3301c44587-1536x1024-webp",
+     "_type": "reference"
+    }
+   },
+   "name": "Armoires basse",
+   "order": 0,
+   "parent": {
+    "_ref": "c0deba32-7bd5-4b85-af11-a50f7f14f6d5",
+    "_type": "reference"
+   },
+   "slug": {
+    "_type": "slug",
+    "current": "armoires-basse"
+   }
+  },
+  {
+   "_createdAt": "2026-05-12T05:24:32Z",
+   "_id": "c0deba32-7bd5-4b85-af11-a50f7f14f6d5",
+   "_rev": "eI9X6b9QIZttO6vJ0COUrz",
+   "_system": {
+    "base": {
+     "id": "c0deba32-7bd5-4b85-af11-a50f7f14f6d5",
+     "rev": "RKRc4uxrbtm49GvZOnkbeS"
+    }
+   },
+   "_type": "category",
+   "_updatedAt": "2026-05-13T13:22:13Z",
+   "description": "Armoires, caissons et vestiaires reconditionnés pour organiser votre espace de travail. Métal robuste ou mélaminé, serrures fonctionnelles, plusieurs coloris au choix.",
+   "image": {
+    "_type": "image",
+    "asset": {
+     "_ref": "image-15a394805c92e1c166ce4cd2b35ab3d0c4945acf-1402x1122-webp",
+     "_type": "reference"
+    }
+   },
+   "name": "Rangements",
+   "order": 0,
+   "slug": {
+    "_type": "slug",
+    "current": "rangements"
+   }
+  },
+  {
+   "_createdAt": "2026-05-13T14:00:11Z",
+   "_id": "c62e1ab8-80ae-44df-84a7-c5288e25aca5",
+   "_rev": "rfjgRmM1c8M76Spd4WkWmv",
+   "_system": {
+    "base": {
+     "id": "c62e1ab8-80ae-44df-84a7-c5288e25aca5",
+     "rev": "GwMnBaSLHLgxs5vxB7Chcn"
+    }
+   },
+   "_type": "category",
+   "_updatedAt": "2026-08-11T14:53:58Z",
+   "description": "Sièges ergonomiques de marques premium (Steelcase, Herman Miller, HÅG, Haworth), inspectés et restaurés en atelier. Réglages testés un par un, nettoyage profond, garantie 6 mois.",
+   "image": {
+    "_type": "image",
+    "asset": {
+     "_ref": "image-7cf823808c053b200a8c0e96cf6fa316c4ba1a02-1402x1122-webp",
+     "_type": "reference"
+    }
+   },
+   "name": "Fauteuils ergonomiques",
+   "order": 0,
+   "parent": {
+    "_ref": "fbe20b71-d764-4bc2-9ea4-de86c522f12d",
+    "_type": "reference"
+   },
+   "slug": {
+    "_type": "slug",
+    "current": "fauteuils-ergonomiques"
+   }
+  },
+  {
+   "_createdAt": "2026-05-13T13:59:28Z",
+   "_id": "c992bf02-f520-4844-87df-d888f7a01376",
+   "_rev": "GwMnBaSLHLgxs5vxB7IpSM",
+   "_system": {
+    "base": {
+     "id": "c992bf02-f520-4844-87df-d888f7a01376",
+     "rev": "AamGcK97XZz85HlRA1QS7n"
+    }
+   },
+   "_type": "category",
+   "_updatedAt": "2026-05-28T11:20:31Z",
+   "description": "Chaises pliantes pour séminaires, événements et espaces modulables. Compactes, légères et empilables, idéales pour libérer l'espace après usage.",
+   "image": {
+    "_type": "image",
+    "asset": {
+     "_ref": "image-3b7a51cd2e533b311e6b7f128e9ccc740d635634-1402x1122-webp",
+     "_type": "reference"
+    }
+   },
+   "name": "Chaises pliante",
+   "order": 0,
+   "parent": {
+    "_ref": "fbe20b71-d764-4bc2-9ea4-de86c522f12d",
+    "_type": "reference"
+   },
+   "slug": {
+    "_type": "slug",
+    "current": "chaises-pliantes"
+   }
+  },
+  {
+   "_createdAt": "2026-08-19T11:57:51Z",
+   "_id": "category.pack-special-rentree",
+   "_rev": "2U7qkJP6n1IdQ0j7nov1OY",
+   "_system": {
+    "base": {
+     "id": "category.pack-special-rentree",
+     "rev": "2U7qkJP6n1IdQ0j7no2ELQ"
+    }
+   },
+   "_type": "category",
+   "_updatedAt": "2026-08-19T15:32:57Z",
+   "description": "Bureau, fauteuil et caisson réunis dans un pack complet à prix unique. Mobilier professionnel reconditionné dans notre atelier, contrôlé et prêt à l'emploi",
+   "image": {
+    "_type": "image",
+    "asset": {
+     "_ref": "image-8469459699eac69c64bc2b148d15fbc802d9048e-1024x1536-png",
+     "_type": "reference"
+    }
+   },
+   "name": "Pack spécial rentrée",
+   "order": 1,
+   "slug": {
+    "_type": "slug",
+    "current": "pack-special-rentree"
+   }
+  },
+  {
+   "_createdAt": "2026-05-14T08:27:08Z",
+   "_id": "d5f8e927-0f8f-4839-8eda-400c9e7c0347",
+   "_rev": "47OTnux4y0R8Wzbi4DFRXU",
+   "_system": {
+    "base": {
+     "id": "d5f8e927-0f8f-4839-8eda-400c9e7c0347",
+     "rev": "2URUckYx4IF1vZU4HusFv9"
+    }
+   },
+   "_type": "category",
+   "_updatedAt": "2026-05-28T10:32:23Z",
+   "description": "Banquettes et assises modulaires pour espaces d'attente, accueils et salles de réception. Confort durable, tissus nettoyés et désinfectés en atelier.",
+   "image": {
+    "_type": "image",
+    "asset": {
+     "_ref": "image-63f6c56e83000b45a4fb2a2263d74dbbad34db69-1402x1122-webp",
+     "_type": "reference"
+    }
+   },
+   "name": "Espace attente",
+   "order": 0,
+   "parent": {
+    "_ref": "4d259635-50ff-44d5-bcdb-b2d9020b6cc8",
+    "_type": "reference"
+   },
+   "slug": {
+    "_type": "slug",
+    "current": "espace-attente"
+   }
+  },
+  {
+   "_createdAt": "2026-05-12T07:56:01Z",
+   "_id": "d763f0d5-8b9b-46d2-af75-abae188d6304",
+   "_rev": "RKRc4uxrbtm49GvZOoLpaM",
+   "_system": {
+    "base": {
+     "id": "d763f0d5-8b9b-46d2-af75-abae188d6304",
+     "rev": "eI9X6b9QIZttO6vJ0Ak6jr"
+    }
+   },
+   "_type": "category",
+   "_updatedAt": "2026-05-13T13:27:10Z",
+   "description": "Tables de réunion reconditionnées pour vos salles de comité, salles de pause et espaces de travail collaboratif. De la table ronde 4 places aux boardrooms 12 places.",
+   "image": {
+    "_type": "image",
+    "asset": {
+     "_ref": "image-602e1cfd9305d955b45fb0dadaf24239dfef00f0-1254x1254-webp",
+     "_type": "reference"
+    }
+   },
+   "name": "Réunion",
+   "order": 0,
+   "slug": {
+    "_type": "slug",
+    "current": "reunion"
+   }
+  },
+  {
+   "_createdAt": "2026-05-14T08:05:52Z",
+   "_id": "db704810-cdd3-44cc-96a2-20a93fd3e1f2",
+   "_rev": "fv0gDEd6RFq6TjaSmPdkmr",
+   "_system": {
+    "base": {
+     "id": "db704810-cdd3-44cc-96a2-20a93fd3e1f2",
+     "rev": "2URUckYx4IF1vZU4HuA0nr"
+    }
+   },
+   "_type": "category",
+   "_updatedAt": "2026-05-28T11:01:04Z",
+   "description": "Bureaux à hauteur réglable électriquement, pour alterner les positions assise et debout au cours de la journée. Réduction confirmée des troubles musculo-squelettiques.",
+   "image": {
+    "_type": "image",
+    "asset": {
+     "_ref": "image-56ef783b81652df5faba4e26bfd796a332fe8f2e-1402x1122-webp",
+     "_type": "reference"
+    }
+   },
+   "name": "Bureaux Assis-Debout",
+   "order": 0,
+   "parent": {
+    "_ref": "4b2028c0-38c2-4803-b9dc-4940f7186a5c",
+    "_type": "reference"
+   },
+   "slug": {
+    "_type": "slug",
+    "current": "bureaux-assis-debout"
+   }
+  },
+  {
+   "_createdAt": "2026-05-13T13:39:40Z",
+   "_id": "e1e4b901-830b-4574-92cb-f3ae95d70913",
+   "_rev": "DVP6g6F071xIQuIM1r0g11",
+   "_system": {
+    "base": {
+     "id": "e1e4b901-830b-4574-92cb-f3ae95d70913",
+     "rev": "RKRc4uxrbtm49GvZOoO0ey"
+    }
+   },
+   "_type": "category",
+   "_updatedAt": "2026-05-28T11:20:07Z",
+   "description": "Chaises d'accueil pour halls d'entrée, salles d'attente et espaces clients. Modèles design et confortables, souvent disponibles en lots assortis.",
+   "image": {
+    "_type": "image",
+    "asset": {
+     "_ref": "image-76129b388f027c1337dd760985efc841d1b46399-1402x1122-webp",
+     "_type": "reference"
+    }
+   },
+   "name": "Chaises d'accueil",
+   "order": 0,
+   "parent": {
+    "_ref": "fbe20b71-d764-4bc2-9ea4-de86c522f12d",
+    "_type": "reference"
+   },
+   "slug": {
+    "_type": "slug",
+    "current": "chaises-accueils"
+   }
+  },
+  {
+   "_createdAt": "2026-05-12T07:55:32Z",
+   "_id": "e4b162e4-98c6-45f6-a117-170e41a697b3",
+   "_rev": "nPhZ0MqDRNiwoSw9fwDMaf",
+   "_system": {
+    "base": {
+     "id": "e4b162e4-98c6-45f6-a117-170e41a697b3",
+     "rev": "pgvTGT6N816KkuRynwv3kY"
+    }
+   },
+   "_type": "category",
+   "_updatedAt": "2026-05-13T13:19:53Z",
+   "description": "Tous les petits éléments qui complètent un bureau bien équipé : porte-manteaux, lampes, corbeilles et broyeurs. Compléments indispensables, à prix doux.",
+   "image": {
+    "_type": "image",
+    "asset": {
+     "_ref": "image-ba32307762d723f27628a6866b821472a937e694-1402x1122-webp",
+     "_type": "reference"
+    }
+   },
+   "name": "Accessoires",
+   "order": 0,
+   "slug": {
+    "_type": "slug",
+    "current": "accessoires"
+   }
+  },
+  {
+   "_createdAt": "2026-05-14T08:39:04Z",
+   "_id": "e9e15a4a-727a-430a-8e7a-6ab96aa29c27",
+   "_rev": "KfqNbT44gqyvyWsDYEt1K6",
+   "_system": {
+    "base": {
+     "id": "e9e15a4a-727a-430a-8e7a-6ab96aa29c27",
+     "rev": "PHSI7feLSsQRENK1i71rX8"
+    }
+   },
+   "_type": "category",
+   "_updatedAt": "2026-05-28T10:26:45Z",
+   "description": "Porte-manteaux sur pied ou muraux pour accueils et bureaux. Métal, bois ou design contemporain, capacité 6 à 15 manteaux selon modèle.",
+   "image": {
+    "_type": "image",
+    "asset": {
+     "_ref": "image-0167bdfddc14f75ee78b08929ec630c614bdae4a-1122x1402-webp",
+     "_type": "reference"
+    }
+   },
+   "name": "Porte manteaux",
+   "order": 0,
+   "parent": {
+    "_ref": "e4b162e4-98c6-45f6-a117-170e41a697b3",
+    "_type": "reference"
+   },
+   "slug": {
+    "_type": "slug",
+    "current": "porte-manteaux"
+   }
+  },
+  {
+   "_createdAt": "2026-05-13T14:01:00Z",
+   "_id": "fa9133ba-948b-495c-b373-3ec620018b21",
+   "_rev": "P23FNiESoAPgE6KCt8PVVq",
+   "_system": {
+    "base": {
+     "id": "fa9133ba-948b-495c-b373-3ec620018b21",
+     "rev": "RKRc4uxrbtm49GvZOoPWhu"
+    }
+   },
+   "_type": "category",
+   "_updatedAt": "2026-05-28T11:12:37Z",
+   "description": "Tabourets de bureau, d'atelier et d'assise haute pour postes debout, comptoirs ou tables hautes. Assises pivotantes, réglables en hauteur.",
+   "image": {
+    "_type": "image",
+    "asset": {
+     "_ref": "image-e20a66167f23af8ae98f946569d7345c3de78660-1402x1122-webp",
+     "_type": "reference"
+    }
+   },
+   "name": "Tabouret",
+   "order": 0,
+   "parent": {
+    "_ref": "fbe20b71-d764-4bc2-9ea4-de86c522f12d",
+    "_type": "reference"
+   },
+   "slug": {
+    "_type": "slug",
+    "current": "tabouret"
+   }
+  },
+  {
+   "_createdAt": "2026-05-12T07:54:16Z",
+   "_id": "fbe20b71-d764-4bc2-9ea4-de86c522f12d",
+   "_rev": "eI9X6b9QIZttO6vJ0CCTpX",
+   "_system": {
+    "base": {
+     "id": "fbe20b71-d764-4bc2-9ea4-de86c522f12d",
+     "rev": "eI9X6b9QIZttO6vJ0ALSm3"
+    }
+   },
+   "_type": "category",
+   "_updatedAt": "2026-05-13T13:19:06Z",
+   "description": "Toutes nos assises de bureau reconditionnées : fauteuils ergonomiques signés, chaises de réunion, tabourets et chaises d'accueil. Marques premium, état contrôlé, garantie 6 mois.",
+   "image": {
+    "_type": "image",
+    "asset": {
+     "_ref": "image-7119b10ea6f85a743e99dd4684a6abd299264b55-1402x1122-webp",
+     "_type": "reference"
+    }
+   },
+   "name": "Assise",
+   "order": 0,
+   "slug": {
+    "_type": "slug",
+    "current": "assise"
+   }
+  }
+ ],
+ "produitsDetaches": [
+  {
+   "_id": "01ddb8ba-39da-4478-b45a-1cc721309306",
+   "categories": [
+    "e1e4b901-830b-4574-92cb-f3ae95d70913"
+   ],
+   "category": null,
+   "name": "Chaise visiteur Majencia assise bleue avec dossier filet noir",
+   "primaryCategory": "e1e4b901-830b-4574-92cb-f3ae95d70913",
+   "status": "archived"
+  },
+  {
+   "_id": "05744228-3743-4446-b436-de002416d439",
+   "categories": [
+    "4784311d-1c69-4278-bf05-d20f18141a36"
+   ],
+   "category": "394f0eff-707e-4a0a-95ea-8bf457bf2540",
+   "name": "Chaise réunion ICF Italie cuir blanc - Design Aluminium Group",
+   "primaryCategory": "4784311d-1c69-4278-bf05-d20f18141a36",
+   "status": "archived"
+  },
+  {
+   "_id": "09b9b512-2853-4821-941b-0cbd4efcabab",
+   "categories": [
+    "9c3727c1-5fdf-49a4-8693-de9f333677cd"
+   ],
+   "category": null,
+   "name": "Table Haute Buronomic Cohésion 200x100 – Réunion Coworking Professionnel",
+   "primaryCategory": "9c3727c1-5fdf-49a4-8693-de9f333677cd",
+   "status": "archived"
+  },
+  {
+   "_id": "0b7f581c-b965-4278-ab59-255eae331602",
+   "categories": [
+    "23feb1d7-2b11-4bd1-b552-24d1608ab3a0"
+   ],
+   "category": "23feb1d7-2b11-4bd1-b552-24d1608ab3a0",
+   "name": "Chaise de formation avec tablette escamotable et dossier mesh noir",
+   "primaryCategory": "23feb1d7-2b11-4bd1-b552-24d1608ab3a0",
+   "status": "archived"
+  },
+  {
+   "_id": "0d396a3c-8c50-4255-a849-284a35580388",
+   "categories": [
+    "bf8eded1-f422-42e5-8d73-bfd3f2202c40"
+   ],
+   "category": "bf8eded1-f422-42e5-8d73-bfd3f2202c40",
+   "name": "Armoire basse bois 2 portes à clé 80x72 cm ",
+   "primaryCategory": "bf8eded1-f422-42e5-8d73-bfd3f2202c40",
+   "status": "archived"
+  },
+  {
+   "_id": "1007f1c4-936a-4094-9f53-928a75a0e1ab",
+   "categories": [
+    "fbe20b71-d764-4bc2-9ea4-de86c522f12d"
+   ],
+   "category": null,
+   "name": "Banquette collaborative Orangebox 4 places en tissu bleu avec table intégrée",
+   "primaryCategory": "fbe20b71-d764-4bc2-9ea4-de86c522f12d",
+   "status": "archived"
+  },
+  {
+   "_id": "10a25fff-d5c4-4e83-bb79-1bd89966e76e",
+   "categories": [
+    "458a3a85-b011-404c-82fc-1d3866d2edff"
+   ],
+   "category": null,
+   "name": "Caisson de bureau mobile 2 tiroirs blanc avec serrure et roulettes",
+   "primaryCategory": "458a3a85-b011-404c-82fc-1d3866d2edff",
+   "status": "archived"
+  },
+  {
+   "_id": "12c2f58f-f767-4c8f-9c85-7e50d843a655",
+   "categories": null,
+   "category": "a0d4f1aa-dbbd-42f2-afcd-cf2625192bd1",
+   "name": "Bureau 120x80 Érable Clair Pieds Arqués Alu – Passe-Câble – Design Européen Pro ✅",
+   "primaryCategory": null,
+   "status": "archived"
+  },
+  {
+   "_id": "1435859a-2ea3-4aea-bd7b-84f3711acb80",
+   "categories": [
+    "c992bf02-f520-4844-87df-d888f7a01376"
+   ],
+   "category": null,
+   "name": "Chaises de réunion pliantes sur roulettes en tissu noir",
+   "primaryCategory": "c992bf02-f520-4844-87df-d888f7a01376",
+   "status": "archived"
+  },
+  {
+   "_id": "17d031e5-f32a-442a-9a90-9a98618c8236",
+   "categories": [
+    "4b2028c0-38c2-4803-b9dc-4940f7186a5c"
+   ],
+   "category": null,
+   "name": "Bureau professionnel 160 x 80 cm bois clair avec pieds métalliques blancs",
+   "primaryCategory": "4b2028c0-38c2-4803-b9dc-4940f7186a5c",
+   "status": "archived"
+  },
+  {
+   "_id": "18f55467-de4e-4b89-83d0-931b230dd8ea",
+   "categories": [
+    "c62e1ab8-80ae-44df-84a7-c5288e25aca5"
+   ],
+   "category": null,
+   "name": "Fauteuil de Bureau Ergonomique LUXY – Tissu Jaune – Siège Professionnel Design",
+   "primaryCategory": "c62e1ab8-80ae-44df-84a7-c5288e25aca5",
+   "status": "archived"
+  },
+  {
+   "_id": "2098c935-3f62-41a6-a779-416dec7ad3c5",
+   "categories": [
+    "c62e1ab8-80ae-44df-84a7-c5288e25aca5"
+   ],
+   "category": "c62e1ab8-80ae-44df-84a7-c5288e25aca5",
+   "name": "Fauteuil ergonomique ZUCO avec accoudoirs réglables – Bleu",
+   "primaryCategory": "c62e1ab8-80ae-44df-84a7-c5288e25aca5",
+   "status": "archived"
+  },
+  {
+   "_id": "2160247d-61f2-4f85-8a3b-aa37e54a92c5",
+   "categories": [
+    "9c3727c1-5fdf-49a4-8693-de9f333677cd"
+   ],
+   "category": null,
+   "name": "Table de réunion ovale 200 × 110 cm – 8 à 10 personnes",
+   "primaryCategory": "9c3727c1-5fdf-49a4-8693-de9f333677cd",
+   "status": "archived"
+  },
+  {
+   "_id": "23b763ff-5911-4204-a1c1-7f926ea084e4",
+   "categories": [
+    "bf8eded1-f422-42e5-8d73-bfd3f2202c40"
+   ],
+   "category": "bf8eded1-f422-42e5-8d73-bfd3f2202c40",
+   "name": "Armoire basse à rideau blanc 100x74 cm",
+   "primaryCategory": "bf8eded1-f422-42e5-8d73-bfd3f2202c40",
+   "status": "archived"
+  },
+  {
+   "_id": "253437e0-b423-4b75-bc89-ae647d8aef25",
+   "categories": [
+    "e1e4b901-830b-4574-92cb-f3ae95d70913"
+   ],
+   "category": null,
+   "name": "Chaise d’accueil noire – Dossier et assise en résille",
+   "primaryCategory": "e1e4b901-830b-4574-92cb-f3ae95d70913",
+   "status": "archived"
+  },
+  {
+   "_id": "2a0ea781-86f9-4832-916b-6dc436f0b959",
+   "categories": [
+    "67e17fab-2e83-4614-b42f-b3ad4ff65053"
+   ],
+   "category": null,
+   "name": "Cabine acoustique individuelle 1 place – Box phonique pour bureau",
+   "primaryCategory": "67e17fab-2e83-4614-b42f-b3ad4ff65053",
+   "status": "archived"
+  },
+  {
+   "_id": "2b100d76-dfbd-4b94-9aab-165c8c0d1f2d",
+   "categories": [
+    "9325318e-69e0-40cc-a4ab-c21b767b2565"
+   ],
+   "category": null,
+   "name": "Table de réunion pliante sur roulettes 140 x 80 cm avec plateau basculant",
+   "primaryCategory": "9325318e-69e0-40cc-a4ab-c21b767b2565",
+   "status": "archived"
+  },
+  {
+   "_id": "2ff71089-a2ff-494e-be0f-689a1cd60bea",
+   "categories": [
+    "67e17fab-2e83-4614-b42f-b3ad4ff65053"
+   ],
+   "category": "67e17fab-2e83-4614-b42f-b3ad4ff65053",
+   "name": "Cabine acoustique pour bureau – Espace de confidentialité et de concentration",
+   "primaryCategory": "67e17fab-2e83-4614-b42f-b3ad4ff65053",
+   "status": "archived"
+  },
+  {
+   "_id": "34a54019-9eb8-43ac-b2cc-35a714f12c6f",
+   "categories": [
+    "5381a346-b9e1-4027-b9c8-9dac02efed95"
+   ],
+   "category": "5381a346-b9e1-4027-b9c8-9dac02efed95",
+   "name": "Bench 4 postes Steelcase FrameOne 320 x 160 cm Blanc",
+   "primaryCategory": "5381a346-b9e1-4027-b9c8-9dac02efed95",
+   "status": "archived"
+  },
+  {
+   "_id": "35226b15-3517-49fe-9f2d-946084299701",
+   "categories": [
+    "5381a346-b9e1-4027-b9c8-9dac02efed95"
+   ],
+   "category": null,
+   "name": "Bench Steelcase 4 postes 320 × 160 cm – Bureau open space professionnel",
+   "primaryCategory": "5381a346-b9e1-4027-b9c8-9dac02efed95",
+   "status": "archived"
+  },
+  {
+   "_id": "37bf8629-0b00-4f65-8ffc-fc163681e210",
+   "categories": [
+    "c62e1ab8-80ae-44df-84a7-c5288e25aca5"
+   ],
+   "category": null,
+   "name": "Fauteuil de bureau ergonomique humanscale dossier résille – Accoudoirs réglables",
+   "primaryCategory": "c62e1ab8-80ae-44df-84a7-c5288e25aca5",
+   "status": "archived"
+  },
+  {
+   "_id": "392acc9f-fdfe-4301-9525-d161245e5b4f",
+   "categories": [
+    "a0d4f1aa-dbbd-42f2-afcd-cf2625192bd1"
+   ],
+   "category": "a0d4f1aa-dbbd-42f2-afcd-cf2625192bd1",
+   "name": "Bureau blanc 120x60 cm pieds modulables ",
+   "primaryCategory": "a0d4f1aa-dbbd-42f2-afcd-cf2625192bd1",
+   "status": "archived"
+  },
+  {
+   "_id": "3ac15e0e-b9f8-41d1-bcd6-c4bc32aef5c1",
+   "categories": [
+    "e1e4b901-830b-4574-92cb-f3ae95d70913"
+   ],
+   "category": null,
+   "name": "Chaise d’accueil noire avec dossier résille et accoudoirs",
+   "primaryCategory": "e1e4b901-830b-4574-92cb-f3ae95d70913",
+   "status": "archived"
+  },
+  {
+   "_id": "3b8f08e2-a59f-4336-98fb-e3aba198fdd6",
+   "categories": [
+    "9325318e-69e0-40cc-a4ab-c21b767b2565"
+   ],
+   "category": null,
+   "name": "Table Ronde pliable Réunion blanche 180 cm de diamètre",
+   "primaryCategory": "9325318e-69e0-40cc-a4ab-c21b767b2565",
+   "status": "archived"
+  },
+  {
+   "_id": "3bc5fdf3-acc1-4b39-bf0e-eefc5004f358",
+   "categories": [
+    "c62e1ab8-80ae-44df-84a7-c5288e25aca5"
+   ],
+   "category": null,
+   "name": "Fauteuil de Bureau Ergonomique LUXY – Tissu Rouge – Siège Professionnel Design",
+   "primaryCategory": "c62e1ab8-80ae-44df-84a7-c5288e25aca5",
+   "status": "archived"
+  },
+  {
+   "_id": "3e9e10ff-2e0f-4d6a-9bac-532786c257dc",
+   "categories": [
+    "c62e1ab8-80ae-44df-84a7-c5288e25aca5"
+   ],
+   "category": "c62e1ab8-80ae-44df-84a7-c5288e25aca5",
+   "name": "Fauteuil de bureau ergonomique KLÖBER – dossier résille noir",
+   "primaryCategory": "c62e1ab8-80ae-44df-84a7-c5288e25aca5",
+   "status": "archived"
+  },
+  {
+   "_id": "40b6f8c8-f71e-4817-939a-4c5e67b04463",
+   "categories": [
+    "c62e1ab8-80ae-44df-84a7-c5288e25aca5"
+   ],
+   "category": "c62e1ab8-80ae-44df-84a7-c5288e25aca5",
+   "name": "Fauteuil ergonomique Steelcase Reply Air résille noire et assise orange",
+   "primaryCategory": "c62e1ab8-80ae-44df-84a7-c5288e25aca5",
+   "status": "archived"
+  },
+  {
+   "_id": "46f428a9-b8dc-4490-8e6d-82c221396e77",
+   "categories": [
+    "bf8eded1-f422-42e5-8d73-bfd3f2202c40"
+   ],
+   "category": "bf8eded1-f422-42e5-8d73-bfd3f2202c40",
+   "name": "Armoire basse bureau design 124x100 bois & blanc",
+   "primaryCategory": "bf8eded1-f422-42e5-8d73-bfd3f2202c40",
+   "status": "archived"
+  },
+  {
+   "_id": "47d30d57-4105-4b12-bd0f-5d038cd314ce",
+   "categories": [
+    "23feb1d7-2b11-4bd1-b552-24d1608ab3a0"
+   ],
+   "category": "23feb1d7-2b11-4bd1-b552-24d1608ab3a0",
+   "name": "Chaise de formation ACTIU Urban avec roulettes et tablette intégrée grise",
+   "primaryCategory": "23feb1d7-2b11-4bd1-b552-24d1608ab3a0",
+   "status": "archived"
+  },
+  {
+   "_id": "4e43f6dd-fd15-4f3e-8021-35c21341db99",
+   "categories": [
+    "a0d4f1aa-dbbd-42f2-afcd-cf2625192bd1"
+   ],
+   "category": "a0d4f1aa-dbbd-42f2-afcd-cf2625192bd1",
+   "name": "Bureau professionnel droit 140 x 80 cm chêne clair avec voile de fond",
+   "primaryCategory": "a0d4f1aa-dbbd-42f2-afcd-cf2625192bd1",
+   "status": "archived"
+  },
+  {
+   "_id": "4f4125e6-f339-4bf3-a902-3c46cec115fc",
+   "categories": [
+    "fa9133ba-948b-495c-b373-3ec620018b21"
+   ],
+   "category": "fa9133ba-948b-495c-b373-3ec620018b21",
+   "name": "Tabouret de bar Softline Allkit SPOT – Design Lucidi & Pevere",
+   "primaryCategory": "fa9133ba-948b-495c-b373-3ec620018b21",
+   "status": "archived"
+  },
+  {
+   "_id": "55bd0530-0d9f-43c9-a056-6433948efa12",
+   "categories": [
+    "e1e4b901-830b-4574-92cb-f3ae95d70913"
+   ],
+   "category": null,
+   "name": "Chaise visiteur noire – Assise rembourrée et piètement luge chromé",
+   "primaryCategory": "e1e4b901-830b-4574-92cb-f3ae95d70913",
+   "status": "archived"
+  },
+  {
+   "_id": "574a122e-b09c-48d9-b6c1-25f8ff4c8a6f",
+   "categories": [
+    "c62e1ab8-80ae-44df-84a7-c5288e25aca5"
+   ],
+   "category": null,
+   "name": "Fauteuil de Bureau Ergonomique SEDNA Noir – Dossier Haut & Accoudoirs",
+   "primaryCategory": "c62e1ab8-80ae-44df-84a7-c5288e25aca5",
+   "status": "archived"
+  },
+  {
+   "_id": "57cf0369-bfa1-4ec5-bcb5-13601a8167a8",
+   "categories": [
+    "bf8eded1-f422-42e5-8d73-bfd3f2202c40"
+   ],
+   "category": "bf8eded1-f422-42e5-8d73-bfd3f2202c40",
+   "name": "Armoire basse à rideaux Arfeo 125x120",
+   "primaryCategory": "bf8eded1-f422-42e5-8d73-bfd3f2202c40",
+   "status": "archived"
+  },
+  {
+   "_id": "5a19b6ba-3dbf-433d-b98d-4d9c6355eabb",
+   "categories": null,
+   "category": "a0d4f1aa-dbbd-42f2-afcd-cf2625192bd1",
+   "name": "Bureau professionnel 120x60 reconditionné blanc avec pieds alu chromés",
+   "primaryCategory": null,
+   "status": "archived"
+  },
+  {
+   "_id": "5cbafe8d-1ec4-4726-9c29-cda3f3b02401",
+   "categories": [
+    "fa9133ba-948b-495c-b373-3ec620018b21"
+   ],
+   "category": null,
+   "name": "Tabouret de bar réglable blanc et noir avec pied chromé",
+   "primaryCategory": "fa9133ba-948b-495c-b373-3ec620018b21",
+   "status": "archived"
+  },
+  {
+   "_id": "5faa4b58-05c7-4bb5-b193-7894c4351289",
+   "categories": null,
+   "category": "31fdeb43-6261-47ea-90a4-51de9bba3acd",
+   "name": "Fauteuil 1 place Haworth bordeaux - Lounge accueil",
+   "primaryCategory": null,
+   "status": "archived"
+  },
+  {
+   "_id": "60c73198-ecff-42fe-b124-f1ef74ea8214",
+   "categories": [
+    "31fdeb43-6261-47ea-90a4-51de9bba3acd"
+   ],
+   "category": "31fdeb43-6261-47ea-90a4-51de9bba3acd",
+   "name": "Lot de 2 fauteuils My Flower PARRI rouge - Design italien ",
+   "primaryCategory": "31fdeb43-6261-47ea-90a4-51de9bba3acd",
+   "status": "archived"
+  },
+  {
+   "_id": "6283e764-499d-43d6-ba5d-62a6309bf97e",
+   "categories": [
+    "4b2028c0-38c2-4803-b9dc-4940f7186a5c"
+   ],
+   "category": "db704810-cdd3-44cc-96a2-20a93fd3e1f2",
+   "name": "Bureau électrique assis-debout + alcôve acoustique",
+   "primaryCategory": "4b2028c0-38c2-4803-b9dc-4940f7186a5c",
+   "status": "archived"
+  },
+  {
+   "_id": "63023e08-a697-4ca1-a8c1-f0bbb7247c72",
+   "categories": [
+    "31fdeb43-6261-47ea-90a4-51de9bba3acd"
+   ],
+   "category": "31fdeb43-6261-47ea-90a4-51de9bba3acd",
+   "name": "Fauteuil FAN pivotant à base ronde avec assise en tissu orange",
+   "primaryCategory": "31fdeb43-6261-47ea-90a4-51de9bba3acd",
+   "status": "archived"
+  },
+  {
+   "_id": "65744453-ac30-46a8-a61c-375120cd373b",
+   "categories": [
+    "e1e4b901-830b-4574-92cb-f3ae95d70913"
+   ],
+   "category": "e1e4b901-830b-4574-92cb-f3ae95d70913",
+   "name": "Chaise accueil Steelcase mesh",
+   "primaryCategory": "e1e4b901-830b-4574-92cb-f3ae95d70913",
+   "status": "archived"
+  },
+  {
+   "_id": "67f2d757-fec5-4c8b-ac09-57331a9732c4",
+   "categories": [
+    "9c3727c1-5fdf-49a4-8693-de9f333677cd"
+   ],
+   "category": null,
+   "name": "Table de réunion ovale 210 × 100 cm – 8 à 10 personnes",
+   "primaryCategory": "9c3727c1-5fdf-49a4-8693-de9f333677cd",
+   "status": "archived"
+  },
+  {
+   "_id": "6bcab1e9-0304-45d7-9397-bbddf7ba37a2",
+   "categories": [
+    "fa9133ba-948b-495c-b373-3ec620018b21"
+   ],
+   "category": null,
+   "name": "Tabouret de bar haut noir 78 cm avec piètement luge – Full Black",
+   "primaryCategory": "fa9133ba-948b-495c-b373-3ec620018b21",
+   "status": "archived"
+  },
+  {
+   "_id": "6bcf0a3c-57f0-4f07-b633-a97e88e697d5",
+   "categories": [
+    "c62e1ab8-80ae-44df-84a7-c5288e25aca5"
+   ],
+   "category": "c62e1ab8-80ae-44df-84a7-c5288e25aca5",
+   "name": "Fauteuil ergonomique EUROSIT avec appuie-tête réglable – Rouge",
+   "primaryCategory": "c62e1ab8-80ae-44df-84a7-c5288e25aca5",
+   "status": "archived"
+  },
+  {
+   "_id": "6d6ca15a-2265-40dd-9eaf-16b7e3d0e28c",
+   "categories": [
+    "ba651433-238f-4952-8d7f-e823c0e3b44e"
+   ],
+   "category": null,
+   "name": "Table ronde Steelcase Ø90 cm érable avec pied central aluminium",
+   "primaryCategory": "ba651433-238f-4952-8d7f-e823c0e3b44e",
+   "status": "archived"
+  },
+  {
+   "_id": "6e06e004-747d-42f1-8a92-f2872c6c3f58",
+   "categories": [
+    "e1e4b901-830b-4574-92cb-f3ae95d70913"
+   ],
+   "category": null,
+   "name": "Lot de 2 fauteuils My Flower PARRI rouge - Design italien",
+   "primaryCategory": "e1e4b901-830b-4574-92cb-f3ae95d70913",
+   "status": "archived"
+  },
+  {
+   "_id": "6e660115-ded7-4f40-ab7a-79e7dabc177b",
+   "categories": [
+    "a0d4f1aa-dbbd-42f2-afcd-cf2625192bd1"
+   ],
+   "category": null,
+   "name": "Bureau Haworth Épure 80x80 modulable juxtaposable – Pro",
+   "primaryCategory": "a0d4f1aa-dbbd-42f2-afcd-cf2625192bd1",
+   "status": "archived"
+  },
+  {
+   "_id": "7163a3e6-a480-451a-a2d0-3882f2421ded",
+   "categories": [
+    "9325318e-69e0-40cc-a4ab-c21b767b2565"
+   ],
+   "category": null,
+   "name": "Table de réunion pliante sur roulettes 160 x 80 cm avec plateau basculant",
+   "primaryCategory": "9325318e-69e0-40cc-a4ab-c21b767b2565",
+   "status": "archived"
+  },
+  {
+   "_id": "71b2e893-d19e-4afb-9fa3-d58766a2ac59",
+   "categories": [
+    "4b2028c0-38c2-4803-b9dc-4940f7186a5c"
+   ],
+   "category": "4b2028c0-38c2-4803-b9dc-4940f7186a5c",
+   "name": "Bureau individuel avec alcôve acoustique et fauteuil inclus",
+   "primaryCategory": "4b2028c0-38c2-4803-b9dc-4940f7186a5c",
+   "status": "archived"
+  },
+  {
+   "_id": "740d4187-8935-49d5-ab3f-e6eeb0b5f830",
+   "categories": [
+    "c62e1ab8-80ae-44df-84a7-c5288e25aca5"
+   ],
+   "category": null,
+   "name": "Fauteuil de bureau SITAG ergonomique – Siège professionnel ",
+   "primaryCategory": "c62e1ab8-80ae-44df-84a7-c5288e25aca5",
+   "status": "archived"
+  },
+  {
+   "_id": "74f92439-5e91-4c3a-9d0b-670436c7a3fe",
+   "categories": [
+    "a0d4f1aa-dbbd-42f2-afcd-cf2625192bd1"
+   ],
+   "category": "a0d4f1aa-dbbd-42f2-afcd-cf2625192bd1",
+   "name": "Bureau HUND 140 x 80 cm réglable en hauteur avec bloc 4 prises intégré",
+   "primaryCategory": "a0d4f1aa-dbbd-42f2-afcd-cf2625192bd1",
+   "status": "archived"
+  },
+  {
+   "_id": "771bf67e-3a42-45b9-a38f-d837662040dd",
+   "categories": [
+    "c62e1ab8-80ae-44df-84a7-c5288e25aca5"
+   ],
+   "category": null,
+   "name": "Fauteuil bureau ergonomique noir  SITAG – Accoudoirs réglables – Pro",
+   "primaryCategory": "c62e1ab8-80ae-44df-84a7-c5288e25aca5",
+   "status": "archived"
+  },
+  {
+   "_id": "7a04262d-e166-4e30-933a-090779350421",
+   "categories": [
+    "c62e1ab8-80ae-44df-84a7-c5288e25aca5"
+   ],
+   "category": "c62e1ab8-80ae-44df-84a7-c5288e25aca5",
+   "name": "Fauteuil de bureau ergonomique Orangebox Mesh avec accoudoirs 3D",
+   "primaryCategory": "c62e1ab8-80ae-44df-84a7-c5288e25aca5",
+   "status": "archived"
+  },
+  {
+   "_id": "7a4d6c2b-9791-4a9c-9aa7-1a4d92a8240f",
+   "categories": null,
+   "category": "4b2028c0-38c2-4803-b9dc-4940f7186a5c",
+   "name": "Bureau de direction professionnel 300 x 95 cm finition bois",
+   "primaryCategory": null,
+   "status": "archived"
+  },
+  {
+   "_id": "7cdd5198-7e29-4dd1-b633-c8043fca4396",
+   "categories": [
+    "fbe20b71-d764-4bc2-9ea4-de86c522f12d"
+   ],
+   "category": null,
+   "name": "Chaise visiteur à piètement luge en tissu turquoise rembourré",
+   "primaryCategory": "fbe20b71-d764-4bc2-9ea4-de86c522f12d",
+   "status": "archived"
+  },
+  {
+   "_id": "805b8a5c-2778-4200-ba1c-f4e6cc338e08",
+   "categories": [
+    "ba651433-238f-4952-8d7f-e823c0e3b44e"
+   ],
+   "category": null,
+   "name": "Table à manger ronde AIKIN travertin Ø130 cm – Bois de manguier",
+   "primaryCategory": "ba651433-238f-4952-8d7f-e823c0e3b44e",
+   "status": "archived"
+  },
+  {
+   "_id": "824b3dc8-d1d5-4b9d-bc3f-236945cb6901",
+   "categories": [
+    "e1e4b901-830b-4574-92cb-f3ae95d70913"
+   ],
+   "category": null,
+   "name": "Chaise d’accueil turquoise – Assise et dossier rembourrés",
+   "primaryCategory": "e1e4b901-830b-4574-92cb-f3ae95d70913",
+   "status": "archived"
+  },
+  {
+   "_id": "87b3d7d2-bb30-4dc1-a81d-3c67d46834bf",
+   "categories": [
+    "e1e4b901-830b-4574-92cb-f3ae95d70913"
+   ],
+   "category": null,
+   "name": "Chaise d’accueil à roulettes noire – Bureau et salle de réunion",
+   "primaryCategory": "e1e4b901-830b-4574-92cb-f3ae95d70913",
+   "status": "archived"
+  },
+  {
+   "_id": "88500c5f-55e8-4b96-a66d-0e18bc751d1c",
+   "categories": [
+    "458a3a85-b011-404c-82fc-1d3866d2edff"
+   ],
+   "category": "458a3a85-b011-404c-82fc-1d3866d2edff",
+   "name": "Cube Pixel Bene 36x40",
+   "primaryCategory": "458a3a85-b011-404c-82fc-1d3866d2edff",
+   "status": "archived"
+  },
+  {
+   "_id": "89947acb-9df1-43ba-89bf-92a9ffae7242",
+   "categories": [
+    "e1e4b901-830b-4574-92cb-f3ae95d70913"
+   ],
+   "category": null,
+   "name": "Chaise d’accueil Steelcase – Résille noire et piètement luge chromé",
+   "primaryCategory": "e1e4b901-830b-4574-92cb-f3ae95d70913",
+   "status": "archived"
+  },
+  {
+   "_id": "8a8b1287-d512-4b54-8813-27a8b7210cee",
+   "categories": [
+    "394f0eff-707e-4a0a-95ea-8bf457bf2540"
+   ],
+   "category": null,
+   "name": "Chaise de réunion pliantes sur roulettes en tissu noir",
+   "primaryCategory": "394f0eff-707e-4a0a-95ea-8bf457bf2540",
+   "status": "archived"
+  },
+  {
+   "_id": "8a8f4be0-0176-4129-8963-535baf49429e",
+   "categories": [
+    "9c3727c1-5fdf-49a4-8693-de9f333677cd"
+   ],
+   "category": null,
+   "name": "Table de réunion professionnelle 140 × 120 cm – 4 à 6 personnes",
+   "primaryCategory": "9c3727c1-5fdf-49a4-8693-de9f333677cd",
+   "status": "archived"
+  },
+  {
+   "_id": "8bafafa1-5e41-4652-9492-55c4c9046f78",
+   "categories": [
+    "c62e1ab8-80ae-44df-84a7-c5288e25aca5"
+   ],
+   "category": null,
+   "name": "Fauteuil de bureau ergonomique noir difesa – Dossier résille – Accoudoirs réglables",
+   "primaryCategory": "c62e1ab8-80ae-44df-84a7-c5288e25aca5",
+   "status": "archived"
+  },
+  {
+   "_id": "8fde6c76-9853-4cf8-b817-0d9c49afe8cc",
+   "categories": [
+    "c62e1ab8-80ae-44df-84a7-c5288e25aca5"
+   ],
+   "category": null,
+   "name": "Fauteuil de Bureau Ergonomique werndl avec Appui-Tête – Siège Professionnel Noir",
+   "primaryCategory": "c62e1ab8-80ae-44df-84a7-c5288e25aca5",
+   "status": "archived"
+  },
+  {
+   "_id": "90fe5302-9f07-456d-8f87-9383b36fca8c",
+   "categories": [
+    "000f3879-dd98-4075-99b0-26030d016d88"
+   ],
+   "category": "31fdeb43-6261-47ea-90a4-51de9bba3acd",
+   "name": "Ensemble d'accueil TESS rouge – Fauteuil 1 place + canapé 2 places",
+   "primaryCategory": "000f3879-dd98-4075-99b0-26030d016d88",
+   "status": "archived"
+  },
+  {
+   "_id": "9ac09935-9cdb-47d4-87a3-1303493cb36c",
+   "categories": null,
+   "category": "4b2028c0-38c2-4803-b9dc-4940f7186a5c",
+   "name": "Table de bureau professionnelle carrée 120 x 120 cm blanche",
+   "primaryCategory": null,
+   "status": "archived"
+  },
+  {
+   "_id": "9b83be35-52fc-4688-8978-65e0b4d3328c",
+   "categories": null,
+   "category": "a0d4f1aa-dbbd-42f2-afcd-cf2625192bd1",
+   "name": "Bureau droit 120x80 cm bois clair",
+   "primaryCategory": null,
+   "status": "archived"
+  },
+  {
+   "_id": "9eaf4048-786b-47d1-a895-388552b276f1",
+   "categories": [
+    "5381a346-b9e1-4027-b9c8-9dac02efed95"
+   ],
+   "category": null,
+   "name": "Bench Steelcase Migration 2 postes assis-debout électrique 140 x 160 cm",
+   "primaryCategory": "5381a346-b9e1-4027-b9c8-9dac02efed95",
+   "status": "archived"
+  },
+  {
+   "_id": "9f24fccf-9a20-46e8-a4d1-83302fde8108",
+   "categories": [
+    "5381a346-b9e1-4027-b9c8-9dac02efed95"
+   ],
+   "category": null,
+   "name": "Bench de bureau Buronomic 2 postes 160 × 160 cm – Open space professionnel",
+   "primaryCategory": "5381a346-b9e1-4027-b9c8-9dac02efed95",
+   "status": "archived"
+  },
+  {
+   "_id": "9f9461c4-62da-4109-a74f-c220ca85c191",
+   "categories": [
+    "category.pack-special-rentree"
+   ],
+   "category": null,
+   "name": "Packs special petit budget",
+   "primaryCategory": "category.pack-special-rentree",
+   "status": "archived"
+  },
+  {
+   "_id": "a06059ef-f118-4a2f-93ba-61b3247f2aed",
+   "categories": [
+    "d763f0d5-8b9b-46d2-af75-abae188d6304"
+   ],
+   "category": "9c3727c1-5fdf-49a4-8693-de9f333677cd",
+   "name": "Table de réunion ovale 150x90 cm",
+   "primaryCategory": "d763f0d5-8b9b-46d2-af75-abae188d6304",
+   "status": "archived"
+  },
+  {
+   "_id": "a1becacf-f930-4a03-a227-c6cee2a57f3b",
+   "categories": [
+    "31fdeb43-6261-47ea-90a4-51de9bba3acd"
+   ],
+   "category": null,
+   "name": "Fauteuil d’accueil scandinave en tissu avec pieds en bois plusieurs coloris",
+   "primaryCategory": "31fdeb43-6261-47ea-90a4-51de9bba3acd",
+   "status": "archived"
+  },
+  {
+   "_id": "a1f96311-17ea-4495-b034-32d94cd5a815",
+   "categories": [
+    "4784311d-1c69-4278-bf05-d20f18141a36"
+   ],
+   "category": null,
+   "name": "Chaise / Fauteuil Design ENRICO PELLIZZONI CUIR BLANC",
+   "primaryCategory": "4784311d-1c69-4278-bf05-d20f18141a36",
+   "status": "archived"
+  },
+  {
+   "_id": "a2bee614-fdaa-4cd4-ac9f-caabc2f7ff0e",
+   "categories": [
+    "bf8eded1-f422-42e5-8d73-bfd3f2202c40"
+   ],
+   "category": "bf8eded1-f422-42e5-8d73-bfd3f2202c40",
+   "name": "Armoire basse métal noire à rideau 80x73 cm",
+   "primaryCategory": "bf8eded1-f422-42e5-8d73-bfd3f2202c40",
+   "status": "archived"
+  },
+  {
+   "_id": "a516dfbd-ad61-489c-b1f3-9524010f2eb5",
+   "categories": null,
+   "category": "ba651433-238f-4952-8d7f-e823c0e3b44e",
+   "name": "Table de réunion ovale 200 x 110 cm – 8 à 10 places",
+   "primaryCategory": null,
+   "status": "archived"
+  },
+  {
+   "_id": "a6c7d367-d111-437c-b8ac-695bdc6b8360",
+   "categories": [
+    "c62e1ab8-80ae-44df-84a7-c5288e25aca5"
+   ],
+   "category": null,
+   "name": "Fauteuil Ergonomique SEDUS - Accoudoirs Réglables - Violet",
+   "primaryCategory": "c62e1ab8-80ae-44df-84a7-c5288e25aca5",
+   "status": "archived"
+  },
+  {
+   "_id": "b45eced9-89f8-47e3-8e29-8dc78a3b4e5c",
+   "categories": [
+    "bf8eded1-f422-42e5-8d73-bfd3f2202c40"
+   ],
+   "category": "bf8eded1-f422-42e5-8d73-bfd3f2202c40",
+   "name": "Armoire basse métallique à rideaux",
+   "primaryCategory": "bf8eded1-f422-42e5-8d73-bfd3f2202c40",
+   "status": "archived"
+  },
+  {
+   "_id": "b83a0b87-fa1d-4604-9adf-121ff8b225b2",
+   "categories": null,
+   "category": "a0d4f1aa-dbbd-42f2-afcd-cf2625192bd1",
+   "name": "Bureau Steelcase 140x70 Blanc Pieds Noirs – Reconditionné Pro ",
+   "primaryCategory": null,
+   "status": "archived"
+  },
+  {
+   "_id": "bbd03efa-4402-400b-a1b3-27ce079b24c0",
+   "categories": [
+    "23feb1d7-2b11-4bd1-b552-24d1608ab3a0"
+   ],
+   "category": "23feb1d7-2b11-4bd1-b552-24d1608ab3a0",
+   "name": "Chaise de formation Steelcase Urban sur roulettes avec tablette écritoire",
+   "primaryCategory": "23feb1d7-2b11-4bd1-b552-24d1608ab3a0",
+   "status": "archived"
+  },
+  {
+   "_id": "be2b3aed-bb4c-42aa-a959-cb8811a2d632",
+   "categories": null,
+   "category": "a0d4f1aa-dbbd-42f2-afcd-cf2625192bd1",
+   "name": "Bureau Steelcase 160 x 80 cm Blanc Laqué avec Passe-Câbles et Pieds Aluminium",
+   "primaryCategory": null,
+   "status": "archived"
+  },
+  {
+   "_id": "bf74bd70-52ae-4388-8b2e-1e73e4bee995",
+   "categories": [
+    "e1e4b901-830b-4574-92cb-f3ae95d70913"
+   ],
+   "category": null,
+   "name": "Fauteuil visiteur / réunion de marque ZUCO",
+   "primaryCategory": "e1e4b901-830b-4574-92cb-f3ae95d70913",
+   "status": "archived"
+  },
+  {
+   "_id": "bfaef639-c26e-4993-a8b0-41d2c42df44b",
+   "categories": [
+    "000f3879-dd98-4075-99b0-26030d016d88"
+   ],
+   "category": "31fdeb43-6261-47ea-90a4-51de9bba3acd",
+   "name": "Canapé d'accueil TESS 2 places rouge",
+   "primaryCategory": "000f3879-dd98-4075-99b0-26030d016d88",
+   "status": "archived"
+  },
+  {
+   "_id": "c331d193-7622-4839-9a43-0ba5b67984de",
+   "categories": [
+    "4b2028c0-38c2-4803-b9dc-4940f7186a5c"
+   ],
+   "category": null,
+   "name": "Bench de bureau Buronomic 2 postes 160 x 160 cm avec cloison centrale",
+   "primaryCategory": "4b2028c0-38c2-4803-b9dc-4940f7186a5c",
+   "status": "archived"
+  },
+  {
+   "_id": "c3841438-9880-49a8-ad7b-cb56376a01fd",
+   "categories": [
+    "db704810-cdd3-44cc-96a2-20a93fd3e1f2"
+   ],
+   "category": null,
+   "name": "Bureau assis-debout électrique 160 × 80 cm blanc – Hauteur réglable motorisée",
+   "primaryCategory": "db704810-cdd3-44cc-96a2-20a93fd3e1f2",
+   "status": "archived"
+  },
+  {
+   "_id": "c48b018c-0cf5-4afb-9a92-bd7e981414a0",
+   "categories": [
+    "c62e1ab8-80ae-44df-84a7-c5288e25aca5"
+   ],
+   "category": null,
+   "name": "Fauteuil de Bureau Ergonomique Noir avec Appuie-Tête – Dossier Haut",
+   "primaryCategory": "c62e1ab8-80ae-44df-84a7-c5288e25aca5",
+   "status": "archived"
+  },
+  {
+   "_id": "c50d45d8-be0c-414f-8d95-073fe2a58631",
+   "categories": [
+    "e9e15a4a-727a-430a-8e7a-6ab96aa29c27"
+   ],
+   "category": null,
+   "name": "Porte-manteau sur pied noir – Mobilier professionnel",
+   "primaryCategory": "e9e15a4a-727a-430a-8e7a-6ab96aa29c27",
+   "status": "archived"
+  },
+  {
+   "_id": "c645e908-8337-45a5-b5d3-d4ce05e52fd4",
+   "categories": null,
+   "category": "a0d4f1aa-dbbd-42f2-afcd-cf2625192bd1",
+   "name": "Bureau pro d'occasion 120x60 pieds réglables",
+   "primaryCategory": null,
+   "status": "archived"
+  },
+  {
+   "_id": "c7b124bc-6d94-49bc-8176-b2a7a408619e",
+   "categories": [
+    "e1e4b901-830b-4574-92cb-f3ae95d70913"
+   ],
+   "category": "e1e4b901-830b-4574-92cb-f3ae95d70913",
+   "name": "Chaise d'accueil avec accoudoirs bleu/gris",
+   "primaryCategory": "e1e4b901-830b-4574-92cb-f3ae95d70913",
+   "status": "archived"
+  },
+  {
+   "_id": "c92bb7ee-a521-403d-a4a2-29e7be274e51",
+   "categories": [
+    "e1e4b901-830b-4574-92cb-f3ae95d70913"
+   ],
+   "category": null,
+   "name": "Chaise visiteur professionnelle noire avec dossier mesh et accoudoirs",
+   "primaryCategory": "e1e4b901-830b-4574-92cb-f3ae95d70913",
+   "status": "archived"
+  },
+  {
+   "_id": "cf40b4a8-8429-40b8-a70d-065b4884a518",
+   "categories": [
+    "67e17fab-2e83-4614-b42f-b3ad4ff65053",
+    "6787c56e-06d4-42a8-a186-c8bfa5fb9aa6"
+   ],
+   "category": null,
+   "name": "Séparations acoustiques 200 cm x80 cm",
+   "primaryCategory": "6787c56e-06d4-42a8-a186-c8bfa5fb9aa6",
+   "status": "archived"
+  },
+  {
+   "_id": "d00ee6db-f2d9-44f4-8f6e-46ef476c5e8c",
+   "categories": [
+    "a0d4f1aa-dbbd-42f2-afcd-cf2625192bd1"
+   ],
+   "category": null,
+   "name": "Bureau Steelcase 160 x 80 cm blanc avec piètement métallique blanc",
+   "primaryCategory": "a0d4f1aa-dbbd-42f2-afcd-cf2625192bd1",
+   "status": "archived"
+  },
+  {
+   "_id": "d28aa0d4-0089-4082-9471-2aae01dd1418",
+   "categories": [
+    "394f0eff-707e-4a0a-95ea-8bf457bf2540"
+   ],
+   "category": null,
+   "name": "Chaise de réunion et formation sur roulettes – Assise violette",
+   "primaryCategory": "394f0eff-707e-4a0a-95ea-8bf457bf2540",
+   "status": "archived"
+  },
+  {
+   "_id": "d61d2e64-4fed-44c1-aa41-de28f4605c67",
+   "categories": [
+    "a0d4f1aa-dbbd-42f2-afcd-cf2625192bd1"
+   ],
+   "category": "a0d4f1aa-dbbd-42f2-afcd-cf2625192bd1",
+   "name": "Bureau professionnel droit 160 x 80 cm Bois clair avec piètement métal",
+   "primaryCategory": "a0d4f1aa-dbbd-42f2-afcd-cf2625192bd1",
+   "status": "archived"
+  },
+  {
+   "_id": "d7b08831-1c69-4c80-97ff-88ce826b92da",
+   "categories": [
+    "c62e1ab8-80ae-44df-84a7-c5288e25aca5"
+   ],
+   "category": "c62e1ab8-80ae-44df-84a7-c5288e25aca5",
+   "name": "Fauteuil de bureau ergonomique Giroflex rouge et noir",
+   "primaryCategory": "c62e1ab8-80ae-44df-84a7-c5288e25aca5",
+   "status": "archived"
+  },
+  {
+   "_id": "d80e67ab-bcbd-4ce6-af8f-309cc71e7dcb",
+   "categories": [
+    "c62e1ab8-80ae-44df-84a7-c5288e25aca5"
+   ],
+   "category": null,
+   "name": "Fauteuil de bureau ergonomique – Dossier résille – 60 € TTC",
+   "primaryCategory": "c62e1ab8-80ae-44df-84a7-c5288e25aca5",
+   "status": "archived"
+  },
+  {
+   "_id": "d9ac4405-998e-4f79-b4c7-389aa4a75e51",
+   "categories": [
+    "fa9133ba-948b-495c-b373-3ec620018b21"
+   ],
+   "category": null,
+   "name": "Tabouret de bar haut coque blanche avec piètement noir – Hauteur d'assise 78 cm",
+   "primaryCategory": "fa9133ba-948b-495c-b373-3ec620018b21",
+   "status": "archived"
+  },
+  {
+   "_id": "d9df14f4-3bc8-44d2-94f8-869c7798e23f",
+   "categories": [
+    "7e51bd21-fd32-4c09-91f3-18c06c7596d8"
+   ],
+   "category": "7e51bd21-fd32-4c09-91f3-18c06c7596d8",
+   "name": "Armoire de bureau blanche 160 x 80 cm à 2 portes",
+   "primaryCategory": null,
+   "status": "archived"
+  },
+  {
+   "_id": "ddfa66e0-77f5-4db2-8fcb-5492318f503a",
+   "categories": [
+    "4784311d-1c69-4278-bf05-d20f18141a36"
+   ],
+   "category": null,
+   "name": "Fauteuil d’accueil pivotant turquoise en tissu bouclette – Mobilier professionnel",
+   "primaryCategory": "4784311d-1c69-4278-bf05-d20f18141a36",
+   "status": "archived"
+  },
+  {
+   "_id": "df29e373-3144-4ad8-b274-dd91e915281f",
+   "categories": null,
+   "category": "a0d4f1aa-dbbd-42f2-afcd-cf2625192bd1",
+   "name": "Bureau 140x70 Blanc Pieds Alu – Trappe Câbles Intégrée – Pro Reconditionné ✅",
+   "primaryCategory": null,
+   "status": "archived"
+  },
+  {
+   "_id": "dfbeae8b-5b40-470a-8997-51020827bf5e",
+   "categories": [
+    "fa9133ba-948b-495c-b373-3ec620018b21"
+   ],
+   "category": null,
+   "name": "Tabouret haut MATÉRIA FSC® 65 cm en tissu – Mobilier professionnel",
+   "primaryCategory": "fa9133ba-948b-495c-b373-3ec620018b21",
+   "status": "archived"
+  },
+  {
+   "_id": "e2ea14c3-1df3-489c-8dc5-fd11a76194db",
+   "categories": [
+    "e1e4b901-830b-4574-92cb-f3ae95d70913"
+   ],
+   "category": null,
+   "name": "Chaise d’accueil Züco – Assise bleue, dossier résille et piètement chromé",
+   "primaryCategory": "e1e4b901-830b-4574-92cb-f3ae95d70913",
+   "status": "archived"
+  },
+  {
+   "_id": "e6217dec-d89f-4728-b280-885dd3480e91",
+   "categories": [
+    "31fdeb43-6261-47ea-90a4-51de9bba3acd"
+   ],
+   "category": "31fdeb43-6261-47ea-90a4-51de9bba3acd",
+   "name": "Fauteuil d'accueil TESS 1 place rouge ",
+   "primaryCategory": "31fdeb43-6261-47ea-90a4-51de9bba3acd",
+   "status": "archived"
+  },
+  {
+   "_id": "e9d33b38-07ae-4004-b5c0-07e6f906b5cd",
+   "categories": [
+    "e1e4b901-830b-4574-92cb-f3ae95d70913"
+   ],
+   "category": null,
+   "name": "Chaise de bureau Steelcase sur roulettes avec dossier mesh vert anis",
+   "primaryCategory": "e1e4b901-830b-4574-92cb-f3ae95d70913",
+   "status": "archived"
+  },
+  {
+   "_id": "eb11e019-b8c5-4dda-82f9-0077bc152e22",
+   "categories": [
+    "e1e4b901-830b-4574-92cb-f3ae95d70913"
+   ],
+   "category": "e1e4b901-830b-4574-92cb-f3ae95d70913",
+   "name": "Fauteuil d'accueil pied luge jaune/noir",
+   "primaryCategory": "e1e4b901-830b-4574-92cb-f3ae95d70913",
+   "status": "archived"
+  },
+  {
+   "_id": "ed0d3ea4-1df3-49b4-8b63-1bb5c471bc2e",
+   "categories": [
+    "c62e1ab8-80ae-44df-84a7-c5288e25aca5"
+   ],
+   "category": null,
+   "name": "Fauteuil de bureau ergonomique noir intersthul – Dossier résille – Siège professionnel",
+   "primaryCategory": "c62e1ab8-80ae-44df-84a7-c5288e25aca5",
+   "status": "archived"
+  },
+  {
+   "_id": "ef4bf4bf-0e29-499e-a837-7b8c55e7c8f6",
+   "categories": [
+    "458a3a85-b011-404c-82fc-1d3866d2edff"
+   ],
+   "category": null,
+   "name": "Caisson de bureau 2 tiroirs blanc et bois Zébrano avec serrure",
+   "primaryCategory": "458a3a85-b011-404c-82fc-1d3866d2edff",
+   "status": "archived"
+  },
+  {
+   "_id": "f37857e5-c44b-4f1e-bb54-ad59943a84eb",
+   "categories": [
+    "c62e1ab8-80ae-44df-84a7-c5288e25aca5"
+   ],
+   "category": null,
+   "name": "Fauteuil de Bureau Ergonomique Majencia Bleu – Dossier Résille Noir",
+   "primaryCategory": "c62e1ab8-80ae-44df-84a7-c5288e25aca5",
+   "status": "archived"
+  },
+  {
+   "_id": "f3836bdf-de9d-4b43-9046-9b2e6e69741d",
+   "categories": [
+    "9c3727c1-5fdf-49a4-8693-de9f333677cd"
+   ],
+   "category": null,
+   "name": "Table de bureau professionnelle carrée 120 × 120 cm – Plateau blanc",
+   "primaryCategory": "9c3727c1-5fdf-49a4-8693-de9f333677cd",
+   "status": "archived"
+  },
+  {
+   "_id": "fea23637-993d-425f-a417-fa98aae9e3e8",
+   "categories": [
+    "c62e1ab8-80ae-44df-84a7-c5288e25aca5"
+   ],
+   "category": "c62e1ab8-80ae-44df-84a7-c5288e25aca5",
+   "name": "Fauteuil de bureau ergonomique Add Form Alto violet en résille",
+   "primaryCategory": "c62e1ab8-80ae-44df-84a7-c5288e25aca5",
+   "status": "archived"
+  },
+  {
+   "_id": "product.pack-rentree-modele-1",
+   "categories": [
+    "category.pack-special-rentree"
+   ],
+   "category": null,
+   "name": "Pack spécial rentrée — bureau 160 / 80 + Fauteuil ergonomique Sedus  + caisson",
+   "primaryCategory": "category.pack-special-rentree",
+   "status": "archived"
+  }
+ ],
+ "guidesDetaches": [
+  {
+   "_id": "3f6fb321-4187-457b-b973-8b48c50c40de",
+   "_type": "guideArticle",
+   "primaryProductCategory": "c62e1ab8-80ae-44df-84a7-c5288e25aca5",
+   "relatedProductCategories": null,
+   "titre": "Quel fauteuil de bureau ergonomique choisir pour le mal de dos ?"
+  },
+  {
+   "_id": "XTfypwXP2vWsPK3lyH46xc",
+   "_type": "guideCluster",
+   "primaryProductCategory": null,
+   "relatedProductCategories": [
+    "4b2028c0-38c2-4803-b9dc-4940f7186a5c"
+   ],
+   "titre": "Ergonomie & bien-être au bureau"
+  },
+  {
+   "_id": "XTfypwXP2vWsPK3lyH478f",
+   "_type": "guideCluster",
+   "primaryProductCategory": null,
+   "relatedProductCategories": [
+    "4b2028c0-38c2-4803-b9dc-4940f7186a5c"
+   ],
+   "titre": "Marques & modèles de mobilier pro"
+  },
+  {
+   "_id": "XTfypwXP2vWsPK3lyH47Lv",
+   "_type": "guideArticle",
+   "primaryProductCategory": "c62e1ab8-80ae-44df-84a7-c5288e25aca5",
+   "relatedProductCategories": null,
+   "titre": "Mal de dos au bureau : les 7 vraies causes et les solutions qui marchent"
+  },
+  {
+   "_id": "drafts.XTfypwXP2vWsPK3lyH47Lv",
+   "_type": "guideArticle",
+   "primaryProductCategory": "c62e1ab8-80ae-44df-84a7-c5288e25aca5",
+   "relatedProductCategories": null,
+   "titre": "Mal de dos au bureau : les 7 vraies causes et les solutions qui marchent"
+  },
+  {
+   "_id": "iYsNT5uw0udeBNFcbAEJnE",
+   "_type": "guideArticle",
+   "primaryProductCategory": "c62e1ab8-80ae-44df-84a7-c5288e25aca5",
+   "relatedProductCategories": null,
+   "titre": "Chaise gaming ou chaise ergonomique : quelle différence pour travailler ?"
+  }
+ ]
+}

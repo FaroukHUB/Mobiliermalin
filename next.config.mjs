@@ -84,8 +84,10 @@ const nextConfig = {
       // est la source de vérité Sanity (utilisé par les 8 pages ville
       // via CATEGORY_SLUG). Le slug long `bureaux-individuels` était
       // un fallback statique historique.
-      // Rayons de l'ancien catalogue bureau : ils existent encore dans
-      // Sanity mais sans produit, donc sans page. On renvoie au catalogue.
+      // Rayons de l'ancien catalogue bureau, supprimés de Sanity le
+      // 01/12/2026 (sauvegarde : sauvegardes/rayons-bureau-supprimes-2026-12-01.json).
+      // Ils ont été indexés : on les renvoie au catalogue plutôt que
+      // de laisser 35 pages en 404.
       { source: '/categorie/bureaux-individuels', destination: '/boutique', permanent: true },
       { source: '/categorie/fauteuils-ergonomiques', destination: '/boutique', permanent: true },
       { source: '/categorie/armoires-rangements', destination: '/boutique', permanent: true },
@@ -94,6 +96,39 @@ const nextConfig = {
       { source: '/categorie/tables-de-reunion', destination: '/boutique', permanent: true },
       { source: '/categorie/espaces-detente', destination: '/boutique', permanent: true },
       { source: '/categorie/caissons', destination: '/boutique', permanent: true },
+      { source: '/categorie/accessoires', destination: '/boutique', permanent: true },
+      { source: '/categorie/armoires-basse', destination: '/boutique', permanent: true },
+      { source: '/categorie/armoires-haute', destination: '/boutique', permanent: true },
+      { source: '/categorie/assise', destination: '/boutique', permanent: true },
+      { source: '/categorie/bench', destination: '/boutique', permanent: true },
+      { source: '/categorie/broyeurs-a-papiers', destination: '/boutique', permanent: true },
+      { source: '/categorie/bureau', destination: '/boutique', permanent: true },
+      { source: '/categorie/bureau-angle', destination: '/boutique', permanent: true },
+      { source: '/categorie/bureau-droit', destination: '/boutique', permanent: true },
+      { source: '/categorie/bureaux-assis-debout', destination: '/boutique', permanent: true },
+      { source: '/categorie/cabine-phonique', destination: '/boutique', permanent: true },
+      { source: '/categorie/caissons-de-bureaux', destination: '/boutique', permanent: true },
+      { source: '/categorie/chaises-accueils', destination: '/boutique', permanent: true },
+      { source: '/categorie/chaises-de-reunions', destination: '/boutique', permanent: true },
+      { source: '/categorie/chaises-design', destination: '/boutique', permanent: true },
+      { source: '/categorie/chaises-pliantes', destination: '/boutique', permanent: true },
+      { source: '/categorie/cloison-acoustique', destination: '/boutique', permanent: true },
+      { source: '/categorie/cloison-amovible', destination: '/boutique', permanent: true },
+      { source: '/categorie/convivialite', destination: '/boutique', permanent: true },
+      { source: '/categorie/corbeilles-a-papiers', destination: '/boutique', permanent: true },
+      { source: '/categorie/espace-attente', destination: '/boutique', permanent: true },
+      { source: '/categorie/fauteuil-lounge', destination: '/boutique', permanent: true },
+      { source: '/categorie/lampes-de-bureaux', destination: '/boutique', permanent: true },
+      { source: '/categorie/pack-special-rentree', destination: '/boutique', permanent: true },
+      { source: '/categorie/porte-manteaux', destination: '/boutique', permanent: true },
+      { source: '/categorie/pouf', destination: '/boutique', permanent: true },
+      { source: '/categorie/rangements', destination: '/boutique', permanent: true },
+      { source: '/categorie/reunion', destination: '/boutique', permanent: true },
+      { source: '/categorie/table', destination: '/boutique', permanent: true },
+      { source: '/categorie/table-pliante', destination: '/boutique', permanent: true },
+      { source: '/categorie/table-reunion', destination: '/boutique', permanent: true },
+      { source: '/categorie/tabouret', destination: '/boutique', permanent: true },
+      { source: '/categorie/vestiaire', destination: '/boutique', permanent: true },
     ]
   },
   // Sécurité + signal SEO : HSTS force https sur tous les liens
