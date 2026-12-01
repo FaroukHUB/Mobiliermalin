@@ -84,12 +84,6 @@ export type SanityCategory = {
   }>
   commonMistakes?: Array<{ mistake: string; solution?: string }>
   faq?: Array<{ question: string; answer: string }>
-  relatedGuideClusters?: Array<{
-    _id: string
-    name: string
-    slug: { current: string }
-    tagline?: string
-  }>
 }
 
 export type SanityProduct = {
@@ -511,7 +505,6 @@ export async function getCategoryBySlugSanity(slug: string): Promise<SanityCateg
       _id, name, slug, description, image, variants, order,
       heroImage, pillarIntro, keyAdvantages, buyingGuide,
       comparisonRows, commonMistakes, faq,
-      "relatedGuideClusters": relatedGuideClusters[]->{ _id, name, slug, tagline },
       googleProductCategoryId, googleProductCategoryPath,
       parent->{_id, name, slug},
       "children": *[_type == "category" && parent._ref == ^._id] | order(order asc, name asc) {

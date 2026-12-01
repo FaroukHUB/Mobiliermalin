@@ -524,40 +524,6 @@ export default async function CategoryPage({
       )}
 
 
-      {/* Cocon éditorial : clusters de guides liés à cette catégorie */}
-      {sanityCat?.relatedGuideClusters && sanityCat.relatedGuideClusters.length > 0 && (
-        <section className="container py-14 md:py-20 max-w-5xl">
-          <div className="text-center mb-10">
-            <p className="eyebrow">Approfondir</p>
-            <h2 className="text-h1 font-serif mt-3">Nos guides sur le sujet</h2>
-            <div className="gold-divider mx-auto mt-6" />
-          </div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {sanityCat.relatedGuideClusters.map((c) => (
-              <Link
-                key={c._id}
-                href={`/guides/${c.slug.current}`}
-                className="group block bg-ivory border border-line hover:border-gold p-5 transition-colors"
-              >
-                <p className="eyebrow text-gold-dark">Cluster</p>
-                <h3 className="font-serif text-lg text-ink mt-2 group-hover:text-gold-dark transition-colors">
-                  {c.name}
-                </h3>
-                {c.tagline && (
-                  <p className="mt-2 text-sm text-ink-soft leading-relaxed line-clamp-2">
-                    {c.tagline}
-                  </p>
-                )}
-                <span className="mt-3 inline-flex items-center gap-1 text-xs uppercase tracking-widest text-gold-dark font-medium">
-                  Voir les guides
-                  <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-1" strokeWidth={1.5} />
-                </span>
-              </Link>
-            ))}
-          </div>
-        </section>
-      )}
-
       {/* FAQ — priorité : (1) Sanity pilier, (2) statique riche, (3) fallback générique */}
       {sanityCat?.faq && sanityCat.faq.length > 0 ? (
         <section className="container py-16 md:py-20 max-w-3xl">

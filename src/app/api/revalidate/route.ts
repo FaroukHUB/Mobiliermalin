@@ -22,8 +22,8 @@ import { NextResponse, type NextRequest } from 'next/server'
  */
 
 // Les trois familles de requêtes du site portent ces étiquettes (voir
-// safeFetch dans src/lib/sanity.ts, sanity-blog.ts et sanity-guides.ts).
-const TAGS = ['sanity-products', 'sanity-blog', 'sanity-guides']
+// safeFetch dans src/lib/sanity.ts).
+const TAGS = ['sanity-products']
 
 export async function POST(req: NextRequest) {
   const expected = process.env.SANITY_REVALIDATE_SECRET

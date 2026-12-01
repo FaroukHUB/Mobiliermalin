@@ -184,16 +184,6 @@ export const category = {
       description:
         '5-10 questions/réponses SPÉCIFIQUES à cette catégorie. Émises en FAQPage schema UNIQUEMENT si visibles dans l\'UI. Ne pas réutiliser les FAQ produit.',
     },
-    {
-      name: 'relatedGuideClusters',
-      title: 'Clusters de guides liés',
-      type: 'array',
-      group: 'pillar',
-      of: [{ type: 'reference', to: [{ type: 'guideCluster' }] }],
-      validation: (R: Rule) => R.max(3),
-      description:
-        'Jusqu\'à 3 clusters éditoriaux à mettre en avant sur cette catégorie (ex: pour "Fauteuils ergonomiques" → cluster "Ergonomie" et "Marques & modèles"). Renforce le cocon.',
-    },
 
     // ─── Google Merchant Center ───
     {

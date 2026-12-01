@@ -6,8 +6,6 @@ import { heroSlide } from './heroSlide'
 import { quote } from './quote'
 import { order } from './order'
 import { blogPost } from './blogPost'
-import { guideCluster } from './guideCluster'
-import { guideArticle } from './guideArticle'
 import { contactMessage } from './contactMessage'
 import { sale } from './sale'
 import { expense } from './expense'
@@ -21,8 +19,6 @@ export const schemaTypes: SchemaTypeDefinition[] = [
   quote as unknown as SchemaTypeDefinition,
   order as unknown as SchemaTypeDefinition,
   blogPost as unknown as SchemaTypeDefinition,
-  guideCluster as unknown as SchemaTypeDefinition,
-  guideArticle as unknown as SchemaTypeDefinition,
   contactMessage as unknown as SchemaTypeDefinition,
   sale as unknown as SchemaTypeDefinition,
   expense as unknown as SchemaTypeDefinition,
