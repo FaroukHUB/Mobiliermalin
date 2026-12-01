@@ -1,0 +1,38 @@
+{
+ "date": "2026-12-01",
+ "raison": "Blog de l'activite mobilier de bureau. Un nouveau blog le remplacera.",
+ "documents": [
+  {
+   "_createdAt": "2026-07-04T10:59:58Z",
+   "_id": "drafts.bab5e512-aefe-4ebd-b83e-1a040ef0fdfc",
+   "_rev": "0901562c-e045-4ab7-975e-41f71ade1e69",
+   "_type": "blogPost",
+   "_updatedAt": "2026-07-04T10:59:58Z",
+   "author": "Équipe Mobilier Malin",
+   "body": [
+    {
+     "_key": "124d957c0ed7",
+     "_type": "block",
+     "children": [
+      {
+       "_key": "5985cd43c332",
+       "_type": "span",
+       "marks": [
+        "code"
+       ],
+       "text": ""
+      }
+     ],
+     "markDefs": [],
+     "style": "normal"
+    }
+   ],
+   "featured": false,
+   "publishedAt": "2026-07-04T10:59:20.542Z",
+   "seo": {
+    "noIndex": false
+   },
+   "status": "draft"
+  }
+ ]
+}

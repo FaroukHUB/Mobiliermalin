@@ -43,8 +43,6 @@ type Counts = {
   ordersToPrepare: number
   ordersReady: number
   ordersFulfilled: number
-  blogPublished: number
-  blogDrafts: number
   quotesPending: number
   categories: number
   heroSlides: number
@@ -105,8 +103,6 @@ const COUNTS_QUERY = `{
   "ordersToPrepare":   count(*[_type == "order" && status == "paid"]),
   "ordersReady":       count(*[_type == "order" && status == "ready"]),
   "ordersFulfilled":   count(*[_type == "order" && status == "fulfilled"]),
-  "blogPublished":     count(*[_type == "blogPost" && status == "published"]),
-  "blogDrafts":        count(*[_type == "blogPost" && status == "draft"]),
   "quotesPending":     count(*[_type == "quote" && status == "pending"]),
   "categories":        count(*[_type == "category"]),
   "heroSlides":        count(*[_type == "heroSlide"]),
@@ -151,10 +147,6 @@ const RECENT_PRODUCTS_QUERY = `*[_type == "product"] | order(_updatedAt desc)[0.
   _id, _type, _updatedAt, name, status
 }`
 
-const RECENT_BLOG_QUERY = `*[_type == "blogPost"] | order(_updatedAt desc)[0...3] {
-  _id, _type, _updatedAt, title, status
-}`
-
 // ─── Astuces SEO rotatives ─────────────────────────────────────
 const SEO_TIPS: { title: string; body: string }[] = [
   {
@@ -163,19 +155,15 @@ const SEO_TIPS: { title: string; body: string }[] = [
   },
   {
     title: 'Alt-text des images',
-    body: 'Toujours remplir le champ "texte alternatif" des images — c\'est ce que Google lit pour comprendre ce qu\'il y a dessus. Ex : "Fauteuil Steelcase Leap V2 turquoise dans notre atelier".',
-  },
-  {
-    title: 'Publier régulièrement',
-    body: 'Un site avec 1 article de blog / 2 semaines est 3× plus crawlé qu\'un site statique. La régularité compte plus que la longueur.',
+    body: 'Toujours remplir le champ "texte alternatif" des images — c\'est ce que Google lit pour comprendre ce qu\'il y a dessus. Ex : "Canapé d\'angle LISA en velours beige, angle gauche".',
   },
   {
     title: 'Mise en avant sur la home',
-    body: 'Sur un article de blog, cocher "Mettre en avant sur la home" le fait apparaître dans la section "Nos conseils" en page d\'accueil.',
+    body: 'Sur une fiche produit, cocher « Coup de cœur » la fait apparaître dans la sélection de la page d\'accueil.',
   },
   {
-    title: 'Date de publication future',
-    body: 'Vous pouvez rédiger un article à l\'avance et le programmer : entrez une date de publication future, l\'article restera invisible jusqu\'à cette date.',
+    title: 'Chaque déclinaison a son prix',
+    body: 'Le prix affiché au catalogue est celui de la version la moins chère. Vérifiez que chaque variante porte bien son propre prix, sinon le client découvre un écart au panier.',
   },
   {
     title: 'Meta description',
@@ -535,7 +523,6 @@ export function Dashboard() {
   const [counts, setCounts] = useState<Counts | null>(null)
   const [recentOrders, setRecentOrders] = useState<RecentDoc[]>([])
   const [recentProducts, setRecentProducts] = useState<RecentDoc[]>([])
-  const [recentBlog, setRecentBlog] = useState<RecentDoc[]>([])
   const [recentContacts, setRecentContacts] = useState<RecentDoc[]>([])
   const [revOrders, setRevOrders] = useState<RevenueOrder[]>([])
   const [revQuotes, setRevQuotes] = useState<RevenueQuote[]>([])
@@ -550,17 +537,15 @@ export function Dashboard() {
       client.fetch<Counts>(COUNTS_QUERY),
       client.fetch<RecentDoc[]>(RECENT_ORDERS_QUERY),
       client.fetch<RecentDoc[]>(RECENT_PRODUCTS_QUERY),
-      client.fetch<RecentDoc[]>(RECENT_BLOG_QUERY),
       client.fetch<RecentDoc[]>(RECENT_CONTACTS_QUERY),
       client.fetch<RevenueOrder[]>(REVENUE_ORDERS_QUERY),
       client.fetch<RevenueQuote[]>(REVENUE_QUOTES_QUERY),
     ])
-      .then(([c, orders, products, blog, contacts, revO, revQ]) => {
+      .then(([c, orders, products, contacts, revO, revQ]) => {
         if (cancelled) return
         setCounts(c)
         setRecentOrders(orders)
         setRecentProducts(products)
-        setRecentBlog(blog)
         setRecentContacts(contacts)
         setRevOrders(revO)
         setRevQuotes(revQ)
@@ -869,16 +854,6 @@ export function Dashboard() {
                   }
                 />
                 <KpiCard
-                  icon="📰"
-                  label="Articles publiés"
-                  value={counts?.blogPublished ?? 0}
-                  sub={
-                    counts && counts.blogDrafts > 0
-                      ? `${counts.blogDrafts} brouillon${counts.blogDrafts > 1 ? 's' : ''}`
-                      : 'Aucun brouillon'
-                  }
-                />
-                <KpiCard
                   icon="📋"
                   label="Devis à traiter"
                   value={counts?.quotesPending ?? 0}
@@ -975,11 +950,6 @@ export function Dashboard() {
                 Actions rapides
               </Heading>
               <Grid columns={[1, 2, 4]} gap={3}>
-                <QuickAction
-                  icon="📰"
-                  label="Nouvel article blog"
-                  onClick={() => createDoc('blogPost')}
-                />
                 <QuickAction
                   icon="🪑"
                   label="Nouveau produit"
@@ -1079,36 +1049,6 @@ export function Dashboard() {
                 </Stack>
               </Card>
 
-              {/* Derniers articles blog */}
-              <Card padding={4} radius={2} shadow={1} tone="default">
-                <Stack space={3}>
-                  <Heading size={1}>Derniers articles blog</Heading>
-                  {recentBlog.length === 0 ? (
-                    <Stack space={3}>
-                      <Text size={1} muted>
-                        Aucun article publié pour l&apos;instant.
-                      </Text>
-                      <Button
-                        text="Créer le premier article"
-                        tone="primary"
-                        mode="ghost"
-                        onClick={() => createDoc('blogPost')}
-                      />
-                    </Stack>
-                  ) : (
-                    <Stack space={0}>
-                      {recentBlog.map((doc) => (
-                        <RecentItem
-                          key={doc._id}
-                          doc={doc}
-                          labelKey="title"
-                          onClick={() => openDoc(doc._id, 'blogPost')}
-                        />
-                      ))}
-                    </Stack>
-                  )}
-                </Stack>
-              </Card>
             </Grid>
 
             {/* ─── ASTUCE SEO ─── */}

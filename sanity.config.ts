@@ -26,7 +26,6 @@ import { SalesTableView, ExpensesTableView } from './sanity/dashboard/LedgerTabl
 import {
   ProductGridView,
   CategoryGridView,
-  BlogGridView,
 } from './sanity/dashboard/MediaGrid'
 import { NouveauDevisLink } from './sanity/dashboard/NouveauDevisLink'
 import { NouvelleFactureLink } from './sanity/dashboard/NouvelleFactureLink'
@@ -269,65 +268,6 @@ export default defineConfig({
                       .title('Toutes les catégories (vue liste)')
                       .child(
                         S.documentTypeList('category').title('Toutes les catégories'),
-                      ),
-                  ]),
-              ),
-            S.divider(),
-            // Blog — articles éditoriaux (guides, comparatifs, actu)
-            S.listItem()
-              .title('Blog')
-              .icon(() => '📰')
-              .child(
-                S.list()
-                  .title('Blog — articles')
-                  .items([
-                    S.listItem()
-                      .id('blogGrid')
-                      .title('🖼️ Vue galerie (avec images)')
-                      .child(
-                        S.component(BlogGridView)
-                          .id('blogGrid')
-                          .title('Galerie articles blog'),
-                      ),
-                    S.divider(),
-                    S.listItem()
-                      .title('✅ Articles publiés')
-                      .child(
-                        S.documentList()
-                          .title('Publiés')
-                          .filter('_type == "blogPost" && status == "published"')
-                          .defaultOrdering([{ field: 'publishedAt', direction: 'desc' }]),
-                      ),
-                    S.listItem()
-                      .title('📝 Brouillons')
-                      .child(
-                        S.documentList()
-                          .title('Brouillons')
-                          .filter('_type == "blogPost" && status == "draft"')
-                          .defaultOrdering([{ field: '_updatedAt', direction: 'desc' }]),
-                      ),
-                    S.listItem()
-                      .title('⭐ Mis en avant sur la home')
-                      .child(
-                        S.documentList()
-                          .title('Mis en avant')
-                          .filter('_type == "blogPost" && featured == true')
-                          .defaultOrdering([{ field: 'publishedAt', direction: 'desc' }]),
-                      ),
-                    S.listItem()
-                      .title('🗄️ Archivés')
-                      .child(
-                        S.documentList()
-                          .title('Archivés')
-                          .filter('_type == "blogPost" && status == "archived"'),
-                      ),
-                    S.divider(),
-                    S.listItem()
-                      .title('Tous les articles')
-                      .child(
-                        S.documentTypeList('blogPost')
-                          .title('Tous les articles')
-                          .defaultOrdering([{ field: 'publishedAt', direction: 'desc' }]),
                       ),
                   ]),
               ),

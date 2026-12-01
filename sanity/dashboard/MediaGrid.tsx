@@ -90,11 +90,6 @@ const CATEGORY_QUERY = `*[_type == "category"] | order(coalesce(order, 999) asc,
   "parent": parent->{_id}
 }`
 
-const BLOG_QUERY = `*[_type == "blogPost"] | order(_updatedAt desc) {
-  _id, _type, _updatedAt, title, slug, status, category, featured,
-  "image": heroImage{asset, alt, hotspot}
-}`
-
 // ─── Format prix ───────────────────────────────────────────────
 function formatPrice(cents?: number): string {
   if (typeof cents !== 'number') return ''
@@ -123,7 +118,7 @@ function DocCard({
   doc: Doc
   imageUrl: string | null
   onClick: () => void
-  type: 'product' | 'category' | 'blogPost'
+  type: 'product' | 'category'
 }) {
   const name = doc.name || doc.title || '(sans nom)'
   const hasSale = !!doc.salePrice && !!doc.price && doc.salePrice < doc.price
@@ -308,7 +303,7 @@ function MediaGridBase({
   emptyLabel,
   itemsPerPage = 60,
 }: {
-  type: 'product' | 'category' | 'blogPost'
+  type: 'product' | 'category'
   query: string
   title: string
   emptyLabel: string
@@ -364,9 +359,6 @@ function MediaGridBase({
       else if (statusFilter === 'exception')
         list = list.filter((d) => d.exception)
       else list = list.filter((d) => d.status === statusFilter)
-    }
-    if (statusFilter !== 'all' && type === 'blogPost') {
-      list = list.filter((d) => d.status === statusFilter)
     }
     switch (sort) {
       case 'name':
@@ -468,22 +460,6 @@ function MediaGridBase({
               </Box>
             )}
 
-            {type === 'blogPost' && (
-              <Box style={{ minWidth: 180 }}>
-                <Select
-                  value={statusFilter}
-                  onChange={(e) => {
-                    setStatusFilter(e.currentTarget.value)
-                    setPage(1)
-                  }}
-                >
-                  <option value="all">Tous les statuts</option>
-                  <option value="published">✅ Publiés</option>
-                  <option value="draft">📝 Brouillons</option>
-                  <option value="archived">🗄️ Archivés</option>
-                </Select>
-              </Box>
-            )}
 
             <Box style={{ minWidth: 180 }}>
               <Select
@@ -586,13 +562,3 @@ export function CategoryGridView() {
   )
 }
 
-export function BlogGridView() {
-  return (
-    <MediaGridBase
-      type="blogPost"
-      query={BLOG_QUERY}
-      title="🖼️ Galerie articles de blog"
-      emptyLabel="Aucun article pour l'instant."
-    />
-  )
-}
