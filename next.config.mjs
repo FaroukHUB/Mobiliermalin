@@ -11,6 +11,14 @@ const nextConfig = {
       { protocol: 'https', hostname: 'cdn.sanity.io' },
     ],
   },
+  // La visite immersive est un lecteur autonome, livré en HTML/JS par
+  // l'atelier qui l'a produite. Il vit dans public/villa et n'est pas
+  // réécrit en React : le porter ferait courir le risque de casser son
+  // moteur de défilement pour rien. Cette réécriture sert /villa sans
+  // que le visiteur voie le nom du fichier.
+  async rewrites() {
+    return [{ source: '/villa', destination: '/villa/index.html' }]
+  },
   // Force la version canonique du domaine (non-www, https) pour éviter
   // toute duplication de contenu côté Google.
   async redirects() {
