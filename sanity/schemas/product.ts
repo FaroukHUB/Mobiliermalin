@@ -469,11 +469,26 @@ export const product = {
     },
     {
       name: 'voixPrix',
-      title: 'Prix annonce par la voix',
+      title: 'Prix annoncé par la voix',
       type: 'number',
       group: 'villa',
       description:
-        "Prix prononce dans le clip audio de cette piece. S'il ne correspond plus au prix le plus bas des variantes, le clip est a refaire.",
+        "Prix prononcé par Léa dans le clip de cette pièce. S'il ne correspond plus au prix le plus bas des variantes, la visite ment au visiteur : une alerte apparaît ici, et le clip doit être raccourci.",
+      validation: (R: Rule) =>
+        R.custom((valeur: unknown, ctx: { document?: Record<string, unknown> }) => {
+          if (typeof valeur !== 'number') return true
+          const doc = ctx.document || {}
+          const variantes = (
+            (doc.variants as Array<{ price?: number }> | undefined) || []
+          )
+            .map((v) => v.price)
+            .filter((n): n is number => typeof n === 'number')
+          const plancher = variantes.length
+            ? Math.min(...variantes)
+            : (doc.price as number | undefined)
+          if (typeof plancher !== 'number' || plancher === valeur) return true
+          return `Léa annonce ${valeur} € dans la visite, le catalogue affiche ${plancher} €. Le clip doit être repris avant d'être remis en ligne.`
+        }).warning(),
     },
 
     // Retiré (14/07/2026) : certifications[] — aucun label concret disponible

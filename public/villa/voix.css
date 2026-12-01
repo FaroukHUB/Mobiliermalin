@@ -1,0 +1,116 @@
+/*
+ * Sous-titres et bouton son de la visite guidée.
+ *
+ * Les sous-titres reprennent la façon de faire des vidéos sociales :
+ * deux ou trois mots à la fois, le mot prononcé en or, les autres en
+ * beige, sur un fond sombre pour rester lisibles quelle que soit
+ * l'image derrière.
+ */
+
+#voixST {
+  position: fixed;
+  left: 50%;
+  bottom: clamp(60px, 10vh, 112px);
+  transform: translateX(-50%);
+  z-index: 18;
+  max-width: min(86vw, 760px);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+
+#voixST.on {
+  opacity: 1;
+}
+
+#voixST p {
+  margin: 0;
+  padding: 0.44em 0.9em;
+  border-radius: 10px;
+  background: rgba(16, 13, 10, 0.72);
+  backdrop-filter: blur(6px);
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 600;
+  font-size: clamp(1.05rem, 2.6vw, 1.6rem);
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+  text-align: center;
+  color: #f0e6d2;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+  animation: voixEntree 0.22s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+/* Le mot prononcé à cet instant. */
+#voixST span.dit {
+  color: #c9a96e;
+}
+
+@keyframes voixEntree {
+  from {
+    transform: translateY(6px) scale(0.965);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+/* Bouton son — dans la barre du haut, avec les commandes du lecteur.
+   Le bas du conteneur de la visite est une zone où les éléments
+   ajoutés ne sont pas peints : vérifié, un même bouton s'affiche à
+   200 px du bas et disparaît à 60 px. Sa place est de toute façon
+   plus logique ici, à côté de « Aller à l'étage ». */
+#voixBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  border: 1px solid rgba(244, 239, 230, 0.5);
+  color: #f4efe6;
+  padding: 9px 14px;
+  border-radius: 30px;
+  background: rgba(13, 11, 9, 0.35);
+  cursor: pointer;
+  transition: border-color 0.25s, color 0.25s, opacity 0.25s;
+}
+
+#voixBtn:hover {
+  border-color: #c9a96e;
+  color: #c9a96e;
+}
+
+#voixBtn.off {
+  opacity: 0.75;
+}
+
+#voixBtn svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+#voixBtn svg path:first-child {
+  fill: currentColor;
+  stroke: none;
+}
+
+/* Sur un petit écran, le bouton laisse la place aux sous-titres. */
+@media (max-width: 640px) {
+  #voixBtn {
+    padding: 8px 10px;
+    letter-spacing: 0.1em;
+  }
+  #voixBtn span {
+    display: none;
+  }
+  #voixST {
+    bottom: clamp(60px, 14vh, 110px);
+  }
+}

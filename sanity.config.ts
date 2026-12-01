@@ -236,6 +236,21 @@ export default defineConfig({
                           .defaultOrdering([{ field: 'exceptionOrder', direction: 'asc' }]),
                       ),
                     S.divider(),
+                    // La visite immersive annonce un prix à voix haute.
+                    // Cette liste ne montre que les produits où ce prix
+                    // ne correspond plus au catalogue : tant qu'elle est
+                    // vide, Léa dit vrai.
+                    S.listItem()
+                      .title('🔊 Voix à reprendre (prix changé)')
+                      .child(
+                        S.documentList()
+                          .title('La voix n\'annonce plus le bon prix')
+                          .filter(
+                            '_type == "product" && defined(voixPrix) && voixPrix != price',
+                          )
+                          .defaultOrdering([{ field: 'name', direction: 'asc' }]),
+                      ),
+                    S.divider(),
                     S.listItem()
                       .title('Tous les produits (vue liste)')
                       .child(

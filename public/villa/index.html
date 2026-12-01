@@ -106,16 +106,19 @@ header{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-be
 @media (max-width:640px){#tag.lf{transform:translate(calc(-100% - 40px),-50%)!important}}
 #tag.mb{transform:none!important;animation:none!important}#tag.mb:before{display:none}
 </style>
+<link rel="stylesheet" href="/villa/voix.css">
+<script src="/villa/voix.js" defer></script>
 </head>
 <body>
 <div id="load"><div class="logo">Mobilier <b>Malin</b></div><div id="bar"><i></i></div><p>Ouverture de la villa…</p></div>
-<header><div class="logo">Mobilier <b>Malin</b></div><div><button id="upBtn">Aller à l’étage ↑</button><button id="menuBtn">Les pièces</button></div></header>
+<header><div class="logo">Mobilier <b>Malin</b></div><div><button id="voixBtn" type="button" class="off" aria-label="Activer la voix"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><line x1="16" y1="9" x2="22" y2="15"/><line x1="22" y1="9" x2="16" y2="15"/></svg><span>Muet</span></button><button id="upBtn">Aller à l’étage ↑</button><button id="menuBtn">Les pièces</button></div></header>
 <div id="track"><div id="stage">
 <canvas id="c"></canvas><div class="veil"></div><div id="white"></div>
-<div id="introVeil"></div><div id="intro"><small>La Villa Mobilier Malin</small><h1>Entrez.<br>Installez-vous.</h1><p>11 salons, 8 suites. Faites défiler pour visiter.</p><div id="introBtns"><button class="ib gold" id="bSalons">Visiter les salons</button><button class="ib" id="bSuites">Monter directement aux suites</button></div></div>
+<div id="introVeil"></div><div id="intro"><small>La Villa Mobilier Malin</small><h1>Entrez.<br>Installez-vous.</h1><p>11 salons, 8 suites. Faites défiler pour visiter.</p><div id="introBtns"><button class="ib gold" id="bSalons">Visite guidée avec Léa</button><button class="ib" id="bSilence">Visiter en silence</button><button class="ib" id="bSuites">Monter directement aux suites</button></div></div>
 <div id="room"><small id="roomKind"></small><h2 id="roomName"></h2><p id="roomSub"></p></div>
 <div id="spot" aria-label="Voir le produit"></div><div id="tag"></div>
 <div id="hint">Défiler</div>
+<div id="voixST" aria-live="polite"></div>
 </div></div>
 <nav id="progress"></nav>
 <div id="rot"><svg viewBox="0 0 24 24" fill="none" stroke="#c9a96e" stroke-width="1.6"><rect x="7" y="2" width="10" height="20" rx="2"/><line x1="11" y1="18" x2="13" y2="18"/></svg>Tournez votre téléphone pour une visite plein écran</div>
@@ -188,13 +191,14 @@ function tick(){const sy=scrollY,a=at(sy),g=a.g,gi=g.f0+a.idx;want=gi;
  }else if(g.type==='escalier'||(g.nk==='escalier'&&a.idx>=g.n*.55)){rk.textContent='À l’étage';rn.textContent='Les suites';rs.textContent='8 suites avec vue sur la mer';room.classList.toggle('on',a.idx>=2&&w<.5)}
  else room.classList.remove('on');
  const show=!!g.key&&a.paused;if(show)active=g;
+ if(window.VOIX)VOIX.scene(show?g.key:(g.type==='escalier'?'escalier':null));
  spot.classList.toggle('on',show);tag.classList.toggle('on',show);
  if(show){const sx=R.ox+g.hx/100*R.w,syy=R.oy+g.hy/100*R.h;spot.style.left=sx+'px';spot.style.top=syy+'px';tag.style.left=sx+'px';tag.style.top=syy+'px';if(innerWidth<=640){const w=tag.offsetWidth;tag.classList.remove('lf');tag.classList.add('mb');tag.style.left=Math.max(8,Math.min(innerWidth-w-8,sx-w/2))+'px';tag.style.top=(syy+20)+'px'}else{tag.classList.remove('mb');tag.classList.toggle('lf',sx+tag.offsetWidth+110>innerWidth)}
   tag.innerHTML=(P[g.key].fam==='canapes'?'Canapé ':'Lit ')+NAMES[g.key]+'<br><b>dès '+fmt(minP(g.key))+'</b> · <em>voir ›</em>'}
  [...prog.children].forEach((d,i)=>d.classList.toggle('on',rooms[i]===g));
  document.getElementById('upBtn').classList.toggle('on',!!ESC&&sy>200&&g.si<ESC.si-1);
  intro.style.pointerEvents=sy<300?'auto':'none';
- document.getElementById('endS').classList.toggle('on',sy>y-ENDPAD*0.6);}
+ const fini=sy>y-ENDPAD*0.6;document.getElementById('endS').classList.toggle('on',fini);if(fini&&window.VOIX)VOIX.scene('fin');}
 addEventListener('scroll',()=>requestAnimationFrame(tick),{passive:true});
 (function(){const r=document.getElementById('rot');let seen=false;try{seen=sessionStorage.getItem('rotSeen')==='1'}catch(e){}
  const portrait=()=>innerHeight>innerWidth*1.05&&matchMedia('(pointer:coarse)').matches;
@@ -207,7 +211,7 @@ function glide(y0,y1,ms){stopAuto();scrollTo({top:y0,behavior:'instant'});const 
 var ESC=tl.find(g=>g.type==='escalier'),FIRSTSUITE=rooms.find(g=>g.type==='suite'),FIRSTSALON=rooms[0];
 function goUp(){document.getElementById('endS').classList.remove('on');const s0=tl[ESC.si-1].y0+ (tl[ESC.si-1].y1-tl[ESC.si-1].y0)*.6;glide(s0,FIRSTSUITE.yStop,9000)}
 document.getElementById('bSuites').onclick=goUp;document.getElementById('upBtn').onclick=goUp;
-document.getElementById('bSalons').onclick=()=>glide(scrollY,FIRSTSALON.yStop,5000);
+document.getElementById('bSalons').onclick=()=>{if(window.VOIX)VOIX.demarrer(true);glide(scrollY,FIRSTSALON.yStop,5000)};document.getElementById('bSilence').onclick=()=>{if(window.VOIX)VOIX.demarrer(false);glide(scrollY,FIRSTSALON.yStop,5000)};
 document.getElementById('eStart').onclick=()=>{document.getElementById('endS').classList.remove('on');stopAuto();scrollTo({top:0,behavior:'instant'});setTimeout(tick,50)};
 document.getElementById('eRooms').onclick=()=>{document.getElementById('menu').classList.add('open')};
 document.getElementById('eUp').onclick=()=>{document.getElementById('endS').classList.remove('on');stopAuto();scrollTo({top:FIRSTSUITE.yStop,behavior:'instant'});setTimeout(tick,50)};addEventListener('resize',size);size();
