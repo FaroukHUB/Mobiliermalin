@@ -1,4 +1,7 @@
 import { Reveal } from '@/components/animations/Reveal'
+import Link from 'next/link'
+import Image from 'next/image'
+import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { CategoriesSlider } from '@/components/sections/CategoriesSlider'
 import {
   CATEGORIES as STATIC_CATEGORIES,
@@ -35,7 +38,9 @@ function sanityToDisplay(c: SanityCategory): DisplayCategory {
     image: c.image
       ? urlFor(c.image).width(800).height(800).fit('crop').url()
       : staticData?.fallbackImage ||
-        'https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&q=80',
+        // Dernier recours : le seuil de la villa, plutôt qu'une photo
+        // de bureau empruntée à une banque d'images.
+        '/villa/seq/00_entree/040.avif',
     imageAlt: c.image?.alt || staticData?.fallbackImageAlt || c.name,
   }
 }
@@ -77,7 +82,66 @@ export function CategoriesGrid({ categories = [] }: CategoriesGridProps = {}) {
         </div>
       </Reveal>
 
-      <CategoriesSlider items={displayed} />
+      {/* Deux rayons ne remplissent pas un carrousel prévu pour cinq
+          vignettes : ils se tassaient à gauche avec un grand vide à
+          droite. En dessous de quatre, on pose une vraie grille, plus
+          large et centrée. Le carrousel reste pour le jour où le
+          catalogue en comptera davantage. */}
+      {displayed.length <= 3 ? (
+        <Reveal>
+          <div className="mx-auto grid max-w-4xl gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {displayed.map((c) => (
+              <Link
+                key={c.slug}
+                href={c.href}
+                className="group block border border-line bg-ivory-light transition-colors duration-300 hover:border-gold"
+              >
+                <div className="relative aspect-[4/3] overflow-hidden bg-ivory-dark">
+                  <Image
+                    src={c.image}
+                    alt={c.imageAlt}
+                    fill
+                    sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 92vw"
+                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
+                  />
+                  <div className="absolute bottom-3 right-3 flex h-10 w-10 translate-y-2 items-center justify-center bg-ivory opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+                    <ArrowUpRight className="h-4 w-4 text-ink" strokeWidth={1.5} />
+                  </div>
+                </div>
+                <div className="p-5">
+                  <p className="text-[0.7rem] font-medium uppercase tracking-widest text-gold-dark">
+                    {c.fromPrice}
+                  </p>
+                  <h3 className="mt-1.5 font-serif text-lg leading-tight text-ink">
+                    {c.label}
+                  </h3>
+                </div>
+              </Link>
+            ))}
+            <Link
+              href="/boutique"
+              className="group flex flex-col border border-ink bg-ink text-ivory transition-colors duration-300 hover:border-gold-dark hover:bg-gold-dark"
+            >
+              <div className="flex aspect-[4/3] items-center justify-center">
+                <ArrowRight
+                  className="h-10 w-10 text-gold transition group-hover:translate-x-1 group-hover:text-ivory"
+                  strokeWidth={1.25}
+                />
+              </div>
+              <div className="mt-auto p-5">
+                <p className="text-[0.7rem] font-medium uppercase tracking-widest text-gold group-hover:text-ivory">
+                  Catalogue complet
+                </p>
+                <h3 className="mt-1.5 font-serif text-lg leading-tight text-ivory">
+                  Voir tous nos produits
+                </h3>
+              </div>
+            </Link>
+          </div>
+        </Reveal>
+      ) : (
+        <CategoriesSlider items={displayed} />
+      )}
 
     </section>
   )

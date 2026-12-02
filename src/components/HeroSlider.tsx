@@ -109,24 +109,29 @@ export function HeroSlider({
 
       {slides.length > 1 && (
         <>
-          <button
-            type="button"
-            onClick={() => emblaApi?.scrollPrev()}
-            aria-label="Slide précédente"
-            className="hidden md:flex absolute left-4 lg:left-8 top-1/2 -translate-y-1/2 z-20 h-12 w-12 items-center justify-center bg-ivory/80 backdrop-blur hover:bg-gold text-ink transition"
-          >
-            <ChevronLeft className="h-5 w-5" />
-          </button>
-          <button
-            type="button"
-            onClick={() => emblaApi?.scrollNext()}
-            aria-label="Slide suivante"
-            className="hidden md:flex absolute right-4 lg:right-8 top-1/2 -translate-y-1/2 z-20 h-12 w-12 items-center justify-center bg-ivory/80 backdrop-blur hover:bg-gold text-ink transition"
-          >
-            <ChevronRight className="h-5 w-5" />
-          </button>
+          {/* Les deux flèches ensemble, en bas à droite. Au milieu des
+              bords, celle de gauche se posait en plein sur le titre et
+              le sous-titre, qui sont alignés à gauche. */}
+          <div className="hidden md:flex absolute bottom-6 right-6 lg:right-8 z-20 items-center gap-2">
+            <button
+              type="button"
+              onClick={() => emblaApi?.scrollPrev()}
+              aria-label="Slide précédente"
+              className="flex h-11 w-11 items-center justify-center border border-ivory/40 bg-ink/30 text-ivory backdrop-blur transition hover:border-gold hover:text-gold"
+            >
+              <ChevronLeft className="h-5 w-5" />
+            </button>
+            <button
+              type="button"
+              onClick={() => emblaApi?.scrollNext()}
+              aria-label="Slide suivante"
+              className="flex h-11 w-11 items-center justify-center border border-ivory/40 bg-ink/30 text-ivory backdrop-blur transition hover:border-gold hover:text-gold"
+            >
+              <ChevronRight className="h-5 w-5" />
+            </button>
+          </div>
 
-          <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2">
+          <div className="absolute bottom-7 left-1/2 -translate-x-1/2 md:left-auto md:right-44 md:translate-x-0 z-20 flex items-center gap-2">
             {slides.map((_, i) => (
               <button
                 key={i}

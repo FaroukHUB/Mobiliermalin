@@ -5,6 +5,7 @@ import { CategoriesGrid } from '@/components/sections/CategoriesGrid'
 import { FeaturedProducts } from '@/components/sections/FeaturedProducts'
 import { ExceptionPieces } from '@/components/sections/ExceptionPieces'
 import { ProcessSection } from '@/components/sections/ProcessSection'
+import { InvitationVilla } from '@/components/sections/InvitationVilla'
 import { NewsletterSection } from '@/components/sections/NewsletterSection'
 import { HomePromoPopup } from '@/components/promo/HomePromoPopup'
 import { EntreeVilla } from '@/components/villa/EntreeVilla'
@@ -39,37 +40,49 @@ export const metadata: Metadata = {
   ],
 }
 
+/*
+ * Visuels d'accueil, en attendant des bannières maison dans Studio.
+ *
+ * Ce sont des vues de notre propre villa, pas des photos de banque
+ * d'images : on y voit les canapés et les lits que l'on vend, dans la
+ * lumière où le visiteur va les retrouver en visite. Une photo
+ * d'inconnu sous notre nom ne valait pas mieux qu'un cadre vide.
+ */
 const FALLBACK_SLIDES: HeroSlide[] = [
   {
-    id: 'slide-1',
+    id: 'villa-salon',
     title: 'Des canapés qu\u2019on a envie de garder',
     subtitle:
       'Angles, convertibles, modulables. Mobilier neuf, livré partout en France, jusque dans la pièce de votre choix.',
     image: {
-      url: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=1920&q=80',
-      alt: 'Canapé d\u2019angle dans un salon lumineux',
+      url: '/villa/seq/11_lana/045.avif',
+      alt: 'Canapé d\u2019angle LANA dans un salon ouvert sur la mer',
+      width: 1280,
+      height: 720,
     },
     ctaPrimaryLabel: 'Voir les canapés',
     ctaPrimaryHref: '/categorie/canapes',
-    ctaSecondaryLabel: 'Comment se passe la livraison',
-    ctaSecondaryHref: '/livraison',
+    ctaSecondaryLabel: 'Entrer dans la villa',
+    ctaSecondaryHref: '/villa',
     textPosition: 'left',
     textColor: 'light',
-    overlayOpacity: 40,
+    overlayOpacity: 50,
   },
   {
-    id: 'slide-2',
+    id: 'villa-suite',
     title: 'Lits coffres, sommier et tête de lit inclus',
     subtitle:
       'En 140, 160 ou 180. Avec ou sans matelas, le prix s\u2019affiche dès que vous choisissez.',
     image: {
-      url: 'https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=1920&q=80',
-      alt: 'Chambre avec lit coffre et tête de lit capitonnée',
+      url: '/villa/seq/40_tokyo/030.avif',
+      alt: 'Lit coffre TOKYO dans une suite ouverte sur la piscine',
+      width: 1280,
+      height: 720,
     },
     ctaPrimaryLabel: 'Voir les lits',
     ctaPrimaryHref: '/categorie/lits',
-    ctaSecondaryLabel: 'Nous contacter',
-    ctaSecondaryHref: '/contact',
+    ctaSecondaryLabel: 'Entrer dans la villa',
+    ctaSecondaryHref: '/villa',
     textPosition: 'left',
     textColor: 'light',
     overlayOpacity: 45,
@@ -218,6 +231,7 @@ export default async function HomePage() {
       <CategoriesGrid categories={sanityCategories} />
       <FeaturedProducts products={featuredProducts} />
       <LatestArrivals products={latestProducts} />
+      <InvitationVilla />
       <ExceptionPieces products={exceptionProducts} />
       <ProcessSection />
       <NewsletterSection />

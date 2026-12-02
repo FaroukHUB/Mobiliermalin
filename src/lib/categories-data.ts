@@ -60,9 +60,8 @@ export const CATEGORIES: CategoryStaticData[] = [
         a: 'Non, nous vendons uniquement à distance : il n\u2019y a pas de magasin à visiter. En contrepartie, vous disposez de quatorze jours après la réception pour changer d\u2019avis, et nous répondons au téléphone avant la commande si vous avez un doute sur une dimension ou une matière.',
       },
     ],
-    fallbackImage:
-      'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=1400&q=80',
-    fallbackImageAlt: 'Canapé d\u2019angle en tissu clair dans un salon',
+    fallbackImage: '/villa/seq/23_clara/030.avif',
+    fallbackImageAlt: 'Canapé d\u2019angle CLARA dans le salon de la villa',
   },
   {
     slug: 'lits',
@@ -101,9 +100,8 @@ export const CATEGORIES: CategoryStaticData[] = [
         a: 'En formule installation, oui : le transporteur assemble le lit dans la chambre et repart avec les emballages. Dans les autres formules, le lit est déposé emballé, au pied de l\u2019immeuble ou dans la pièce de votre choix selon ce que vous avez retenu.',
       },
     ],
-    fallbackImage:
-      'https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=1400&q=80',
-    fallbackImageAlt: 'Lit coffre avec tête de lit capitonnée dans une chambre claire',
+    fallbackImage: '/villa/seq/49_jade/025.avif',
+    fallbackImageAlt: 'Lit coffre JADE dans une suite de la villa',
   },
 ]
 
