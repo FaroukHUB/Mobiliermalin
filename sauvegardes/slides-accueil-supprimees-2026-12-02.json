@@ -1,0 +1,157 @@
+[
+  {
+    "_createdAt": "2026-07-08T20:47:14Z",
+    "_id": "157c930f-da11-4d3f-baf7-4d2e308335e7",
+    "_rev": "5MUhouRMi1RkHJmAJQlF5u",
+    "_system": {
+      "base": {
+        "id": "157c930f-da11-4d3f-baf7-4d2e308335e7",
+        "rev": "CmBKDUqgRwvZMKTTUdQmfA"
+      }
+    },
+    "_type": "heroSlide",
+    "_updatedAt": "2026-11-30T20:11:51Z",
+    "ctaPrimaryHref": "https://mobiliermalin.com/produit/fauteuil-d-accueil-pivotant-turquoise-en-tissu-bouclette-mobilier-professionnel",
+    "ctaPrimaryLabel": "Découvrir",
+    "fullBanner": true,
+    "image": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-075b504d9a89740dfdbccb29263321791c247604-1672x941-png",
+        "_type": "reference"
+      }
+    },
+    "imageMobile": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-13ae3265c930c1b4f88b403def5870d969d7fcca-1672x941-png",
+        "_type": "reference"
+      },
+      "crop": {
+        "_type": "sanity.imageCrop",
+        "bottom": 0,
+        "left": 0,
+        "right": 0,
+        "top": 0
+      },
+      "hotspot": {
+        "_type": "sanity.imageHotspot",
+        "height": 1,
+        "width": 1,
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "order": 1,
+    "status": "draft",
+    "textColor": "dark",
+    "textPosition": "left",
+    "title": "Fauteuil d'accueil turquoise pivotant"
+  },
+  {
+    "_createdAt": "2026-07-09T08:38:54Z",
+    "_id": "1b688167-b50d-478d-924b-7890de9fde68",
+    "_rev": "5MUhouRMi1RkHJmAJQlF5u",
+    "_system": {
+      "base": {
+        "id": "1b688167-b50d-478d-924b-7890de9fde68",
+        "rev": "kp5Svt3jXzH5bFrQKe1eiP"
+      }
+    },
+    "_type": "heroSlide",
+    "_updatedAt": "2026-11-30T20:11:51Z",
+    "ctaPrimaryHref": "https://mobiliermalin.com/produit/ensemble-d-accueil-tess-rouge-fauteuil-1-place-canape-2-places",
+    "ctaPrimaryLabel": "Découvrir",
+    "fullBanner": true,
+    "image": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-cb8c3bd81f91b19420490542746937301d503d31-1672x941-png",
+        "_type": "reference"
+      }
+    },
+    "imageMobile": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-cb8c3bd81f91b19420490542746937301d503d31-1672x941-png",
+        "_type": "reference"
+      }
+    },
+    "order": 2,
+    "overlayOpacity": 35,
+    "status": "draft",
+    "textColor": "light",
+    "textPosition": "center",
+    "title": "Banniere fauteuil turcquoise "
+  },
+  {
+    "_createdAt": "2026-09-14T09:32:09Z",
+    "_id": "9f9b9c5f-8563-4d18-962a-c051dd90ef56",
+    "_rev": "5MUhouRMi1RkHJmAJQlF5u",
+    "_system": {
+      "base": {
+        "id": "9f9b9c5f-8563-4d18-962a-c051dd90ef56",
+        "rev": "kp5Svt3jXzH5bFrQKdzjlL"
+      }
+    },
+    "_type": "heroSlide",
+    "_updatedAt": "2026-11-30T20:11:51Z",
+    "ctaPrimaryLabel": "Découvrir",
+    "fullBanner": true,
+    "image": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-dfd44d4974cd0eebb60fb0178b7eeb6ccd0cfc60-1672x941-png",
+        "_type": "reference"
+      }
+    },
+    "imageMobile": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-dfd44d4974cd0eebb60fb0178b7eeb6ccd0cfc60-1672x941-png",
+        "_type": "reference"
+      },
+      "crop": {
+        "_type": "sanity.imageCrop",
+        "bottom": 0,
+        "left": 0,
+        "right": 0,
+        "top": 0
+      },
+      "hotspot": {
+        "_type": "sanity.imageHotspot",
+        "height": 1,
+        "width": 1,
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "order": 0,
+    "overlayOpacity": 35,
+    "status": "draft",
+    "textColor": "dark",
+    "textPosition": "left",
+    "title": "showroom mobilier malin la penne sur huveaune"
+  },
+  {
+    "_createdAt": "2026-08-17T11:46:54Z",
+    "_id": "drafts.93f2d92f-6ea5-41cb-a1e9-e5fd465628d2",
+    "_rev": "5MUhouRMi1RkHJmAJQlF5u",
+    "_type": "heroSlide",
+    "_updatedAt": "2026-11-30T20:11:51Z",
+    "fullBanner": true,
+    "imageMobile": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-f688d101504bd7cbbc5a9996196f5d01b786917d-1024x1536-webp",
+        "_type": "reference"
+      }
+    },
+    "order": 0,
+    "overlayOpacity": 35,
+    "status": "draft",
+    "textColor": "light",
+    "textPosition": "left",
+    "title": "Pack rentrée"
+  }
+]
