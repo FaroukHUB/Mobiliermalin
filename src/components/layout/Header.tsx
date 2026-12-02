@@ -43,6 +43,7 @@ interface HeaderProps {
 
 // Pages secondaires de la nav (à côté du mega-menu Catalogue)
 const SECONDARY_NAV = [
+  { label: 'La villa', href: '/villa' },
   { label: 'Livraison', href: '/livraison' },
   { label: 'Notre démarche', href: '/notre-demarche' },
   { label: 'Contact', href: '/contact' },

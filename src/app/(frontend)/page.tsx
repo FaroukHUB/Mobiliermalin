@@ -7,6 +7,7 @@ import { ExceptionPieces } from '@/components/sections/ExceptionPieces'
 import { ProcessSection } from '@/components/sections/ProcessSection'
 import { NewsletterSection } from '@/components/sections/NewsletterSection'
 import { HomePromoPopup } from '@/components/promo/HomePromoPopup'
+import { EntreeVilla } from '@/components/villa/EntreeVilla'
 import { LatestArrivals } from '@/components/sections/LatestArrivals'
 import { getHeroSlides, getSiteSettings, getTopLevelCategories, getFeaturedProducts, getExceptionProducts, getLatestProducts, urlFor, type SanityImage } from '@/lib/sanity'
 
@@ -182,6 +183,10 @@ export default async function HomePage() {
 
   return (
     <>
+      {/* La villa accueille le visiteur : un voile sur la page, pas une
+          page à part, pour que l'accueil garde son contenu aux yeux de
+          Google. Montré une fois par visiteur. */}
+      <EntreeVilla />
       {/* Popup promo (Réglages du site → 🎉 Popup promo) — home
           uniquement, une fois par visiteur et par campagne */}
       {settings.promoPopupEnabled && settings.promoPopupImage?.asset && (
