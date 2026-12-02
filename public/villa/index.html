@@ -243,7 +243,17 @@ const menu=document.getElementById('menu');
 rooms.forEach(g=>{const b=document.createElement('button');b.innerHTML=NAMES[g.key]+'<span>dès '+fmt(minP(g.key))+'</span>';
  b.onclick=()=>{menu.classList.remove('open');scrollTo({top:g.yStop,behavior:'instant'});setTimeout(tick,50)};
  (g.type==='salon'?document.getElementById('mSalons'):document.getElementById('mSuites')).appendChild(b)});
-document.getElementById('menuBtn').onclick=()=>menu.classList.add('open');document.getElementById('menuClose').onclick=()=>menu.classList.remove('open');
+document.getElementById('menuBtn').onclick=()=>menu.classList.add('open');
+/* Arrivée depuis une fiche produit : /villa#lisa ouvre la visite
+   devant ce modèle. Le voile de chargement est levé tout de suite,
+   sinon le visiteur attend devant « Ouverture de la villa… » alors
+   que son canapé est déjà à l'écran. */
+function allerALaPiece(){const k=(location.hash||'').slice(1);const g=rooms.find(r=>r.key===k);
+ if(!g)return false;openVilla();intro.style.opacity=0;intro.style.pointerEvents='none';
+ document.getElementById('endS').classList.remove('on');
+ scrollTo({top:g.yStop,behavior:'instant'});setTimeout(tick,50);return true}
+addEventListener('hashchange',allerALaPiece);
+if(location.hash)setTimeout(allerALaPiece,60);document.getElementById('menuClose').onclick=()=>menu.classList.remove('open');
 addEventListener('keydown',e=>{if(e.key==='Escape'){menu.classList.remove('open');panel.classList.remove('open')}});
 window.__villa={tl,rooms,openP,tick};
 </script>

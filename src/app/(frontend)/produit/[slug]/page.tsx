@@ -15,6 +15,7 @@ import { ProductFAQ } from '@/components/product/ProductFAQ'
 import { RelatedProducts } from '@/components/product/RelatedProducts'
 import { AddToCartButton } from '@/components/product/AddToCartButton'
 import { ProductVariantPicker } from '@/components/product/ProductVariantPicker'
+import { BandeauVilla } from '@/components/product/BandeauVilla'
 import { LEGAL } from '@/lib/legal'
 import { libelleDisponibilite } from '@/lib/disponibilite'
 
@@ -329,6 +330,20 @@ export default async function ProductPage({
                 <Link href="/contact" className="btn-gold">Demander la disponibilité</Link>
                 <Link href="/contact" className="btn-outline">Poser une question</Link>
               </div>
+            )}
+
+            {/* Passage vers la visite : un visiteur venu de Google n'a
+                pas vu l'entrée de la villa, c'est sa seule porte. */}
+            {product.villaKey && (
+              <BandeauVilla
+                villaKey={product.villaKey}
+                famille={
+                  product.primaryCategory?.slug?.current === 'lits' ||
+                  product.categories?.some((c) => c.slug?.current === 'lits')
+                    ? 'lit'
+                    : 'canape'
+                }
+              />
             )}
 
             <div className="mt-4">

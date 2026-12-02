@@ -14,7 +14,6 @@
  */
 
 import { useCallback, useEffect, useRef, useState } from 'react'
-import Link from 'next/link'
 
 const MEMOIRE = 'mm-entree-villa'
 
@@ -106,13 +105,11 @@ export function EntreeVilla() {
         </p>
 
         <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
-          <Link
-            href="/villa"
-            onClick={fermer}
-            className="btn-gold w-full sm:w-auto"
-          >
+          {/* Lien brut : la visite est un fichier servi tel quel, pas
+              une page Next. */}
+          <a href="/villa" onClick={fermer} className="btn-gold w-full sm:w-auto">
             Commencer la visite
-          </Link>
+          </a>
           <button type="button" onClick={fermer} className="btn-outline-light w-full sm:w-auto">
             Aller au catalogue
           </button>

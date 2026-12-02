@@ -42,8 +42,11 @@ interface HeaderProps {
 }
 
 // Pages secondaires de la nav (à côté du mega-menu Catalogue)
+// `statique` : la visite immersive n'est pas une page Next mais un
+// fichier servi tel quel. Le routeur client ne sait pas y aller, il
+// faut un lien HTML ordinaire.
 const SECONDARY_NAV = [
-  { label: 'La villa', href: '/villa' },
+  { label: 'La villa', href: '/villa', statique: true },
   { label: 'Livraison', href: '/livraison' },
   { label: 'Notre démarche', href: '/notre-demarche' },
   { label: 'Contact', href: '/contact' },
@@ -156,15 +159,25 @@ export function Header({ logo, categories = [], showcase = null }: HeaderProps =
           )}
 
           {/* Liens simples */}
-          {SECONDARY_NAV.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="px-4 py-2 text-sm text-ink hover:text-gold-dark transition"
-            >
-              {item.label}
-            </Link>
-          ))}
+          {SECONDARY_NAV.map((item) =>
+            'statique' in item ? (
+              <a
+                key={item.href}
+                href={item.href}
+                className="px-4 py-2 text-sm text-ink hover:text-gold-dark transition"
+              >
+                {item.label}
+              </a>
+            ) : (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="px-4 py-2 text-sm text-ink hover:text-gold-dark transition"
+              >
+                {item.label}
+              </Link>
+            ),
+          )}
         </nav>
 
         {/* CTA + panier + burger */}
@@ -403,16 +416,27 @@ export function Header({ logo, categories = [], showcase = null }: HeaderProps =
           )}
 
           {/* Liens simples */}
-          {SECONDARY_NAV.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              onClick={() => setMobileOpen(false)}
-              className="py-3 text-base text-ink border-b border-line"
-            >
-              {item.label}
-            </Link>
-          ))}
+          {SECONDARY_NAV.map((item) =>
+            'statique' in item ? (
+              <a
+                key={item.href}
+                href={item.href}
+                onClick={() => setMobileOpen(false)}
+                className="py-3 text-base text-ink border-b border-line"
+              >
+                {item.label}
+              </a>
+            ) : (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={() => setMobileOpen(false)}
+                className="py-3 text-base text-ink border-b border-line"
+              >
+                {item.label}
+              </Link>
+            ),
+          )}
 
           <Link
             href="/contact"
