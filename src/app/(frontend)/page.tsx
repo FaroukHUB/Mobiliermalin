@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { HeroSlider, type HeroSlide } from '@/components/HeroSlider'
 import { ReassuranceBar } from '@/components/sections/ReassuranceBar'
-import { CategoriesGrid } from '@/components/sections/CategoriesGrid'
+import { DeuxRayons } from '@/components/sections/DeuxRayons'
 import { FeaturedProducts } from '@/components/sections/FeaturedProducts'
 import { ExceptionPieces } from '@/components/sections/ExceptionPieces'
 import { ProcessSection } from '@/components/sections/ProcessSection'
@@ -10,7 +10,7 @@ import { NewsletterSection } from '@/components/sections/NewsletterSection'
 import { HomePromoPopup } from '@/components/promo/HomePromoPopup'
 import { EntreeVilla } from '@/components/villa/EntreeVilla'
 import { LatestArrivals } from '@/components/sections/LatestArrivals'
-import { getHeroSlides, getSiteSettings, getTopLevelCategories, getFeaturedProducts, getExceptionProducts, getLatestProducts, urlFor, type SanityImage } from '@/lib/sanity'
+import { getHeroSlides, getSiteSettings, getRayons, getFeaturedProducts, getExceptionProducts, getLatestProducts, urlFor, type SanityImage } from '@/lib/sanity'
 
 // Rafraîchissement : 15 minutes au lieu d'une minute. La publication
 // dans Studio déclenche /api/revalidate via un webhook, donc le
@@ -98,14 +98,14 @@ export default async function HomePage() {
   const [
     sanitySlides,
     settings,
-    sanityCategories,
+    rayons,
     featuredProducts,
     exceptionProducts,
     latestProducts,
   ] = await Promise.all([
     getHeroSlides(),
     getSiteSettings(),
-    getTopLevelCategories(),
+    getRayons(),
     getFeaturedProducts(8),
     getExceptionProducts(3),
     getLatestProducts(4),
@@ -228,7 +228,7 @@ export default async function HomePage() {
           qu'on vend, dit ce que coûte la livraison, et laisse le
           catalogue parler. */}
       <ReassuranceBar />
-      <CategoriesGrid categories={sanityCategories} />
+      <DeuxRayons rayons={rayons} />
       <FeaturedProducts products={featuredProducts} />
       <LatestArrivals products={latestProducts} />
       <InvitationVilla />

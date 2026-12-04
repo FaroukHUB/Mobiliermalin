@@ -496,6 +496,34 @@ export async function getTopLevelCategories(): Promise<SanityCategory[]> {
   )
 }
 
+export type Rayon = {
+  name: string
+  slug: string
+  nb: number
+  apartir: number | null
+}
+
+/**
+ * Les rayons de la page d'accueil : le nom, combien de modèles, et à
+ * partir de quel prix.
+ *
+ * Le compte et le prix plancher sont calculés côté Sanity plutôt
+ * qu'écrits en dur : le jour où un modèle arrive ou change de prix, la
+ * page d'accueil suit toute seule.
+ */
+export async function getRayons(): Promise<Rayon[]> {
+  return safeFetch<Rayon[]>(
+    `*[_type == "category" && !defined(parent) && count(*[_type == "product" && status == "published" && references(^._id)]) > 0] | order(order asc, name asc) {
+      name,
+      "slug": slug.current,
+      "nb": count(*[_type == "product" && status == "published" && references(^._id)]),
+      "apartir": math::min(*[_type == "product" && status == "published" && references(^._id)].price)
+    }`,
+    {},
+    [],
+  )
+}
+
 /**
  * Une catégorie par son slug + son parent + ses enfants éventuels.
  */

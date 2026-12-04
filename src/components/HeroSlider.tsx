@@ -190,6 +190,12 @@ function SoundToggle({ videoRef }: { videoRef: React.RefObject<HTMLVideoElement 
 
 function SlideItem({ slide, isFirst }: { slide: HeroSlide; isFirst: boolean }) {
   const videoRef = useRef<HTMLVideoElement | null>(null)
+  // La scène de la villa est rendue en 1280 × 720 : net en mouvement,
+  // mais la vidéo se fige sur sa dernière image et le hero fait plus de
+  // 2000 px de large. On fond donc vers la photo du slide, qui fait
+  // 2752 px, dès que la lecture est finie. Le visiteur ne voit pas la
+  // bascule, il voit une image qui se précise.
+  const [sceneFinie, setSceneFinie] = useState(false)
   const position = slide.textPosition || 'left'
   const positionClass = {
     left: 'items-start text-left',
@@ -284,7 +290,19 @@ function SlideItem({ slide, isFirst }: { slide: HeroSlide; isFirst: boolean }) {
             playsInline
             preload={isFirst ? 'auto' : 'metadata'}
             aria-label={slide.title}
+            onEnded={() => setSceneFinie(true)}
+            onPlay={() => setSceneFinie(false)}
             className="hero-video absolute inset-0 h-full w-full object-cover"
+          />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={slide.image.url}
+            alt=""
+            aria-hidden="true"
+            className={cn(
+              'absolute inset-0 h-full w-full object-cover transition-opacity duration-700',
+              sceneFinie ? 'opacity-100' : 'opacity-0',
+            )}
           />
           <div className="absolute inset-0" style={{ background: overlayGradient }} aria-hidden />
 
